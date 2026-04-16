@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartFi — Finance Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="menubar">
+  <div class="menu-item"><span class="accel">F</span>ile</div>
+  <div class="menu-item"><span class="accel">E</span>dit</div>
+  <div class="menu-item"><span class="accel">V</span>iew</div>
+  <div class="menu-item"><span class="accel">H</span>elp</div>
+  <span class="menubar-title">SmartFi</span>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     KToolBar
+══════════════════════════════════════════════════════ -->
+<div class="toolbar">
+  <button class="tb-btn primary" onclick="openModalAcc()" data-tip="Create new entry">
+    <span class="icon">＋</span> New Account
+  </button>
+
+  <button class="tb-btn primary" onclick="openModalTransaction()" data-tip="Create new entry">
+    <span class="icon">＋</span> New Transaction
+  </button>
+
+  <div class="toolbar-separator"></div>
+
+  <button class="tb-btn primary" onclick="openModalCategories()" data-tip="Create new entry">
+    <span class="icon">＋</span> Category Manager
+  </button>
+
+  <div class="toolbar-separator"></div>
+
+  <button class="tb-btn" onclick="exportCSV()" data-tip="Export as CSV">
+    <span class="icon">⬇</span> Export
+  </button>
+  <button class="tb-btn" onclick="importCSV()" data-tip="Import CSV">
+    <span class="icon">⬆</span> Import
+  </button>
+
+  <div class="toolbar-spacer"></div>
+  <div class="breadcrumb">
+    <span class="crumb">SmartFi</span>
+    <span class="crumb-sep"> › </span>
+    <span class="crumb" id="breadcrumb-leaf">Dashboard</span>
+  </div>
+
+  <div class="toolbar-separator"></div>
+  <input type="text" placeholder="Search …" style="width:180px;height:26px;font-size:12px" oninput="filterTable(this.value)">
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     KSideBar
+══════════════════════════════════════════════════════ -->
+<aside class="sidebar">
+
+  <div class="nav-section-label">Overview</div>
+  <button class="nav-item active" onclick="switchView('dashboard',this,'Dashboard')">
+    <span class="nav-icon">▦</span> Dashboard
+  </button>
+  <button class="nav-item" onclick="switchView('transaktionen',this,'All Transactions')">
+    <span class="nav-icon">⇄</span> All Transactions
+    <span class="nav-badge">24</span>
+  </button>
+  <button class="nav-item" style="color:var(--kde-text-inactive);pointer-events:none">
+    <span class="nav-icon">⏱</span> Scheduled Transactions
+  </button>
+
+  <div class="sidebar-section-sep"></div>
+  <div class="nav-section-label">Favorites</div>
+  <button class="nav-item" style="pointer-events:none">
+    <span class="nav-icon">🏦</span> Bank
+  </button>
+  <button class="nav-item" style="pointer-events:none">
+    <span class="nav-icon">💰</span> Cash
+  </button>
+  <button class="nav-item" style="pointer-events:none">
+    <span class="nav-icon">🛒</span> Groceries
+  </button>
+
+  <div class="sidebar-section-sep"></div>
+  <div class="nav-section-label">Bank Accounts</div>
+  <button class="nav-item" style="pointer-events:none">
+    <span class="nav-icon">🏦</span> Bank
+  </button>
+  <button class="nav-item" style="pointer-events:none">
+    <span class="nav-icon">🛒</span> Groceries
+  </button>
+
+  <div class="sidebar-section-sep"></div>
+  <div class="nav-section-label">Cash Accounts</div>
+  <button class="nav-item" style="pointer-events:none">
+    <span class="nav-icon">💰</span> Cash
+  </button>
+
+  <div class="sidebar-section-sep"></div>
+  <div class="nav-section-label">Planer&Reports</div>
+  <button class="nav-item" style="pointer-events:none">
+    <span class="nav-icon">📅</span> Budget Planner
+  </button>
+  <button class="nav-item" style="pointer-events:none">
+    <span class="nav-icon">📋</span> Transaction Report
+  </button>
+
+  <div class="sidebar-section-sep"></div>
+  <div class="nav-section-label">Reports</div>
+  <div class="nav-section-label" style="padding-top:2px;padding-left:24px;text-transform:none;letter-spacing:0;font-weight:500;font-size:12px;color:var(--kde-text-inactive)">Cash Flow</div>
+  <button class="nav-item" style="padding-left:32px;pointer-events:none">
+    <span class="nav-icon">📆</span> Daily
+  </button>
+  <button class="nav-item" style="padding-left:32px;pointer-events:none">
+    <span class="nav-icon">📆</span> Monthly
+  </button>
+  <button class="nav-item" style="padding-left:32px;pointer-events:none">
+    <span class="nav-icon">📆</span> Transactions
+  </button>
+  <div class="nav-section-label" style="padding-top:2px;padding-left:24px;text-transform:none;letter-spacing:0;font-weight:500;font-size:12px;color:var(--kde-text-inactive)">Summary of Accounts</div>
+  <button class="nav-item" style="padding-left:32px;pointer-events:none">
+    <span class="nav-icon">📆</span> Monthly
+  </button>
+  <button class="nav-item" style="padding-left:32px;pointer-events:none">
+    <span class="nav-icon">📆</span> Yearly
+  </button>
+
+  <div class="sidebar-section-sep"></div>
+  <div class="sidebar-footer">
+    <button class="kbtn kbtn-flat" style="width:100%;justify-content:flex-start;gap:6px;font-size:12px" data-tip="Help">
+      <span>❓</span> Help
+    </button>
+  </div>
+</aside>
+
+
+<!-- ══════════════════════════════════════════════════════
+     MAIN
+══════════════════════════════════════════════════════ -->
+<main class="main">
+<div class="content">
+
+  <!-- ── VIEW: DASHBOARD ── -->
+  <div class="view active" id="view-dashboard">
+
+    <div class="section-heading">
+      Financial Overview
+      <span style="font-size:12px;font-weight:400;color:var(--kde-text-inactive)">April 2026</span>
+    </div>
+
+    <!-- KPI tiles -->
+    <div class="kpi-grid">
+      <div class="kpi-tile">
+        <div class="kpi-tile-label">Debit / Budget</div>
+        <div class="kpi-tile-value">€ 5.000</div>
+        <div class="kprogress"><div class="kprogress-fill" style="width:97%;background:var(--kde-highlight)"></div></div>
+        <div class="kpi-tile-sub" style="color:var(--kde-text-disabled)">Monthly target</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-tile-label">Total Income</div>
+        <div class="kpi-tile-value">€ 4.850</div>
+        <div class="kprogress"><div class="kprogress-fill" style="width:68%;background:var(--kde-positive)"></div></div>
+        <div class="kpi-tile-sub"><span class="kpi-trend-pos">▲ +12 %</span>&ensp;vs. prev. month</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-tile-label">Total Expenses</div>
+        <div class="kpi-tile-value">€ 2.340</div>
+        <div class="kprogress"><div class="kprogress-fill" style="width:47%;background:var(--kde-neutral)"></div></div>
+        <div class="kpi-tile-sub"><span class="kpi-trend-neg">▼ −5 %</span>&ensp;vs. prev. month</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-tile-label">Difference</div>
+        <div class="kpi-tile-value" style="color:var(--kde-positive)">+ € 150</div>
+        <div class="kprogress"><div class="kprogress-fill" style="width:30%;background:var(--kde-positive)"></div></div>
+        <div class="kpi-tile-sub" style="color:var(--kde-text-disabled)">Remaining Budget</div>
+      </div>
+    </div>
+
+    <div class="section-metric">
+    <!-- Donut + Budget -->
+      <div class="kframe">
+        <div class="kframe-header">
+          <span class="kframe-title">Categories – Distribution</span>
+          <div class="kframe-actions">
+            <select style="height:24px;font-size:11px">
+              <option>April 2026</option><option>March 2026</option><option>Feb. 2026</option>
+            </select>
+          </div>
+        </div>
+        <div class="kframe-body">
+          <div class="donut-wrap">
+            <svg width="400" height="400" viewBox="0 0 130 130" style="flex-shrink:0">
+              <circle cx="65" cy="65" r="48" fill="none" stroke="var(--kde-border-solid)" stroke-width="20"/>
+              <circle cx="65" cy="65" r="48" fill="none" stroke="#27ae60" stroke-width="20"
+                stroke-dasharray="203.6 97.9"
+                stroke-dashoffset="0"
+                transform="rotate(-90 65 65)"/>
+              <circle cx="65" cy="65" r="48" fill="none" stroke="#da4453" stroke-width="20"
+                stroke-dasharray="98.0 203.6"
+                stroke-dashoffset="-203.6"
+                transform="rotate(-90 65 65)"/>
+              <text x="65" y="58" text-anchor="middle" fill="var(--kde-text)"
+                    font-family="Noto Sans,sans-serif" font-size="11" font-weight="600">€ 4.850</text>
+              <text x="65" y="70" text-anchor="middle" fill="var(--kde-text-inactive)"
+                    font-family="Noto Sans,sans-serif" font-size="7.5">Income</text>
+              <text x="65" y="81" text-anchor="middle" fill="var(--kde-negative)"
+                    font-family="Noto Sans,sans-serif" font-size="7.5">− € 2.340</text>
+            </svg>
+            <div class="donut-legend">
+              <div class="legend-row">
+                <div class="legend-dot" style="background:#27ae60"></div>
+                <span class="legend-name">Income</span>
+                <span class="legend-pct">67 %</span>
+                <span class="legend-amt">€ 4.850</span>
+              </div>
+              <div class="legend-row">
+                <div class="legend-dot" style="background:#da4453"></div>
+                <span class="legend-name">Expenses</span>
+                <span class="legend-pct">33 %</span>
+                <span class="legend-amt">€ 2.340</span>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+
+     <!-- Geld übrig -->
+     <div class="kframe">
+      <div class="kframe-header">
+        <span class="kframe-title">Actual Money</span>
+      </div>
+      <div class="kframe-body">
+        <div class="budget-item">
+          <div class="budget-row"><span class="budget-name">Future Expenses</span><span class="budget-nums"><strong>€ 748</strong></span></div>
+        </div>
+        <div class="budget-item">
+          <div class="budget-row"><span class="budget-name">Future Income</span><span class="budget-nums"><strong>€ 562</strong></span></div>
+        </div>
+      </div>
+    </div>
+
+      <!-- Budget-Fortschritt -->
+    <div class="kframe">
+        <div class="kframe-header">
+          <span class="kframe-title">Real State</span>
+          <div class="kframe-actions">
+            <button class="kbtn" style="padding:2px 8px;font-size:11px" onclick="openModalTransaction()">+ Edit</button>
+          </div>
+        </div>
+        <div class="kframe-body">
+          <div class="budget-item">
+            <div class="budget-row"><span class="budget-name">🏠 Housing</span><span class="budget-nums"><strong>€ 748</strong> / € 800</span></div>
+            <div class="kprogress" style="height:5px"><div class="kprogress-fill" style="width:93%;background:var(--kde-neutral)"></div></div>
+          </div>
+          <div class="budget-item">
+            <div class="budget-row"><span class="budget-name">🛒 Groceries</span><span class="budget-nums"><strong>€ 562</strong> / € 600</span></div>
+            <div class="kprogress" style="height:5px"><div class="kprogress-fill" style="width:94%;background:var(--kde-negative)"></div></div>
+          </div>
+          <div class="budget-item">
+            <div class="budget-row"><span class="budget-name">🚗 Transport</span><span class="budget-nums"><strong>€ 421</strong> / € 500</span></div>
+            <div class="kprogress" style="height:5px"><div class="kprogress-fill" style="width:84%;background:var(--kde-highlight)"></div></div>
+          </div>
+          <div class="budget-item">
+            <div class="budget-row"><span class="budget-name">🎭 Leisure</span><span class="budget-nums"><strong>€ 351</strong> / € 400</span></div>
+            <div class="kprogress" style="height:5px"><div class="kprogress-fill" style="width:88%;background:#8e45cd"></div></div>
+          </div>
+          <div class="budget-item">
+            <div class="budget-row"><span class="budget-name">📦 Other</span><span class="budget-nums"><strong>€ 258</strong> / € 300</span></div>
+            <div class="kprogress" style="height:5px"><div class="kprogress-fill" style="width:86%;background:var(--kde-text-inactive)"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── VIEW: TRANSAKTIONEN ── -->
+  <div class="view" id="view-transaktionen">
+    <div class="section-heading">Account: (hier wird der Name des Acc automatisch gerendert) <span class="count-badge" id="tx-count">0</div>
+    <div class="account-summary section-heading">
+      <div class="section-heading">Balance: 500 </div>
+      <div class="section-heading">Initail value: 800</div>
+      <div class="section-heading">Difference: 300  </div>
+    </div>
+    <div class="filter-bar">
+      <span class="filter-label">Category:</span>
+      <select onchange="filterKat(this.value)" style="height:28px">
+        <option value="">All</option>
+        <option>Housing</option><option>Groceries</option>
+        <option>Transport</option><option>Leisure</option><option>Other</option>
+      </select>
+      <span class="filter-label">Month:</span>
+      <select style="height:28px">
+        <option>All</option><option>April 2026</option><option>March 2026</option>
+      </select>
+      <span class="filter-label">Type:</span>
+      <select style="height:28px">
+        <option>Alle</option><option>Expenses</option><option>Einnahmen</option>
+      </select>
+      <div style="flex:1"></div>
+      <button class="kbtn" onclick="exportCSV()">⬇ CSV</button>
+      <button class="kbtn" onclick="exportCSV()">⬇ XLS</button>
+    </div>
+    <div class="ktable-wrap">
+      <table id="tx-table">
+        <thead><tr>
+          <th onclick="sortTable(0)">Date<span class="sort-icon">↕</span></th>
+          <th onclick="sortTable(1)">Description<span class="sort-icon">↕</span></th>
+          <th onclick="sortTable(2)">Category<span class="sort-icon">↕</span></th>
+          <th onclick="sortTable(3)">TSP<span class="sort-icon">↕</span></th>
+          <th onclick="sortTable(4)">Basis<span class="sort-icon">↕</span></th>
+          <th onclick="sortTable(5)">Amount<span class="sort-icon">↕</span></th>
+          <th>Status</th>
+          <th></th>
+        </tr></thead>
+        <tbody id="tx-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── VIEW: CASHFLOW & BILANZ ── -->
+  <div class="view" id="view-cashflow">
+    <div class="section-heading">
+      Cashflow &amp; Balance
+      <div style="margin-left:auto;display:flex;gap:8px">
+        <button class="kbtn">2nd Layer</button>
+        <button class="kbtn">Influencing Transfer</button>
+        <button class="kbtn" onclick="exportCSV()">⬇ XLS</button>
+      </div>
+    </div>
+
+    <div class="bilanz-grid">
+      <div class="kframe">
+        <div class="kframe-header"><span class="kframe-title">Balance · Actual vs. Basis</span></div>
+        <div class="ktable-wrap" style="border:none;border-radius:0">
+          <table>
+            <thead><tr><th>Category</th><th>Basis</th><th>Actual</th><th>TSP</th><th>Diff.</th></tr></thead>
+            <tbody>
+              <tr><td>Housing</td><td>€ 800</td><td class="negative">€ 748</td><td><span class="status-badge sb-neutral">93 %</span></td><td class="positive">+€ 52</td></tr>
+              <tr><td>Groceries</td><td>€ 600</td><td class="negative">€ 562</td><td><span class="status-badge sb-negative">94 %</span></td><td class="positive">+€ 38</td></tr>
+              <tr><td>Transport</td><td>€ 500</td><td class="negative">€ 421</td><td><span class="status-badge sb-info">84 %</span></td><td class="positive">+€ 79</td></tr>
+              <tr><td>Leisure</td><td>€ 400</td><td class="negative">€ 351</td><td><span class="status-badge sb-neutral">88 %</span></td><td class="positive">+€ 49</td></tr>
+              <tr><td>Other</td><td>€ 300</td><td class="negative">€ 258</td><td><span class="status-badge sb-positive">86 %</span></td><td class="positive">+€ 42</td></tr>
+              <tr class="total-row"><td>Total</td><td>€ 2,600</td><td>€ 2.340</td><td>—</td><td class="positive">+€ 260</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="kframe">
+        <div class="kframe-header"><span class="kframe-title">Income</span></div>
+        <div class="ktable-wrap" style="border:none;border-radius:0">
+          <table>
+            <thead><tr><th>Source</th><th>Basis</th><th>Actual</th><th>Diff.</th></tr></thead>
+            <tbody>
+              <tr><td>Salary</td><td>€ 3.800</td><td class="positive">€ 3.800</td><td class="muted">—</td></tr>
+              <tr><td>Side Income</td><td>€ 500</td><td class="positive">€ 650</td><td class="positive">+€ 150</td></tr>
+              <tr><td>Investments</td><td>€ 200</td><td class="positive">€ 400</td><td class="positive">+€ 200</td></tr>
+              <tr class="total-row"><td>Total</td><td>€ 4,500</td><td class="positive">€ 4.850</td><td class="positive">+€ 350</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+</div>
+</main>
+
+<!-- ══════════════════════════════════════════════════════
+     KStatusBar
+══════════════════════════════════════════════════════ -->
+<div class="statusbar">
+  <span class="sb-item" id="sb-ready">Ready</span>
+  <div class="sb-sep"></div>
+  <span class="sb-item"><span class="kpi-trend-pos">▲</span> Credit: € 4,850</span>
+  <div class="sb-sep"></div>
+  <span class="sb-item"><span class="kpi-trend-neg">▼</span> Expenses: € 2,340</span>
+  <div class="sb-sep"></div>
+  <span class="sb-item">24 Transactions</span>
+  <span class="sb-item right">April 2026 · SmartFi 1.0</span>
+</div>
+<!-- Dialog Account -->
+<div class="kdialog-bg" id="kdialog-acc" onclick="closeDialogOutside(event,'kdialog-acc')">
+  <div class="kdialog">
+    <div class="kdialog-titlebar">🏦 &nbsp;Create Account</div>
+    <div class="kdialog-body">
+      <div class="kform-row">
+        <label>Name:</label>
+        <input type="text" id="acc-name" placeholder="e.g. Bank Austria …">
+      </div>
+      <div class="kform-row">
+        <label>Initial Amount:</label>
+        <input type="number" id="acc-amount" placeholder="0.00">
+      </div>
+      <div class="kform-row">
+        <label>Opening Date:</label>
+        <input type="date" id="acc-date">
+      </div>
+      <div class="kform-row">
+        <label>Category:</label>
+        <select id="acc-kat" style="width:100%">
+          <option>Private</option><option>Business</option>
+          <option>Saving</option><option>Other</option>
+        </select>
+      </div>
+      <div class="kform-row-checkbox">
+        <label><input type="checkbox" id="acc-favorite"> Add to Favorites</label>
+      </div>
+      <div class="kform-row">
+        <label>Note:</label>
+        <input type="text" id="acc-note" placeholder="e.g. Saving for car …">
+      </div>
+    </div>
+    <div class="kdialog-btnbox">
+      <button class="kbtn kbtn-primary" onclick="saveAccount(false)">Save</button>
+      <button class="kbtn kbtn-primary" onclick="saveAccount(true)">Save&amp;New</button>
+      <button class="kbtn" onclick="closeDialog('kdialog-acc')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Dialog Transaction -->
+<div class="kdialog-bg" id="kdialog-tx" onclick="closeDialogOutside(event,'kdialog-tx')">
+  <div class="kdialog">
+    <div class="kdialog-titlebar">⇄ &nbsp;Create Transaction</div>
+    <div class="kdialog-body">
+      <div class="kform-row">
+        <label>Date:</label>
+        <input type="date" id="tx-date">
+      </div>
+      <div class="kform-row">
+        <label>Type:</label>
+        <select id="tx-type" style="width:100%">
+          <option>Withdraw</option><option>Deposit</option><option>Transfer</option>
+        </select>
+      </div>
+      <div class="kform-row">
+        <label>Amount:</label>
+        <input type="number" id="tx-amount" placeholder="e.g. 100">
+      </div>
+      <div class="kform-row">
+        <label>Account Source:</label>
+        <select id="tx-src" style="width:100%">
+          <option>Bank</option><option>Cash</option><option>Savings</option>
+        </select>
+      </div>
+      <div class="kform-row">
+        <label>Account Dst:</label>
+        <select id="tx-dst" style="width:100%">
+          <option>Bank</option><option>Cash</option><option>Savings</option>
+          <option>Groceries</option><option>Restaurants</option>
+        </select>
+      </div>
+      <div class="kform-row">
+        <label>Category:</label>
+        <select id="tx-kat" style="width:100%">
+          <option>Housing</option><option>Groceries</option>
+          <option>Transport</option><option>Leisure</option><option>Other</option>
+        </select>
+      </div>
+      <div class="kform-row">
+        <label>Tags:</label>
+        <select id="tx-tags" style="width:100%">
+          <option>Some tags</option><option>Other tags</option>
+        </select>
+      </div>
+      <div class="kform-row">
+        <label>Note:</label>
+        <input type="text" id="tx-note" placeholder="e.g. Monthly rent …">
+      </div>
+    </div>
+    <div class="kdialog-btnbox">
+      <button class="kbtn kbtn-primary" onclick="saveTransaction(false)">Save</button>
+      <button class="kbtn kbtn-primary" onclick="saveTransaction(true)">Save&amp;New</button>
+      <button class="kbtn" onclick="closeDialog('kdialog-tx')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const transactions = [
+  { date:'2026-04-15', desc:'April Rent',        kat:'Housing',       tsp:'TSP-040001', basis:'Required',  amount:-750,   status:'booked' },
+  { date:'2026-04-14', desc:'BILLA Shopping',       kat:'Groceries', tsp:'TSP-040002', basis:'Flex',     amount:-87.4,  status:'booked' },
+  { date:'2026-04-13', desc:'March Salary',         kat:'Other',    tsp:'TSP-040003', basis:'Income', amount:3800,   status:'booked' },
+  { date:'2026-04-12', desc:'Public Transit Monthly Pass',    kat:'Transport',    tsp:'TSP-040004', basis:'Required',  amount:-51,    status:'booked' },
+  { date:'2026-04-11', desc:'Netflix',             kat:'Leisure',     tsp:'TSP-040005', basis:'Flex',     amount:-15.99, status:'booked' },
+  { date:'2026-04-10', desc:'Shell Gas Station',    kat:'Transport',    tsp:'TSP-040006', basis:'Flex',     amount:-62.8,  status:'open'   },
+  { date:'2026-04-09', desc:'Freelance Project',   kat:'Other',    tsp:'TSP-040007', basis:'Income', amount:650,    status:'booked' },
+  { date:'2026-04-08', desc:'HOFER Weekly Shopping', kat:'Groceries', tsp:'TSP-040008', basis:'Flex',     amount:-54.3,  status:'booked' },
+  { date:'2026-04-07', desc:'Pharmacy',            kat:'Other',    tsp:'TSP-040009', basis:'Flex',     amount:-28,    status:'booked' },
+  { date:'2026-04-06', desc:'Kino',                kat:'Leisure',     tsp:'TSP-040010', basis:'Flex',     amount:-22,    status:'open'   },
+  { date:'2026-04-05', desc:'Spotify',             kat:'Leisure',     tsp:'TSP-040011', basis:'Flex',     amount:-9.99,  status:'booked' },
+  { date:'2026-04-04', desc:'Electricity & Gas',         kat:'Housing',       tsp:'TSP-040012', basis:'Required',  amount:-98,    status:'booked' },
+];
+
+const cfData = [
+  { m:'Jan 26', wS:800, wH:810, lS:600, lH:590, tS:500, tH:480, fS:400, fH:320 },
+  { m:'Feb 26', wS:800, wH:800, lS:600, lH:610, tS:500, tH:510, fS:400, fH:390 },
+  { m:'Mar 26', wS:800, wH:800, lS:600, lH:575, tS:500, tH:460, fS:400, fH:410 },
+  { m:'Apr 26', wS:800, wH:748, lS:600, lH:562, tS:500, tH:421, fS:400, fH:351 },
+];
+
+/* ── HELPERS ── */
+function fmtAmt(n) {
+  const sign = n < 0 ? '− ' : '+ ';
+  return sign + '€\u202f' + Math.abs(n).toFixed(2).replace('.', ',');
+}
+function fmtE(n) { return '€\u202f' + n.toFixed(0); }
+
+function katBadge(k) {
+  const cls = { Housing:'sb-positive', Groceries:'sb-info', Transport:'sb-neutral',
+                Leisure:'sb-default', Other:'sb-default', Income:'sb-positive',
+                Required:'sb-neutral', Flex:'sb-info' };
+  return `<span class="status-badge ${cls[k]||'sb-default'}">${k}</span>`;
+}
+function statusBadge(s) {
+  return s === 'booked'
+    ? `<span class="status-badge sb-positive">booked</span>`
+    : `<span class="status-badge sb-neutral">open</span>`;
+}
+
+function renderTx(list) {
+  list = list || transactions;
+  document.getElementById('tx-count').textContent = list.length;
+  document.getElementById('tx-body').innerHTML =
+    list.map(t => `<tr>
+      <td>${t.date}</td>
+      <td>${t.desc}</td>
+      <td>${katBadge(t.kat)}</td>
+      <td class="muted">${t.tsp}</td>
+      <td>${katBadge(t.basis)}</td>
+      <td class="${t.amount<0?'negative':'positive'}">${fmtAmt(t.amount)}</td>
+      <td>${statusBadge(t.status)}</td>
+      <td><button class="kbtn kbtn-danger" style="padding:2px 8px;font-size:11px">Delete</button></td>
+    </tr>`).join('');
+}
+
+function switchView(id, el, label) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('view-'+id).classList.add('active');
+  if(el) el.classList.add('active');
+  document.getElementById('breadcrumb-leaf').textContent = label || id;
+  document.getElementById('sb-ready').textContent = label || id;
+}
+
+function filterTable(q) {
+  document.querySelectorAll('#tx-body tr').forEach(r => {
+    r.style.display = r.textContent.toLowerCase().includes(q.toLowerCase()) ? '' : 'none';
+  });
+}
+function filterKat(kat) {
+  document.querySelectorAll('#tx-body tr').forEach(r => {
+    r.style.display = (!kat || r.textContent.includes(kat)) ? '' : 'none';
+  });
+}
+let sortDir = 1;
+function sortTable(col) {
+  sortDir *= -1;
+  const sorted = [...transactions].sort((a,b) => {
+    const av = [a.date,a.desc,a.kat,a.tsp,a.basis,a.amount][col];
+    const bv = [b.date,b.desc,b.kat,b.tsp,b.basis,b.amount][col];
+    return av > bv ? sortDir : -sortDir;
+  });
+  renderTx(sorted);
+  document.querySelectorAll('th').forEach((th,i) => {
+    th.classList.toggle('sorted', i===col);
+    const ic = th.querySelector('.sort-icon');
+    if(ic) ic.textContent = i===col ? (sortDir===1?'↑':'↓') : '↕';
+  });
+}
+
+/* ── Dialog helpers ── */
+function openDialog(id) {
+  document.getElementById(id).classList.add('open');
+}
+function closeDialog(id) {
+  document.getElementById(id).classList.remove('open');
+}
+function closeDialogOutside(e, id) {
+  if (e.target.id === id) closeDialog(id);
+}
+
+/* ── Open modals ── */
+function openModalAcc() {
+  document.getElementById('acc-date').value = new Date().toISOString().split('T')[0];
+  openDialog('kdialog-acc');
+}
+function openModalTransaction() {
+  document.getElementById('tx-date').value = new Date().toISOString().split('T')[0];
+  openDialog('kdialog-tx');
+}
+function openModalCategories() {
+  // placeholder — eigenes Dialog-HTML noch hinzufügen
+  alert('Category Manager: noch nicht implementiert.');
+}
+
+/* ── Save Account ── */
+function saveAccount(andNew) {
+  const name   = document.getElementById('acc-name').value   || 'New Account';
+  const amount = parseFloat(document.getElementById('acc-amount').value) || 0;
+  const date   = document.getElementById('acc-date').value;
+  const kat    = document.getElementById('acc-kat').value;
+  const note   = document.getElementById('acc-note').value;
+  console.log('Account saved:', { name, amount, date, kat, note });
+  if (!andNew) closeDialog('kdialog-acc');
+  else {
+    // Felder leeren für nächsten Eintrag
+    document.getElementById('acc-name').value   = '';
+    document.getElementById('acc-amount').value = '';
+    document.getElementById('acc-note').value   = '';
+  }
+}
+
+/* ── Save Transaction ── */
+function saveTransaction(andNew) {
+  const date   = document.getElementById('tx-date').value;
+  const type   = document.getElementById('tx-type').value;
+  const amount = parseFloat(document.getElementById('tx-amount').value) || 0;
+  const src    = document.getElementById('tx-src').value;
+  const dst    = document.getElementById('tx-dst').value;
+  const kat    = document.getElementById('tx-kat').value;
+  const note   = document.getElementById('tx-note').value;
+  const tsp    = 'TSP-' + Date.now();
+
+  transactions.unshift({
+    date, desc: note || type + ' · ' + src,
+    kat, tsp,
+    basis: type === 'Deposit' ? 'Income' : 'Flex',
+    amount: type === 'Deposit' ? Math.abs(amount) : -Math.abs(amount),
+    status: 'open'
+  });
+  renderTx();
+
+  if (!andNew) closeDialog('kdialog-tx');
+  else {
+    document.getElementById('tx-amount').value = '';
+    document.getElementById('tx-note').value   = '';
+  }
+}
+
+function exportCSV() {
+  const rows = [['Date','Description','Category','TSP','Basis','Amount','Status']];
+  transactions.forEach(t => rows.push([t.date,t.desc,t.kat,t.tsp,t.basis,t.amount,t.status]));
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(rows.map(r=>r.join(';')).join('\n'));
+  a.download = 'SmartFi_export.csv'; a.click();
+}
+function importCSV() { alert('CSV/XLS Import: File upload not yet implemented.'); }
+
+renderTx();
+</script>
+</body>
+</html>
