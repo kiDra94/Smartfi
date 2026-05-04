@@ -1,0 +1,19 @@
+# everything inside the build directory
+build/
+.kdev4/
+.cache/
+
+# Kdevelop project files
+*.kdev4
+
+# backup files
+*~
+
+*.ii
+*.s
+*.o
+*.out
+*-swp
+
+.directory
+
