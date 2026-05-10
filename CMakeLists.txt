@@ -50,6 +50,7 @@ set(GUI_SRCS
   app.cpp
   smartfi_ui.cpp
   smartfi_menubar.cpp
+  smartfi_toolbar.cpp
   bussines_logic.cpp)
 
 add_executable(${PROJECT_NAME} ${GUI_SRCS})

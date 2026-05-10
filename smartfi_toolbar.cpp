@@ -1,0 +1,22 @@
+#include "smartfi_toolbar.hpp"
+#include <wx/artprov.h>
+#include <wx/wx.h>
+
+enum ToolID { New = 1, Save };
+
+SmartfiToolBar::SmartfiToolBar(wxFrame* parent) : wxToolBar(parent, wxID_ANY) {
+
+    AddTool(static_cast<int>(ToolID::New), "New",
+            wxArtProvider::GetBitmap(wxART_NEW));
+    AddTool(static_cast<int>(ToolID::Save), "Save",
+            wxArtProvider::GetBitmap(wxART_FILE_SAVE));
+    Realize();
+
+    Bind(wxEVT_TOOL, &SmartfiToolBar::onNew, this,
+         static_cast<int>(ToolID::New));
+    Bind(wxEVT_TOOL, &SmartfiToolBar::onSave, this,
+         static_cast<int>(ToolID::Save));
+}
+
+void SmartfiToolBar::onNew(wxCommandEvent& event) { /* ... */ }
+void SmartfiToolBar::onSave(wxCommandEvent& event) { /* ... */ }
