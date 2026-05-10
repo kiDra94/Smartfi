@@ -5,7 +5,7 @@
 #include <wx/wx.h>
 
 class SmartfiUI : public wxFrame {
-   public:
+  public:
     SmartfiUI(const wxString& title);
 };
 #endif  // SMARTFI_UI_HPP_INCLUDED
