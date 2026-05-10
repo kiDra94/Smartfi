@@ -1,3 +1,10 @@
+/**
+ * @file    smartfi_menubar.hpp
+ * @brief   Menu bar for SmartFi - Interface
+ * @author  Drazen Plavsic
+ * @author  Martin Orthacker
+ * @date    2026-05-10
+ */
 #ifndef SMARTFI_MENUBAR_HPP
 #define SMARTFI_MENUBAR_HPP
 

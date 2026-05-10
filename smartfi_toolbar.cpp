@@ -1,3 +1,10 @@
+/**
+ * @file    smartfi_toolbar.cpp
+ * @brief   Tool bar for SmartFi - Implementation
+ * @author  Drazen Plavsic
+ * @author  Martin Orthacker
+ * @date    2026-05-10
+ */
 #include "smartfi_toolbar.hpp"
 #include <wx/artprov.h>
 #include <wx/wx.h>

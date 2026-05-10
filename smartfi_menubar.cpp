@@ -1,3 +1,10 @@
+/**
+ * @file    smartfi_menubar.cpp
+ * @brief   Menu bar for SmartFi - Implementation
+ * @author  Drazen Plavsic
+ * @author  Martin Orthacker
+ * @date    2026-05-10
+ */
 #include "smartfi_menubar.hpp"
 #include <wx/wx.h>
 

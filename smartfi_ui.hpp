@@ -1,3 +1,10 @@
+/**
+ * @file    smartfi_ui.hpp
+ * @brief   Main window and layout of SmartFi - Interface
+ * @author  Drazen Plavsic
+ * @author  Martin Orthacker
+ * @date    2026-05-10
+ */
 #ifndef SMARTFI_UI_HPP_INCLUDED
 #define SMARTFI_UI_HPP_INCLUDED
 

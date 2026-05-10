@@ -1,3 +1,10 @@
+/**
+ * @file    smartfi_sidebar.hpp
+ * @brief   Navigation sidebar for SmartFi - Interface
+ * @author  Drazen Plavsic
+ * @author  Martin Orthacker
+ * @date    2026-05-10
+ */
 #ifndef SMARTFI_SIDEBAR_HPP
 #define SMARTFI_SIDEBAR_HPP
 

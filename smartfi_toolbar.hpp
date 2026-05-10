@@ -1,3 +1,10 @@
+/**
+ * @file    smartfi_toolbar.hpp
+ * @brief   Tool bar for SmartFi - Interface
+ * @author  Drazen Plavsic
+ * @author  Martin Orthacker
+ * @date    2026-05-10
+ */
 #ifndef SMARTFI_TOOLBAR_HPP
 #define SMARTFI_TOOLBAR_HPP
 

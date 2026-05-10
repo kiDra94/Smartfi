@@ -1,3 +1,10 @@
+/**
+ * @file    app.cpp
+ * @brief   Application entry point for SmartFi - Implementation
+ * @author  Drazen Plavsic
+ * @author  Martin Orthacker
+ * @date    2026-05-10
+ */
 #include "app.hpp"
 
 #include <wx/wx.h>
