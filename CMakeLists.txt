@@ -5,7 +5,7 @@ include(CMakeLists.config)
 
 
 set(TEST_SRCS
-  bussines_logic.cpp
+  src/logic/bussines_logic.cpp
   )
 include(FetchContent)
 FetchContent_Declare(
@@ -22,37 +22,40 @@ endif()
 
 # creating tests:
 foreach(sourcefile ${TEST_SRCS})
-  string(REPLACE ".cpp" "_test.cpp" testfile ${sourcefile})
-  string(REPLACE ".cpp" "" testexecutable ${testfile})
-  message(STATUS "${sourcefile} + ${testfile} => ${testexecutable}")
-  add_executable(${testexecutable} ${sourcefile} ${testfile})
-  target_link_libraries(${testexecutable} PRIVATE Catch2::Catch2WithMain)
+  string(REPLACE "src/logic/" "tests/" testfile ${sourcefile})
+  string(REPLACE ".cpp" "_test.cpp" testfile ${testfile})
+  string(REPLACE ".cpp" "" testname ${testfile})
+  string(REPLACE "tests/" "" testname ${testname})
+  message(STATUS "${sourcefile} + ${testfile} => ${testname}")
+  add_executable(${testname} ${sourcefile} ${testfile})
+  target_link_libraries(${testname} PRIVATE Catch2::Catch2WithMain)
 
-  if(EXISTS "./${testexecutable}")
+  if(EXISTS "./${testname}")
     # create ctest definitions (required by KDevelop's unit tests tool view)
-    execute_process(COMMAND ./${testexecutable} --list-tests -v quiet
+    execute_process(COMMAND ./${testname} --list-tests -v quiet
                     OUTPUT_VARIABLE test_case_names)
     string(REPLACE "\n" ";" test_cases "${test_case_names}")
     foreach(test_case ${test_cases})
-      message(STATUS "TEST_CASE: \"${testexecutable} ${test_case}\"")
-      add_test(NAME ${test_case} COMMAND ${testexecutable} ${test_case})
+      message(STATUS "TEST_CASE: \"${testname} ${test_case}\"")
+      add_test(NAME ${test_case} COMMAND ${testname} ${test_case})
     endforeach()
   else()
     message(STATUS "if you want to run per testcase `ctest`s in you IDE")
     message(STATUS "rerun `cmake ..` after building the test executables")
-    add_test(NAME ${testexecutable} COMMAND ${testexecutable})
+    add_test(NAME ${testname} COMMAND ${testname})
   endif()
 endforeach()
 
 # creating main app:
 
 set(GUI_SRCS
-  app.cpp
-  smartfi_ui.cpp
-  smartfi_menubar.cpp
-  smartfi_toolbar.cpp
-  smartfi_sidebar.cpp
-  bussines_logic.cpp)
+    src/app.cpp
+    src/ui/smartfi_ui.cpp
+    src/ui/smartfi_menubar.cpp
+    src/ui/smartfi_toolbar.cpp
+    src/ui/smartfi_sidebar.cpp
+    src/logic/bussines_logic.cpp)
 
 add_executable(${PROJECT_NAME} ${GUI_SRCS})
 target_link_libraries(${PROJECT_NAME} ${wxWidgets_LIBRARIES})
+target_include_directories(${PROJECT_NAME} PRIVATE src src/ui src/logic)
