@@ -49,6 +49,7 @@ endforeach()
 set(GUI_SRCS
   app.cpp
   smartfi_ui.cpp
+  smartfi_menubar.cpp
   bussines_logic.cpp)
 
 add_executable(${PROJECT_NAME} ${GUI_SRCS})
