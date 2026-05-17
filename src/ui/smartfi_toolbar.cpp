@@ -8,6 +8,7 @@
 #include "smartfi_toolbar.hpp"
 #include <wx/artprov.h>
 #include <wx/wx.h>
+#include "smartfi_dialog.hpp"
 
 enum ToolID { New = 1, Save };
 
@@ -25,5 +26,11 @@ SmartfiToolBar::SmartfiToolBar(wxFrame* parent) : wxToolBar(parent, wxID_ANY) {
          static_cast<int>(ToolID::Save));
 }
 
-void SmartfiToolBar::onNew(wxCommandEvent& event) { /* ... */ }
-void SmartfiToolBar::onSave(wxCommandEvent& event) { /* ... */ }
+void SmartfiToolBar::onNew(wxCommandEvent& event) {
+    SmartfiDialog dialog(this);
+    if (dialog.ShowModal() == wxID_OK) {
+        wxMessageBox("New data saved!",
+                     "About Nothing", wxOK | wxICON_INFORMATION);
+    }
+};
+void SmartfiToolBar::onSave(wxCommandEvent& event) { /* ... */ };

@@ -54,6 +54,7 @@ set(GUI_SRCS
     src/ui/smartfi_menubar.cpp
     src/ui/smartfi_toolbar.cpp
     src/ui/smartfi_sidebar.cpp
+    src/ui/smartfi_dialog.cpp
     src/logic/bussines_logic.cpp)
 
 add_executable(${PROJECT_NAME} ${GUI_SRCS})
