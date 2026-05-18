@@ -41,7 +41,7 @@ SmartfiDialog::SmartfiDialog(wxWindow* parent)
         buttonSizer->Add(btnSave, 0, wxRIGHT, 10);
         buttonSizer->Add(btnCancel, 0, wxRIGHT, 10);
 
-        mainSizer->Add(buttonSizer, 0, wxALIGN_RIGHT | wxBottom | wxRIGHT, 20);
+        mainSizer->Add(buttonSizer, 0, wxBOTTOM | wxRIGHT | wxLEFT, 20);
 
         SetSizerAndFit(mainSizer);
     };
