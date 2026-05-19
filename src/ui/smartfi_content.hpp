@@ -6,6 +6,9 @@
  * @date    2026-05-10
  */
 
+#ifndef SMARTFI_CONTENT_HPP_INCLUDED
+#define SMARTFI_CONTENT_HPP_INCLUDED
+
 #include <wx/webview.h>
 #include <wx/wx.h>
 
@@ -14,12 +17,14 @@ class SmartFIContent : public wxPanel {
     SmartFIContent(wxWindow* parent);
     ~SmartFIContent() = default;
 
-    void ShowDashboard();
-    void ShowTransaction();
-    void Refresh();
+    void showDashboard();
+    void showTransaction();
+    void updateData();
 
   private:
     wxWebView* webView_;
     void loadIndex();
     void onWebViewLoaded(wxWebViewEvent& event);
 };
+
+#endif  // SMARTFI_CONTENT_HPP_INCLUDED
