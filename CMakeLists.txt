@@ -61,5 +61,4 @@ set(GUI_SRCS
 add_executable(${PROJECT_NAME} ${GUI_SRCS})
 target_link_libraries(${PROJECT_NAME} ${wxWidgets_LIBRARIES})
 target_include_directories(${PROJECT_NAME} PRIVATE src src/ui src/logic)
-# Kopiert den Ordner 'web' aus src/ui in das Build-Verzeichnis
 file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/src/ui/web DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
