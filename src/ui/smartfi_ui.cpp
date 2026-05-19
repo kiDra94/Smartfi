@@ -16,6 +16,7 @@
 #include "smartfi_sidebar.hpp"
 #include "smartfi_toolbar.hpp"
 #include "smartfi_ui.hpp"
+#include "smartfi_content.hpp"
 
 SmartfiUI::SmartfiUI(const wxString& title)
     : wxFrame(nullptr, wxID_ANY, title) {
@@ -35,8 +36,7 @@ SmartfiUI::SmartfiUI(const wxString& title)
     wxBoxSizer* contentSizer = new wxBoxSizer(wxHORIZONTAL);
 
     SmartfiSidebar* sidebar = new SmartfiSidebar(panel);
-    wxPanel* content = new wxPanel(
-        panel);  // diese hier wird dann mit smartfi_content ausgetauscht wo wir das JS Dashboard und rest machen werden!
+    SmartFIContent* content = new SmartFIContent(panel);
     wxStaticLine* seperationLineV = new wxStaticLine(
         panel, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxLI_VERTICAL);
     contentSizer->Add(sidebar, 0, wxEXPAND | wxRIGHT, 1);

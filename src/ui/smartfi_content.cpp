@@ -5,4 +5,28 @@
  * @author  Martin Orthacker
  * @date    2026-05-10
  */
-//TODO: implement and add to CMakeLists.txt
+
+#include "smartfi_content.hpp"
+#include <wx/filename.h>
+#include <wx/stdpaths.h>
+
+SmartFIContent::SmartFIContent(wxWindow* parent) : wxPanel(parent) {
+	webView_ = wxWebView::New(this, wxID_ANY);
+
+	Bind(wxEVT_WEBVIEW_LOADED, &SmartFIContent::onWebViewLoaded, this);
+	loadIndex();
+}
+
+void SmartFIContent::loadIndex() {
+	wxFileName file(wxStandardPaths::Get().GetExecutablePath());
+	file.SetFullName("index.html");
+	file.AppendDir("web");
+
+	wxString url = wxFileName::FileNameToURL(file);
+	webView_->LoadURL(url);
+}
+
+void SmartFIContent::onWebViewLoaded(wxWebViewEvent& event) {
+	wxLogMessage("index.html geladen");
+	event.Skip();
+}

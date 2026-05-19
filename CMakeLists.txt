@@ -15,7 +15,7 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(Catch2)
 
-find_package(wxWidgets REQUIRED COMPONENTS net core base)
+find_package(wxWidgets REQUIRED COMPONENTS webview net core base)
 if(wxWidgets_USE_FILE) # not defined in CONFIG mode
     include(${wxWidgets_USE_FILE})
 endif()
@@ -55,6 +55,7 @@ set(GUI_SRCS
     src/ui/smartfi_toolbar.cpp
     src/ui/smartfi_sidebar.cpp
     src/ui/smartfi_dialog.cpp
+    src/ui/smartfi_content.cpp
     src/logic/bussines_logic.cpp)
 
 add_executable(${PROJECT_NAME} ${GUI_SRCS})
