@@ -13,6 +13,10 @@
 SmartFIContent::SmartFIContent(wxWindow* parent) : wxPanel(parent) {
 	webView_ = wxWebView::New(this, wxID_ANY);
 
+	wxBoxSizer* sizer = new wxBoxSizer(wxVERTICAL);
+    sizer->Add(webView_, 1, wxEXPAND);
+    SetSizer(sizer);
+
 	Bind(wxEVT_WEBVIEW_LOADED, &SmartFIContent::onWebViewLoaded, this);
 	loadIndex();
 }
@@ -27,6 +31,5 @@ void SmartFIContent::loadIndex() {
 }
 
 void SmartFIContent::onWebViewLoaded(wxWebViewEvent& event) {
-	wxLogMessage("index.html geladen");
 	event.Skip();
 }
