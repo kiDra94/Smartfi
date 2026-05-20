@@ -1,6 +1,6 @@
 /**
- * @file    smartfi_sidebar.cpp
- * @brief   Navigation sidebar for SmartFi - Implementation
+ * @file    smartfi_dialog.cpp
+ * @brief   Dialogs for SmartFi - Implementation
  * @author  Drazen Plavsic
  * @author  Martin Orthacker
  * @date    2026-05-10
@@ -24,7 +24,7 @@ SmartfiDialog::SmartfiDialog(wxWindow* parent)
 
         inputfieldSizer->Add(new wxStaticText(this, wxID_ANY, "Label 2"), 0, wxALIGN_RIGHT | wxALIGN_CENTER_VERTICAL);
         wxTextCtrl* input02 = new wxTextCtrl(this, wxID_ANY);
-        input01->SetHint("Just a suggestion");
+        input02->SetHint("Just a suggestion");
         inputfieldSizer->Add(input02, 1, wxEXPAND);
 
         inputfieldSizer->Add(new wxStaticText(this, wxID_ANY, "Date"), 0, wxALIGN_RIGHT | wxALIGN_CENTER_VERTICAL);
