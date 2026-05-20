@@ -22,10 +22,9 @@ endif()
 
 # creating tests:
 foreach(sourcefile ${TEST_SRCS})
-  string(REPLACE "src/logic/" "tests/" testfile ${sourcefile})
-  string(REPLACE ".cpp" "_test.cpp" testfile ${testfile})
+  string(REPLACE ".cpp" "_test.cpp" testfile ${sourcefile})
   string(REPLACE ".cpp" "" testname ${testfile})
-  string(REPLACE "tests/" "" testname ${testname})
+  string(REPLACE "src/logic/" "" testname ${testname})
   message(STATUS "${sourcefile} + ${testfile} => ${testname}")
   add_executable(${testname} ${sourcefile} ${testfile})
   target_link_libraries(${testname} PRIVATE Catch2::Catch2WithMain)
