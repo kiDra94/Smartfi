@@ -43,9 +43,9 @@ In progress!
 Contributions are more than welcome! 
 
 1.  Fork the project.
-2.  Create a feature branch (`git checkout -b feature/AmazingFeature`).
-3.  Commit your changes (`git commit -m 'Add some amazing feature'`).
-4.  Push to the branch (`git push origin feature/AmazingFeature`).
+2.  Create a feature branch (`git checkout -b feature/[issue-nbr]/AmazingFeature`).
+3.  Commit your changes (`git commit -m '#[issue-nbr]: Add some amazing feature'`).
+4.  Push to the branch (`git push origin feature/[issue-nbr]/AmazingFeature`).
 5.  Open a Pull Request.
 
 
