@@ -12,6 +12,8 @@ struct Category {
     std::string type;
     bool is_fav;
 };
+
+// prevent error by initializing empty json-keys with default values:
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Category, _id, name, type,
                                                 is_fav)
 
