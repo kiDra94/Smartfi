@@ -55,7 +55,8 @@ set(GUI_SRCS
     src/ui/smartfi_sidebar.cpp
     src/ui/smartfi_dialog.cpp
     src/ui/smartfi_content.cpp
-    src/logic/smartfi_logic.cpp)
+    src/logic/smartfi_logic.cpp
+    src/logic/db.cpp)
 
 add_executable(${PROJECT_NAME} ${GUI_SRCS})
 target_link_libraries(${PROJECT_NAME} ${wxWidgets_LIBRARIES})
