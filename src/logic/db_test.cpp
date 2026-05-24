@@ -9,12 +9,24 @@
 #include "db.hpp"
 #include <catch2/catch_test_macros.hpp>
 #include <fstream>
+#include <filesystem>
+
+// helper for cleaning up:
+struct FileCleaner {
+    std::string filename;
+    explicit FileCleaner(std::string name) : filename(name) {}
+    // destructor!
+    ~FileCleaner() {
+        std::filesystem::remove(filename);
+    }
+};
 
 TEST_CASE("Database: empty file (0 Bytes)", "[database]") {
     const std::string test_file = "empty_test.json";
 
     // create file with 0 byte:
     std::ofstream out(test_file);
+    FileCleaner cleaner(test_file);
     out.close();
 
     Database db(test_file);
@@ -39,6 +51,7 @@ TEST_CASE("Database: corrupt JSON (synthax)", "[database]") {
     const std::string test_file = "corrupted_test.json";
 
     // missing bracket in json-file
+    FileCleaner cleaner(test_file);
     std::ofstream out(test_file);
     out << "{ \"transactions\": [ { \"amount\": 100.0 } ]";
     out.close();
@@ -51,6 +64,7 @@ TEST_CASE("Database: corrupt JSON (synthax)", "[database]") {
 
 TEST_CASE("Database: valid json correctly parsed", "[database]") {
     const std::string test_file = "valid_test.json";
+    FileCleaner cleaner(test_file);
 
     std::ofstream out(test_file);
     out << R"({
