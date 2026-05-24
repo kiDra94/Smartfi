@@ -12,14 +12,14 @@
 #include <wx/wx.h>
 #endif
 
+#include "smartfi_content.hpp"
 #include "smartfi_menubar.hpp"
 #include "smartfi_sidebar.hpp"
 #include "smartfi_toolbar.hpp"
 #include "smartfi_ui.hpp"
-#include "smartfi_content.hpp"
 
-SmartfiUI::SmartfiUI(const wxString& title)
-    : wxFrame(nullptr, wxID_ANY, title) {
+SmartfiUI::SmartfiUI(const wxString& title, Database* db)
+    : wxFrame(nullptr, wxID_ANY, title), data_(db) {
 
     SetMenuBar(new SmartfiMenuBar());
     SetToolBar(new SmartfiToolBar(this));
@@ -49,4 +49,8 @@ SmartfiUI::SmartfiUI(const wxString& title)
 
     CreateStatusBar();
     SetStatusText("Welcome to SMARTFI!");
+}
+
+SmartfiUI::~SmartfiUI() {
+    delete data_;
 }
