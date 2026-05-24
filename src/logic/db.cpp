@@ -11,7 +11,7 @@
 #include <fstream>
 #include <iostream>
 
-Database::Database(std::string& filename) : filename_(filename) {}
+Database::Database(const std::string& filename) : filename_(filename) {}
 
 bool Database::load() {
     std::ifstream file(filename_);

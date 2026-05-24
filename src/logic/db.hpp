@@ -15,7 +15,7 @@
 
 class Database {
   public:
-    explicit Database(std::string& filename);
+    explicit Database(const std::string& filename);
 
     bool load();
     bool save();
