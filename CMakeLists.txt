@@ -6,6 +6,7 @@ include(CMakeLists.config)
 
 set(TEST_SRCS
   src/logic/smartfi_logic.cpp
+  src/logic/db.cpp
   )
 include(FetchContent)
 FetchContent_Declare(
