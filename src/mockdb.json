@@ -193,7 +193,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_0dd8ac1f",
@@ -204,7 +204,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_28f0aa37",
@@ -215,7 +215,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_8c9b3348",
@@ -226,7 +226,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_cbd89bcc",
@@ -237,7 +237,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_fcf92a44",
@@ -248,7 +248,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_8bbdfc86",
@@ -259,7 +259,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_c9442978",
@@ -270,7 +270,7 @@
             "currency": "EUR",
             "comment": "SZS",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_09879022",
@@ -281,7 +281,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_d298afe1",
@@ -292,7 +292,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_df4746c7",
@@ -303,7 +303,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_7ff9afd9",
@@ -314,7 +314,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_00ecf4fe",
@@ -325,7 +325,7 @@
             "currency": "EUR",
             "comment": "Hygiene",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_0327ac4a",
@@ -336,7 +336,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_4a490265",
@@ -347,7 +347,7 @@
             "currency": "EUR",
             "comment": "Vacuum cleaner",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_e3db050d",
@@ -358,7 +358,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_c6745c37",
@@ -369,7 +369,7 @@
             "currency": "EUR",
             "comment": "Let Rajan sir Tijana dace bubcu",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_d1701de5",
@@ -380,7 +380,7 @@
             "currency": "EUR",
             "comment": "Fond",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_4d5d1fe8",
@@ -391,7 +391,7 @@
             "currency": "EUR",
             "comment": "Car insurance",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_4d301f87",
@@ -402,7 +402,7 @@
             "currency": "EUR",
             "comment": "Car",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_a1b8f6e1",
@@ -413,7 +413,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_9b46f414",
@@ -424,7 +424,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_1a060a4a",
@@ -435,7 +435,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_620a05df",
@@ -446,7 +446,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_e9c90484",
@@ -457,7 +457,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_9122dae8",
@@ -468,7 +468,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_0f10398b",
@@ -479,7 +479,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_ab8d30e4",
@@ -490,7 +490,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_6a7c5ac2",
@@ -501,7 +501,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_fd0d78c3",
@@ -512,7 +512,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_a551530c",
@@ -523,7 +523,7 @@
             "currency": "EUR",
             "comment": "Mirna phone",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_e3fa940c",
@@ -534,7 +534,7 @@
             "currency": "EUR",
             "comment": "Mirna phone",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_60f29a28",
@@ -545,7 +545,7 @@
             "currency": "EUR",
             "comment": "Sneakers",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_d3a6af82",
@@ -556,7 +556,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_579d7e01",
@@ -567,7 +567,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_cae65315",
@@ -578,7 +578,7 @@
             "currency": "EUR",
             "comment": "MTL",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2b94d374",
@@ -589,7 +589,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_961fb9df",
@@ -600,7 +600,7 @@
             "currency": "EUR",
             "comment": "SZS",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_d6c1fb03",
@@ -611,7 +611,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_d46610dc",
@@ -622,7 +622,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_1fb2f132",
@@ -633,7 +633,7 @@
             "currency": "EUR",
             "comment": "Fond",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_a00b3ff0",
@@ -644,7 +644,7 @@
             "currency": "EUR",
             "comment": "Car insurance",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_73115be5",
@@ -655,7 +655,7 @@
             "currency": "EUR",
             "comment": "Car",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_e740064f",
@@ -666,7 +666,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_26526bde",
@@ -677,7 +677,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_01b62ab4",
@@ -688,7 +688,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_98d75f4e",
@@ -699,7 +699,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_c7cf07f7",
@@ -710,7 +710,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_89a8cb0a",
@@ -721,7 +721,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_7c34b8ba",
@@ -732,7 +732,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_df81158a",
@@ -743,7 +743,7 @@
             "currency": "EUR",
             "comment": "Transferred to Japan",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_245d4b85",
@@ -754,7 +754,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_4f57b833",
@@ -765,7 +765,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2ec9a339",
@@ -776,7 +776,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_752ea9f0",
@@ -787,7 +787,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_45684f16",
@@ -798,7 +798,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_1dcfe20a",
@@ -809,7 +809,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_9fb3638a",
@@ -820,7 +820,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_6e961ad9",
@@ -831,7 +831,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_d562c014",
@@ -842,7 +842,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_1a0c9d27",
@@ -853,7 +853,7 @@
             "currency": "EUR",
             "comment": "Hadi",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_9b8859de",
@@ -864,7 +864,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2b800498",
@@ -875,7 +875,7 @@
             "currency": "EUR",
             "comment": "SZS",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_77d7f1bd",
@@ -886,7 +886,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_93e928c2",
@@ -897,7 +897,7 @@
             "currency": "EUR",
             "comment": "Fond",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_6dcee23e",
@@ -908,7 +908,7 @@
             "currency": "EUR",
             "comment": "Car insurance",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_4218e42e",
@@ -919,7 +919,7 @@
             "currency": "EUR",
             "comment": "Car",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_1084f422",
@@ -930,7 +930,7 @@
             "currency": "EUR",
             "comment": "Banka",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_3a94f34d",
@@ -941,7 +941,7 @@
             "currency": "EUR",
             "comment": "Monastery Mother Thekla",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_3fcd2818",
@@ -952,7 +952,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_1d412d6f",
@@ -963,7 +963,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_d8630fb9",
@@ -974,7 +974,7 @@
             "currency": "EUR",
             "comment": "Hadiju",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_1f91d705",
@@ -985,7 +985,7 @@
             "currency": "EUR",
             "comment": "Accommodation BG",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_76a075bb",
@@ -996,7 +996,7 @@
             "currency": "EUR",
             "comment": "Post office",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_20b07af9",
@@ -1007,7 +1007,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_68726ce4",
@@ -1018,7 +1018,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2d58ad7a",
@@ -1029,7 +1029,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_45430772",
@@ -1040,7 +1040,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_34279923",
@@ -1051,7 +1051,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2bc71fc5",
@@ -1062,7 +1062,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2d6086c7",
@@ -1073,7 +1073,7 @@
             "currency": "EUR",
             "comment": "Hadiju",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_0517d68b",
@@ -1084,7 +1084,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_39430537",
@@ -1095,7 +1095,7 @@
             "currency": "EUR",
             "comment": "Popadija tablets",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_5d860bdf",
@@ -1106,7 +1106,7 @@
             "currency": "EUR",
             "comment": "Netfliks",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_5e214279",
@@ -1117,7 +1117,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_e1613a1c",
@@ -1128,7 +1128,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_da41ac74",
@@ -1139,7 +1139,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_84e322b9",
@@ -1150,7 +1150,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_03ae249c",
@@ -1161,7 +1161,7 @@
             "currency": "EUR",
             "comment": "Car",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_bd5bd989",
@@ -1172,7 +1172,7 @@
             "currency": "EUR",
             "comment": "Fond",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_af6127b0",
@@ -1183,7 +1183,7 @@
             "currency": "EUR",
             "comment": "Car insurance",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_9f0b735d",
@@ -1194,7 +1194,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_b47634f4",
@@ -1205,7 +1205,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_f682fd27",
@@ -1216,7 +1216,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_af290e45",
@@ -1227,7 +1227,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_5922791a",
@@ -1238,7 +1238,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_524eafae",
@@ -1249,7 +1249,7 @@
             "currency": "EUR",
             "comment": "Gifts and other things",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_29ef7f44",
@@ -1260,7 +1260,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_f6a1e133",
@@ -1271,7 +1271,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_cfb2ef26",
@@ -1282,7 +1282,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_76a57542",
@@ -1293,7 +1293,7 @@
             "currency": "EUR",
             "comment": "Blankets for apartment",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_c0c62ec9",
@@ -1304,7 +1304,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_29a622bb",
@@ -1315,7 +1315,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_54641c00",
@@ -1326,7 +1326,7 @@
             "currency": "EUR",
             "comment": "Fine",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_ca007307",
@@ -1337,7 +1337,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_fb784963",
@@ -1348,7 +1348,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_fdc5dffe",
@@ -1359,7 +1359,7 @@
             "currency": "EUR",
             "comment": "Scarves",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_970cab2d",
@@ -1370,7 +1370,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_cc58230b",
@@ -1381,7 +1381,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_4410a3ad",
@@ -1392,7 +1392,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_a8f89fe7",
@@ -1403,7 +1403,7 @@
             "currency": "EUR",
             "comment": "Adobe paket",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_c8184256",
@@ -1414,7 +1414,7 @@
             "currency": "EUR",
             "comment": "Fond",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_ed19a20e",
@@ -1425,7 +1425,7 @@
             "currency": "EUR",
             "comment": "Car insurance",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_d087c6fb",
@@ -1436,7 +1436,7 @@
             "currency": "EUR",
             "comment": "Car",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_c0fd0e4a",
@@ -1447,7 +1447,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_b35bfea1",
@@ -1458,7 +1458,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_af502592",
@@ -1469,7 +1469,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_242c4367",
@@ -1480,7 +1480,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_f653f14e",
@@ -1491,7 +1491,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_75be8ffe",
@@ -1502,7 +1502,7 @@
             "currency": "EUR",
             "comment": "Katja rodjendan",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_53b6585f",
@@ -1513,7 +1513,7 @@
             "currency": "EUR",
             "comment": "Transport Bibac",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_30801ece",
@@ -1524,7 +1524,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2a07c4f6",
@@ -1535,7 +1535,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_fb618a77",
@@ -1546,7 +1546,7 @@
             "currency": "EUR",
             "comment": "Kazina",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_d7ec6535",
@@ -1557,7 +1557,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_79399c28",
@@ -1568,7 +1568,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_d4f91af1",
@@ -1579,7 +1579,7 @@
             "currency": "EUR",
             "comment": "Fond",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_799afac2",
@@ -1590,7 +1590,7 @@
             "currency": "EUR",
             "comment": "Car insurance",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_285ca7bc",
@@ -1601,7 +1601,7 @@
             "currency": "EUR",
             "comment": "Car",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2c97da72",
@@ -1612,7 +1612,7 @@
             "currency": "EUR",
             "comment": "Temu",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_b82a58c5",
@@ -1623,7 +1623,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_81d906ff",
@@ -1634,7 +1634,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_04214b72",
@@ -1645,7 +1645,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_ab3cb539",
@@ -1656,7 +1656,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_1432cacc",
@@ -1667,7 +1667,7 @@
             "currency": "EUR",
             "comment": "Parking",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_188c5b8b",
@@ -1678,7 +1678,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_8cca8932",
@@ -1689,7 +1689,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_339b6d52",
@@ -1700,7 +1700,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_496ca5af",
@@ -1711,7 +1711,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_f3fb9cc9",
@@ -1722,7 +1722,7 @@
             "currency": "EUR",
             "comment": "Decoration",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2675b457",
@@ -1733,7 +1733,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_de151b3c",
@@ -1744,7 +1744,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_f0b762e4",
@@ -1755,7 +1755,7 @@
             "currency": "EUR",
             "comment": "Maska",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_04e8a279",
@@ -1766,7 +1766,7 @@
             "currency": "EUR",
             "comment": "Fond",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_7530287b",
@@ -1777,7 +1777,7 @@
             "currency": "EUR",
             "comment": "Car insurance",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_3e99f8da",
@@ -1788,7 +1788,7 @@
             "currency": "EUR",
             "comment": "Car",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_24d29758",
@@ -1799,7 +1799,7 @@
             "currency": "EUR",
             "comment": "Swimsuit HM",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_3ed41e47",
@@ -1810,7 +1810,7 @@
             "currency": "EUR",
             "comment": "SZS",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_d90bc927",
@@ -1821,7 +1821,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_39aa3ac3",
@@ -1832,7 +1832,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_0ce27291",
@@ -1843,7 +1843,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_74488257",
@@ -1854,7 +1854,7 @@
             "currency": "EUR",
             "comment": "Fond",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_b36ef846",
@@ -1865,7 +1865,7 @@
             "currency": "EUR",
             "comment": "Car insurance",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_20e54054",
@@ -1876,7 +1876,7 @@
             "currency": "EUR",
             "comment": "Car",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_f35192d3",
@@ -1887,7 +1887,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_e6bbc9f6",
@@ -1898,7 +1898,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_438b2dfb",
@@ -1909,7 +1909,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_378a038b",
@@ -1920,7 +1920,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_8765be4d",
@@ -1931,7 +1931,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_63ebdf12",
@@ -1942,7 +1942,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_b7f1a80f",
@@ -1953,7 +1953,7 @@
             "currency": "EUR",
             "comment": "SZS",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_6fc675f4",
@@ -1964,7 +1964,7 @@
             "currency": "EUR",
             "comment": "Kontoführung",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_311a8052",
@@ -1975,7 +1975,7 @@
             "currency": "EUR",
             "comment": "Car",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_14208bbe",
@@ -1986,7 +1986,7 @@
             "currency": "EUR",
             "comment": "Car insurance",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_92474e2c",
@@ -1997,7 +1997,7 @@
             "currency": "EUR",
             "comment": "Fond",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_5f50fd8b",
@@ -2008,7 +2008,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_b08aca60",
@@ -2019,7 +2019,7 @@
             "currency": "EUR",
             "comment": "Nikshicka Zhupa",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_f1c419fe",
@@ -2030,7 +2030,7 @@
             "currency": "EUR",
             "comment": "Christening and wedding",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_48cda197",
@@ -2041,7 +2041,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_0f30b68d",
@@ -2052,7 +2052,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_82195018",
@@ -2063,7 +2063,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_0123d763",
@@ -2074,7 +2074,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_570a4086",
@@ -2085,7 +2085,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_d368e35c",
@@ -2096,7 +2096,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_1c8fe325",
@@ -2107,7 +2107,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_561e6ff2",
@@ -2118,7 +2118,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_58148dd9",
@@ -2129,7 +2129,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_9ade6c32",
@@ -2140,7 +2140,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_28cbff70",
@@ -2151,7 +2151,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_7bd17f0a",
@@ -2162,7 +2162,7 @@
             "currency": "EUR",
             "comment": "Korana ko rana",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_6357c706",
@@ -2173,7 +2173,7 @@
             "currency": "EUR",
             "comment": "Backpack t-shirts socks",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_85e5e6c8",
@@ -2184,7 +2184,7 @@
             "currency": "EUR",
             "comment": "Fond",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_0affb7af",
@@ -2195,7 +2195,7 @@
             "currency": "EUR",
             "comment": "Car insurance",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_e3636828",
@@ -2206,7 +2206,7 @@
             "currency": "EUR",
             "comment": "Car",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_739958b6",
@@ -2217,7 +2217,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_8c9a8e4d",
@@ -2228,7 +2228,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_805c823a",
@@ -2239,7 +2239,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_52d81288",
@@ -2250,7 +2250,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_4b0a4fb7",
@@ -2261,7 +2261,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_6ddbf70b",
@@ -2272,7 +2272,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_fd8eca5b",
@@ -2283,7 +2283,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_c3cc809c",
@@ -2294,7 +2294,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_9347a001",
@@ -2305,7 +2305,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_e13344a7",
@@ -2316,7 +2316,7 @@
             "currency": "EUR",
             "comment": "Fine",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_af5873d6",
@@ -2327,7 +2327,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_3e6e9d81",
@@ -2338,7 +2338,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_bb146d17",
@@ -2349,7 +2349,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_65b9296b",
@@ -2360,7 +2360,7 @@
             "currency": "EUR",
             "comment": "Clothes fuel and other",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_c41abbf6",
@@ -2371,7 +2371,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_b3db3c1f",
@@ -2382,7 +2382,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_88c4325e",
@@ -2393,7 +2393,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_cc3696b8",
@@ -2404,7 +2404,7 @@
             "currency": "EUR",
             "comment": "Keyboard and mouse",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_017efdb8",
@@ -2415,7 +2415,7 @@
             "currency": "EUR",
             "comment": "Grisha slava",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_baa6ea45",
@@ -2426,7 +2426,7 @@
             "currency": "EUR",
             "comment": "Fond",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_5316de6e",
@@ -2437,7 +2437,7 @@
             "currency": "EUR",
             "comment": "Car insurance",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_a9d40dbf",
@@ -2448,7 +2448,7 @@
             "currency": "EUR",
             "comment": "Car",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_6e9feba1",
@@ -2459,7 +2459,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_53d98a62",
@@ -2470,7 +2470,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_560d76be",
@@ -2481,7 +2481,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2af2064a",
@@ -2492,7 +2492,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_9ef64dec",
@@ -2503,7 +2503,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_c4a578e9",
@@ -2514,7 +2514,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_4e570eb8",
@@ -2525,7 +2525,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_8e5b9bb1",
@@ -2536,7 +2536,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_3c8a832d",
@@ -2547,7 +2547,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_ffa649df",
@@ -2558,7 +2558,7 @@
             "currency": "EUR",
             "comment": "Adapter DVI-HDMI",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_fea4e0ca",
@@ -2569,7 +2569,7 @@
             "currency": "EUR",
             "comment": "Linuks majica",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_e56e8b91",
@@ -2580,7 +2580,7 @@
             "currency": "EUR",
             "comment": "Kumu majica",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_fd9be6c9",
@@ -2591,7 +2591,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_f1f60b6d",
@@ -2602,7 +2602,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_e37b9a28",
@@ -2613,7 +2613,7 @@
             "currency": "EUR",
             "comment": "Bibac top-up",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_23eadda5",
@@ -2624,7 +2624,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_be5df4d3",
@@ -2635,7 +2635,7 @@
             "currency": "EUR",
             "comment": "Wedding dresses",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_6b795987",
@@ -2646,7 +2646,7 @@
             "currency": "EUR",
             "comment": "Fond",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_590fa047",
@@ -2657,7 +2657,7 @@
             "currency": "EUR",
             "comment": "Car insurance",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_f13d764b",
@@ -2668,7 +2668,7 @@
             "currency": "EUR",
             "comment": "Car",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_151e9f1c",
@@ -2679,7 +2679,7 @@
             "currency": "EUR",
             "comment": "Kontopaket",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_81e745f7",
@@ -2690,7 +2690,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_9b81067d",
@@ -2701,7 +2701,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_fdf3283b",
@@ -2712,7 +2712,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_3af9b084",
@@ -2723,7 +2723,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_6ef22588",
@@ -2734,7 +2734,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_3be2d2d8",
@@ -2745,7 +2745,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_fdc0a13a",
@@ -2756,7 +2756,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_db9c1efd",
@@ -2767,7 +2767,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_8c8858f6",
@@ -2778,7 +2778,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_7759faeb",
@@ -2789,7 +2789,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_69d024bd",
@@ -2800,7 +2800,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_70295dbb",
@@ -2811,7 +2811,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_89ab230b",
@@ -2822,7 +2822,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_1c11d9c3",
@@ -2833,7 +2833,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_b4e69a8a",
@@ -2844,7 +2844,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_eedda928",
@@ -2855,7 +2855,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_dbf3353b",
@@ -2866,7 +2866,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2bd8a11c",
@@ -2877,7 +2877,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_e6f96537",
@@ -2888,7 +2888,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_235fb74c",
@@ -2899,7 +2899,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_371c8622",
@@ -2910,7 +2910,7 @@
             "currency": "EUR",
             "comment": "Physio",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_694c5141",
@@ -2921,7 +2921,7 @@
             "currency": "EUR",
             "comment": "Fond",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_39b89c19",
@@ -2932,7 +2932,7 @@
             "currency": "EUR",
             "comment": "Car insurance",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_b645e47c",
@@ -2943,7 +2943,7 @@
             "currency": "EUR",
             "comment": "Car",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_01b22416",
@@ -2954,7 +2954,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_693c57f4",
@@ -2965,7 +2965,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_211184f6",
@@ -2976,7 +2976,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_0f1f6d0f",
@@ -2987,7 +2987,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_4ba21b85",
@@ -2998,7 +2998,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_35689c3c",
@@ -3009,7 +3009,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_7340a191",
@@ -3020,7 +3020,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_9d0947d4",
@@ -3031,7 +3031,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_74dd1f06",
@@ -3042,7 +3042,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_e6e5eb08",
@@ -3053,7 +3053,7 @@
             "currency": "EUR",
             "comment": "Flight to Amsterdam",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_5f178378",
@@ -3064,7 +3064,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_f781d3d9",
@@ -3075,7 +3075,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_5b82451c",
@@ -3086,7 +3086,7 @@
             "currency": "EUR",
             "comment": "SZS",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_677e8761",
@@ -3097,7 +3097,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_5c6701ca",
@@ -3108,7 +3108,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2c3af954",
@@ -3119,7 +3119,7 @@
             "currency": "EUR",
             "comment": "Phone",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_77b1686d",
@@ -3130,7 +3130,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_e1712285",
@@ -3141,7 +3141,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2c6a706d",
@@ -3152,7 +3152,7 @@
             "currency": "EUR",
             "comment": "Netfliks",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_f22ef383",
@@ -3163,7 +3163,7 @@
             "currency": "EUR",
             "comment": "Parking",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_249a8471",
@@ -3174,7 +3174,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_18797327",
@@ -3185,7 +3185,7 @@
             "currency": "EUR",
             "comment": "Fond",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_e44f4528",
@@ -3196,7 +3196,7 @@
             "currency": "EUR",
             "comment": "Car insurance",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_75ec3f07",
@@ -3207,7 +3207,7 @@
             "currency": "EUR",
             "comment": "Car",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_c3826287",
@@ -3218,7 +3218,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_bd1fdae0",
@@ -3229,7 +3229,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_b385c0ab",
@@ -3240,7 +3240,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_c8da3aa4",
@@ -3251,7 +3251,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_ab1c2a61",
@@ -3262,7 +3262,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_c51d6739",
@@ -3273,7 +3273,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_d892c108",
@@ -3284,7 +3284,7 @@
             "currency": "EUR",
             "comment": "Haircut",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_a52cc041",
@@ -3295,7 +3295,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_6e1a8fd4",
@@ -3306,7 +3306,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_ef31b6c6",
@@ -3317,7 +3317,7 @@
             "currency": "EUR",
             "comment": "Vignette",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_631b943d",
@@ -3328,7 +3328,7 @@
             "currency": "EUR",
             "comment": "Fine",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_9ab1c5db",
@@ -3339,7 +3339,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_319af383",
@@ -3350,7 +3350,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_e31ece65",
@@ -3361,7 +3361,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_6c390079",
@@ -3372,7 +3372,7 @@
             "currency": "EUR",
             "comment": "Kaca",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_d6c0e836",
@@ -3383,7 +3383,7 @@
             "currency": "EUR",
             "comment": "KAZAMAT",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_c7b895bd",
@@ -3394,7 +3394,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_387b6cf0",
@@ -3405,7 +3405,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_d68ba512",
@@ -3416,7 +3416,7 @@
             "currency": "EUR",
             "comment": "Cream",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_4e51c2ef",
@@ -3427,7 +3427,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_1ac01967",
@@ -3438,7 +3438,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_7f25b14f",
@@ -3449,7 +3449,7 @@
             "currency": "EUR",
             "comment": "Alpenferajn",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_7ce6ca2b",
@@ -3460,7 +3460,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_55989306",
@@ -3471,7 +3471,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_ea65c249",
@@ -3482,7 +3482,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_7abc8542",
@@ -3493,7 +3493,7 @@
             "currency": "EUR",
             "comment": "Fond",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_e7466e48",
@@ -3504,7 +3504,7 @@
             "currency": "EUR",
             "comment": "Car insurance",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_faae6ccf",
@@ -3515,7 +3515,7 @@
             "currency": "EUR",
             "comment": "Car",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_526a20e2",
@@ -3526,7 +3526,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_e996afb5",
@@ -3537,7 +3537,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_6c3b12e0",
@@ -3548,7 +3548,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_00c72c0b",
@@ -3559,7 +3559,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_16bb3ee0",
@@ -3570,7 +3570,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_96c3dd0c",
@@ -3581,7 +3581,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_3f4c5b6c",
@@ -3592,7 +3592,7 @@
             "currency": "EUR",
             "comment": "Washing",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2f3664d2",
@@ -3603,7 +3603,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_8a137f71",
@@ -3614,7 +3614,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_c9316d5a",
@@ -3625,7 +3625,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_1a0337b9",
@@ -3636,7 +3636,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_c8721ba3",
@@ -3647,7 +3647,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_3340223c",
@@ -3658,7 +3658,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_f437f205",
@@ -3669,7 +3669,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_41b89428",
@@ -3680,7 +3680,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_edfbf3f8",
@@ -3691,7 +3691,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_48e7b29e",
@@ -3702,7 +3702,7 @@
             "currency": "EUR",
             "comment": "Bibac hair spray",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_4b237f68",
@@ -3713,7 +3713,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_1bde286e",
@@ -3724,7 +3724,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_e1ebbc82",
@@ -3735,7 +3735,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_87e00d2b",
@@ -3746,7 +3746,7 @@
             "currency": "EUR",
             "comment": "Top-up bibac",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2e428d05",
@@ -3757,7 +3757,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_82f1d08f",
@@ -3768,7 +3768,7 @@
             "currency": "EUR",
             "comment": "Pads",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_c12d9b2f",
@@ -3779,7 +3779,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_26c804e4",
@@ -3790,7 +3790,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_cfea8b15",
@@ -3801,7 +3801,7 @@
             "currency": "EUR",
             "comment": "Fuel BL",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_5a933e45",
@@ -3812,7 +3812,7 @@
             "currency": "EUR",
             "comment": "Book popsy",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_f959e841",
@@ -3823,7 +3823,7 @@
             "currency": "EUR",
             "comment": "Fond",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_fe3fedde",
@@ -3834,7 +3834,7 @@
             "currency": "EUR",
             "comment": "Car insurance",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_689bd435",
@@ -3845,7 +3845,7 @@
             "currency": "EUR",
             "comment": "Car",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_7b910786",
@@ -3856,7 +3856,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_153f07e0",
@@ -3867,7 +3867,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_e65b0c81",
@@ -3878,7 +3878,7 @@
             "currency": "EUR",
             "comment": "Mulled wine",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_3f04539f",
@@ -3889,7 +3889,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_783644b8",
@@ -3900,7 +3900,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_d849c0de",
@@ -3911,7 +3911,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_89b99250",
@@ -3922,7 +3922,7 @@
             "currency": "EUR",
             "comment": "Hadishone",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_773cf237",
@@ -3933,7 +3933,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_37d86643",
@@ -3944,7 +3944,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_80cb951b",
@@ -3955,7 +3955,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_3f8a2dc9",
@@ -3966,7 +3966,7 @@
             "currency": "EUR",
             "comment": "Saint Sava ball Vienna",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_a05d857e",
@@ -3977,7 +3977,7 @@
             "currency": "EUR",
             "comment": "Bibac top-up",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_1e74a077",
@@ -3988,7 +3988,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_0cd863fb",
@@ -3999,7 +3999,7 @@
             "currency": "EUR",
             "comment": "Netfliks",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_93faca49",
@@ -4010,7 +4010,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_42c2a66c",
@@ -4021,7 +4021,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2d0f0b6b",
@@ -4032,7 +4032,7 @@
             "currency": "EUR",
             "comment": "SZS",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_fb6711b8",
@@ -4043,7 +4043,7 @@
             "currency": "EUR",
             "comment": "SZS Braca",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_4864acb1",
@@ -4054,7 +4054,7 @@
             "currency": "EUR",
             "comment": "Calendar mountaineering association",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_bbd791bb",
@@ -4065,7 +4065,7 @@
             "currency": "EUR",
             "comment": "Jacket",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_175c3364",
@@ -4076,7 +4076,7 @@
             "currency": "EUR",
             "comment": "Belt",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_b8d56cf2",
@@ -4087,7 +4087,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_d762b098",
@@ -4098,7 +4098,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_682adaf2",
@@ -4109,7 +4109,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_70c53bfe",
@@ -4120,7 +4120,7 @@
             "currency": "EUR",
             "comment": "Fine",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_7b87188e",
@@ -4131,7 +4131,7 @@
             "currency": "EUR",
             "comment": "Wipers",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_fcccd10c",
@@ -4142,7 +4142,7 @@
             "currency": "EUR",
             "comment": "Tire change",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_0d58d284",
@@ -4153,7 +4153,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_8514ce28",
@@ -4164,7 +4164,7 @@
             "currency": "EUR",
             "comment": "Fond",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_6efbf7a8",
@@ -4175,7 +4175,7 @@
             "currency": "EUR",
             "comment": "Car insurance",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_9741e699",
@@ -4186,7 +4186,7 @@
             "currency": "EUR",
             "comment": "Car",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_296a40a6",
@@ -4197,7 +4197,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_eb916612",
@@ -4208,7 +4208,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_325c3ada",
@@ -4219,7 +4219,7 @@
             "currency": "EUR",
             "comment": "Jami birthday",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_3e92e7a0",
@@ -4230,7 +4230,7 @@
             "currency": "EUR",
             "comment": "Phone case dad",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_bd6bb190",
@@ -4241,7 +4241,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_eb1d9e4c",
@@ -4252,7 +4252,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_41c40af3",
@@ -4263,7 +4263,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_10c32a1e",
@@ -4274,7 +4274,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_1d275ccb",
@@ -4285,7 +4285,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_14d773e5",
@@ -4296,7 +4296,7 @@
             "currency": "EUR",
             "comment": "SZS Braca",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_01be6b5b",
@@ -4307,7 +4307,7 @@
             "currency": "EUR",
             "comment": "Wipers",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_d7172ac8",
@@ -4318,7 +4318,7 @@
             "currency": "EUR",
             "comment": "Vignette Slovenia",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_c1d8659d",
@@ -4329,7 +4329,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_15820832",
@@ -4340,7 +4340,7 @@
             "currency": "EUR",
             "comment": "Mtl pretplata",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_ff7c26af",
@@ -4351,7 +4351,7 @@
             "currency": "EUR",
             "comment": "Dopuna kamen",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_00a6e24c",
@@ -4362,7 +4362,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_7a229c56",
@@ -4373,7 +4373,7 @@
             "currency": "EUR",
             "comment": "LRC+PS",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_85376519",
@@ -4384,7 +4384,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_59abd994",
@@ -4395,7 +4395,7 @@
             "currency": "EUR",
             "comment": "Fond",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_46f8eb5c",
@@ -4406,7 +4406,7 @@
             "currency": "EUR",
             "comment": "Car insurance",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_26c6a584",
@@ -4417,7 +4417,7 @@
             "currency": "EUR",
             "comment": "Car",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_0639efb7",
@@ -4428,7 +4428,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_a8beb148",
@@ -4439,7 +4439,7 @@
             "currency": "EUR",
             "comment": "Parking",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_f2bc1e91",
@@ -4450,7 +4450,7 @@
             "currency": "EUR",
             "comment": "Fine",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_02b0d4c0",
@@ -4461,7 +4461,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_9c7575ed",
@@ -4472,7 +4472,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_87f7709c",
@@ -4483,7 +4483,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_1e47c526",
@@ -4494,7 +4494,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_ddad0c63",
@@ -4505,7 +4505,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_8f47222d",
@@ -4516,7 +4516,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_9f9efa82",
@@ -4527,7 +4527,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_0c4ef98a",
@@ -4538,7 +4538,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_80aeb420",
@@ -4549,7 +4549,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_a72a2f55",
@@ -4560,7 +4560,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_4256b4c8",
@@ -4571,7 +4571,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_9f581179",
@@ -4582,7 +4582,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_fefac372",
@@ -4593,7 +4593,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_daf17313",
@@ -4604,7 +4604,7 @@
             "currency": "EUR",
             "comment": "Frizer+Gel",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_40b6ac86",
@@ -4615,7 +4615,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_58c37617",
@@ -4626,7 +4626,7 @@
             "currency": "EUR",
             "comment": "Tablet",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_8c46c80d",
@@ -4637,7 +4637,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_9a00ddd2",
@@ -4648,7 +4648,7 @@
             "currency": "EUR",
             "comment": "Knippserklub",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_8826c097",
@@ -4659,7 +4659,7 @@
             "currency": "EUR",
             "comment": "Parking Grüner see",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_5d92cd1b",
@@ -4670,7 +4670,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_ec98c418",
@@ -4681,7 +4681,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_41001ef4",
@@ -4692,7 +4692,7 @@
             "currency": "EUR",
             "comment": "Bibac",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_ed534d6f",
@@ -4703,7 +4703,7 @@
             "currency": "EUR",
             "comment": "Jami dao joj keshu",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_8a5ff0f0",
@@ -4714,7 +4714,7 @@
             "currency": "EUR",
             "comment": "Parking control",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_f5e730f0",
@@ -4725,7 +4725,7 @@
             "currency": "EUR",
             "comment": "Fond",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_adb863d2",
@@ -4736,7 +4736,7 @@
             "currency": "EUR",
             "comment": "Car insurance",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_fd93ed3c",
@@ -4747,7 +4747,7 @@
             "currency": "EUR",
             "comment": "Car",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_985db673",
@@ -4758,7 +4758,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_85bff38b",
@@ -4769,7 +4769,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_0165e559",
@@ -4780,7 +4780,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_e4188271",
@@ -4791,7 +4791,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_277ca20d",
@@ -4802,7 +4802,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_87b9f9e9",
@@ -4813,7 +4813,7 @@
             "currency": "EUR",
             "comment": "Books and brothers in Kosovo",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_aaaf6c1a",
@@ -4824,7 +4824,7 @@
             "currency": "EUR",
             "comment": "Oliver Subotic",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_10fb656f",
@@ -4835,7 +4835,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_fc390960",
@@ -4846,7 +4846,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_b1322bef",
@@ -4857,7 +4857,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_7045fd98",
@@ -4868,7 +4868,7 @@
             "currency": "EUR",
             "comment": "Pivo forma",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_b2c6e30f",
@@ -4879,7 +4879,7 @@
             "currency": "EUR",
             "comment": "Nek Maribor",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_a832bf27",
@@ -4890,7 +4890,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_0b340ee5",
@@ -4901,7 +4901,7 @@
             "currency": "EUR",
             "comment": "Coffee",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_128b07c8",
@@ -4912,7 +4912,7 @@
             "currency": "EUR",
             "comment": "Parking",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_1934080a",
@@ -4923,7 +4923,7 @@
             "currency": "EUR",
             "comment": "Don't know",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_466bdec7",
@@ -4934,7 +4934,7 @@
             "currency": "EUR",
             "comment": "Krin",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_f290ccf7",
@@ -4945,7 +4945,7 @@
             "currency": "EUR",
             "comment": "Grosglokner",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_39f79dcc",
@@ -4956,7 +4956,7 @@
             "currency": "EUR",
             "comment": "Ostatak za monitor",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_131b9609",
@@ -4967,7 +4967,7 @@
             "currency": "EUR",
             "comment": "Monitor",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2f465d6e",
@@ -4978,7 +4978,7 @@
             "currency": "EUR",
             "comment": "Fond",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_107c1236",
@@ -4989,7 +4989,7 @@
             "currency": "EUR",
             "comment": "Car insurance",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_0780965e",
@@ -5000,7 +5000,7 @@
             "currency": "EUR",
             "comment": "Car",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_65861a7b",
@@ -5011,7 +5011,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_575f1037",
@@ -5022,7 +5022,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_cc13b8c6",
@@ -5033,7 +5033,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_7d32e5de",
@@ -5044,7 +5044,7 @@
             "currency": "EUR",
             "comment": "Parking",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_ea7360e2",
@@ -5055,7 +5055,7 @@
             "currency": "EUR",
             "comment": "Taxi lkh",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_715b588a",
@@ -5066,7 +5066,7 @@
             "currency": "EUR",
             "comment": "Transport hospital",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_4d2d14ad",
@@ -5077,7 +5077,7 @@
             "currency": "EUR",
             "comment": "Kebab",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2010a81a",
@@ -5088,7 +5088,7 @@
             "currency": "EUR",
             "comment": "Gas station SLO",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_910d039b",
@@ -5099,7 +5099,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_6437aff9",
@@ -5110,7 +5110,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_01a6a0f5",
@@ -5121,7 +5121,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_fa560965",
@@ -5132,7 +5132,7 @@
             "currency": "EUR",
             "comment": "Mikro SD USB",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_97bbc99c",
@@ -5143,7 +5143,7 @@
             "currency": "EUR",
             "comment": "Viltrox objektivi vilhaben",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_17fb5531",
@@ -5154,7 +5154,7 @@
             "currency": "EUR",
             "comment": "Headphones bibac",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_508f26f0",
@@ -5165,7 +5165,7 @@
             "currency": "EUR",
             "comment": "Chair for Jovica and Ivana",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_46ac1eac",
@@ -5176,7 +5176,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_b8b0b1ee",
@@ -5187,7 +5187,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_9b9166c3",
@@ -5198,7 +5198,7 @@
             "currency": "EUR",
             "comment": "Tracksuit",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_9b25e043",
@@ -5209,7 +5209,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_da467611",
@@ -5220,7 +5220,7 @@
             "currency": "EUR",
             "comment": "SZS",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_32d21272",
@@ -5231,7 +5231,7 @@
             "currency": "EUR",
             "comment": "Parking",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_67bcb51b",
@@ -5242,7 +5242,7 @@
             "currency": "EUR",
             "comment": "Cleaning cloths (inside)",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_4dde8e24",
@@ -5253,7 +5253,7 @@
             "currency": "EUR",
             "comment": "James Popsy fotobook",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_c5d0771f",
@@ -5264,7 +5264,7 @@
             "currency": "EUR",
             "comment": "Oef",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2a689027",
@@ -5275,7 +5275,7 @@
             "currency": "EUR",
             "comment": "Bank quarterly",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_4fba8356",
@@ -5286,7 +5286,7 @@
             "currency": "EUR",
             "comment": "Mtl",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_fdd2442c",
@@ -5297,7 +5297,7 @@
             "currency": "EUR",
             "comment": "Headphones",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_f5591457",
@@ -5308,7 +5308,7 @@
             "currency": "EUR",
             "comment": "Charger",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_4080b972",
@@ -5319,7 +5319,7 @@
             "currency": "EUR",
             "comment": "Swim shirts",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_a5271e7e",
@@ -5330,7 +5330,7 @@
             "currency": "EUR",
             "comment": "Parking",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_7afb53c2",
@@ -5341,7 +5341,7 @@
             "currency": "EUR",
             "comment": "Fond",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_a98cc226",
@@ -5352,7 +5352,7 @@
             "currency": "EUR",
             "comment": "Car insurance",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_ca321d1c",
@@ -5363,7 +5363,7 @@
             "currency": "EUR",
             "comment": "Car",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_ed8e24d2",
@@ -5374,7 +5374,7 @@
             "currency": "EUR",
             "comment": "OMV",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_7e95718f",
@@ -5385,7 +5385,7 @@
             "currency": "EUR",
             "comment": "Maribor",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_5e0be8c1",
@@ -5396,7 +5396,7 @@
             "currency": "EUR",
             "comment": "Hotel drivers",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2308fed1",
@@ -5407,7 +5407,7 @@
             "currency": "EUR",
             "comment": "Plates and cutlery",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_b9de5954",
@@ -5418,7 +5418,7 @@
             "currency": "EUR",
             "comment": "Candles",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_c7b62173",
@@ -5429,7 +5429,7 @@
             "currency": "EUR",
             "comment": "For brother in Kosovo",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_6f7f2567",
@@ -5440,7 +5440,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_09244da8",
@@ -5451,7 +5451,7 @@
             "currency": "EUR",
             "comment": "Putarina hr",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2b7bc340",
@@ -5462,7 +5462,7 @@
             "currency": "EUR",
             "comment": "Putarina hr",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_5388f858",
@@ -5473,7 +5473,7 @@
             "currency": "EUR",
             "comment": "Toll HR",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_cf1b947d",
@@ -5484,7 +5484,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_00a64ce0",
@@ -5495,7 +5495,7 @@
             "currency": "EUR",
             "comment": "Hofer",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_68fe3a47",
@@ -5506,7 +5506,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_cc277b8d",
@@ -5517,7 +5517,7 @@
             "currency": "EUR",
             "comment": "Parking",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_39204877",
@@ -5528,7 +5528,7 @@
             "currency": "EUR",
             "comment": "Parking",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_1cd5f3e4",
@@ -5539,7 +5539,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_cc811a4a",
@@ -5550,7 +5550,7 @@
             "currency": "EUR",
             "comment": "Major service",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_5e7ebe36",
@@ -5561,7 +5561,7 @@
             "currency": "EUR",
             "comment": "AD Blue",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_bd8cddec",
@@ -5572,7 +5572,7 @@
             "currency": "EUR",
             "comment": "Fragrance",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_db237abe",
@@ -5583,7 +5583,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_98bd63f6",
@@ -5594,7 +5594,7 @@
             "currency": "EUR",
             "comment": "Kebav",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_f6749d08",
@@ -5605,7 +5605,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_7966b0c9",
@@ -5616,7 +5616,7 @@
             "currency": "EUR",
             "comment": "100GB Google Drive",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_6fc8aa59",
@@ -5627,7 +5627,7 @@
             "currency": "EUR",
             "comment": "Chaj Schiestelhaus",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_ac7bea6d",
@@ -5638,7 +5638,7 @@
             "currency": "EUR",
             "comment": "Dinner and drinks Voisthalerhütte",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_65731029",
@@ -5649,7 +5649,7 @@
             "currency": "EUR",
             "comment": "Parking Bodenbauer",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_9060e78f",
@@ -5660,7 +5660,7 @@
             "currency": "EUR",
             "comment": "DJI Osmo mobile",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_1aa07271",
@@ -5671,7 +5671,7 @@
             "currency": "EUR",
             "comment": "Karten Gebühr",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_bada14ab",
@@ -5682,7 +5682,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_dd1c26c8",
@@ -5693,7 +5693,7 @@
             "currency": "EUR",
             "comment": "Fond",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_f67a3774",
@@ -5704,7 +5704,7 @@
             "currency": "EUR",
             "comment": "Car insurance",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_91d7deed",
@@ -5715,7 +5715,7 @@
             "currency": "EUR",
             "comment": "Car",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_0f0ffb69",
@@ -5726,7 +5726,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_525a4dfa",
@@ -5737,7 +5737,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_f4a08afa",
@@ -5748,7 +5748,7 @@
             "currency": "EUR",
             "comment": "Kebabchina",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_d0764211",
@@ -5759,7 +5759,7 @@
             "currency": "EUR",
             "comment": "Gas station HR",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_5ff83043",
@@ -5770,7 +5770,7 @@
             "currency": "EUR",
             "comment": "Gas station HR",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_9e08d616",
@@ -5781,7 +5781,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_5bb54256",
@@ -5792,7 +5792,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_faba8dac",
@@ -5803,7 +5803,7 @@
             "currency": "EUR",
             "comment": "First part",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_9e59c69a",
@@ -5814,7 +5814,7 @@
             "currency": "EUR",
             "comment": "Toll HR return",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_b6457a93",
@@ -5825,7 +5825,7 @@
             "currency": "EUR",
             "comment": "Candle mold",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_fc1fffe0",
@@ -5836,7 +5836,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_dd1cface",
@@ -5847,7 +5847,7 @@
             "currency": "EUR",
             "comment": "Maribor",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_ebd4cb32",
@@ -5858,7 +5858,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_05eb46e5",
@@ -5869,7 +5869,7 @@
             "currency": "EUR",
             "comment": "SZS",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_18fb8579",
@@ -5880,7 +5880,7 @@
             "currency": "EUR",
             "comment": "Parish",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_548f6a77",
@@ -5891,7 +5891,7 @@
             "currency": "EUR",
             "comment": "Mtl",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_3529e778",
@@ -5902,7 +5902,7 @@
             "currency": "EUR",
             "comment": "Service and repair",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_81b5f016",
@@ -5913,7 +5913,7 @@
             "currency": "EUR",
             "comment": "Jacket",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_27279367",
@@ -5924,7 +5924,7 @@
             "currency": "EUR",
             "comment": "Netfliks",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_9cd78dc6",
@@ -5935,7 +5935,7 @@
             "currency": "EUR",
             "comment": "Fond",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_b8f496ca",
@@ -5946,7 +5946,7 @@
             "currency": "EUR",
             "comment": "Car insurance",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_cf3f5473",
@@ -5957,7 +5957,7 @@
             "currency": "EUR",
             "comment": "Car",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_fb901f25",
@@ -5968,7 +5968,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_9efa8260",
@@ -5979,7 +5979,7 @@
             "currency": "EUR",
             "comment": "Flixbus ZG",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_332e8273",
@@ -5990,7 +5990,7 @@
             "currency": "EUR",
             "comment": "Nails",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_94729262",
@@ -6001,7 +6001,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_a57145c7",
@@ -6012,7 +6012,7 @@
             "currency": "EUR",
             "comment": "Maribor",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_9751e4c9",
@@ -6023,7 +6023,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2d3ab426",
@@ -6034,7 +6034,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_a136ca3b",
@@ -6045,7 +6045,7 @@
             "currency": "EUR",
             "comment": "Sneakers",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_5bb34b19",
@@ -6056,7 +6056,7 @@
             "currency": "EUR",
             "comment": "Bus",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_25f98d57",
@@ -6067,7 +6067,7 @@
             "currency": "EUR",
             "comment": "Parking",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_c42cebbc",
@@ -6078,7 +6078,7 @@
             "currency": "EUR",
             "comment": "Park",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2b72b3ab",
@@ -6089,7 +6089,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_65204995",
@@ -6100,7 +6100,7 @@
             "currency": "EUR",
             "comment": "🪻",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_a5fbba2f",
@@ -6111,7 +6111,7 @@
             "currency": "EUR",
             "comment": "Sister ice cream",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2d3ade5b",
@@ -6122,7 +6122,7 @@
             "currency": "EUR",
             "comment": "Mtl",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_aaaf4951",
@@ -6133,7 +6133,7 @@
             "currency": "EUR",
             "comment": "Kalendar Knipserklub",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_79e34392",
@@ -6144,7 +6144,7 @@
             "currency": "EUR",
             "comment": "Pitpands (SOL i ETH)",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_c69c848e",
@@ -6155,7 +6155,7 @@
             "currency": "EUR",
             "comment": "Bank account maintenance fees",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_e9adb786",
@@ -6166,7 +6166,7 @@
             "currency": "EUR",
             "comment": "Fond",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_402233bd",
@@ -6177,7 +6177,7 @@
             "currency": "EUR",
             "comment": "Eye drops",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_c93b0bb6",
@@ -6188,7 +6188,7 @@
             "currency": "EUR",
             "comment": "Netflix",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_23c43f52",
@@ -6199,7 +6199,7 @@
             "currency": "EUR",
             "comment": "Tunnels ödensee",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_b3026566",
@@ -6210,7 +6210,7 @@
             "currency": "EUR",
             "comment": "Pezho slo",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_4264e656",
@@ -6221,7 +6221,7 @@
             "currency": "EUR",
             "comment": "Dzhet Hjundaj",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_c680d62f",
@@ -6232,7 +6232,7 @@
             "currency": "EUR",
             "comment": "Toll HR",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_0b555613",
@@ -6243,7 +6243,7 @@
             "currency": "EUR",
             "comment": "Hr vc",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_1ac82bfa",
@@ -6254,7 +6254,7 @@
             "currency": "EUR",
             "comment": "Mom car repair",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_8b3d6642",
@@ -6265,7 +6265,7 @@
             "currency": "EUR",
             "comment": "Wardrobe sister",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_b3fd369c",
@@ -6276,7 +6276,7 @@
             "currency": "EUR",
             "comment": "Godmother birthday",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_66147915",
@@ -6287,7 +6287,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_d038f265",
@@ -6298,7 +6298,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_4cf72dbb",
@@ -6309,7 +6309,7 @@
             "currency": "EUR",
             "comment": "Jasenovac",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_114d1804",
@@ -6320,7 +6320,7 @@
             "currency": "EUR",
             "comment": "Running shoes",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_5b9c0657",
@@ -6331,7 +6331,7 @@
             "currency": "EUR",
             "comment": "Damaskus",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_6d529525",
@@ -6342,7 +6342,7 @@
             "currency": "EUR",
             "comment": "Lidl",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2f67c58f",
@@ -6353,7 +6353,7 @@
             "currency": "EUR",
             "comment": "Damaskus",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_8beaa6b7",
@@ -6364,7 +6364,7 @@
             "currency": "EUR",
             "comment": "Minor service + repairs for technical inspection",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_371cb64a",
@@ -6375,7 +6375,7 @@
             "currency": "EUR",
             "comment": "Gume",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_b7b8d94d",
@@ -6386,7 +6386,7 @@
             "currency": "EUR",
             "comment": "Parking bibac",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_bb19eb8e",
@@ -6397,7 +6397,7 @@
             "currency": "EUR",
             "comment": "EBuk",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_c4ddd89b",
@@ -6408,7 +6408,7 @@
             "currency": "EUR",
             "comment": "Blic Amazon",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_d92ba8f8",
@@ -6419,7 +6419,7 @@
             "currency": "EUR",
             "comment": "Charger cable",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_e5a4921d",
@@ -6430,7 +6430,7 @@
             "currency": "EUR",
             "comment": "Mouse+USB Mom",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_753261ab",
@@ -6441,7 +6441,7 @@
             "currency": "EUR",
             "comment": "Fell out",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_4d5c3d2c",
@@ -6452,7 +6452,7 @@
             "currency": "EUR",
             "comment": "Foodora Swing kitchen",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_cfc9e5e1",
@@ -6463,7 +6463,7 @@
             "currency": "EUR",
             "comment": "Chaj ÖAMTC",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_fa72037f",
@@ -6474,7 +6474,7 @@
             "currency": "EUR",
             "comment": "Phone bill",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_5d99771f",
@@ -6485,7 +6485,7 @@
             "currency": "EUR",
             "comment": "Parking",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_50c60cbb",
@@ -6496,7 +6496,7 @@
             "currency": "EUR",
             "comment": "Ticket",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_e49336dd",
@@ -6507,7 +6507,7 @@
             "currency": "EUR",
             "comment": "Bus",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_f06c2d7c",
@@ -6518,7 +6518,7 @@
             "currency": "EUR",
             "comment": "Netfliks",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_e4b8536b",
@@ -6529,7 +6529,7 @@
             "currency": "EUR",
             "comment": "Cream",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_94fcdd86",
@@ -6540,7 +6540,7 @@
             "currency": "EUR",
             "comment": "Parking control",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_3875a45a",
@@ -6551,7 +6551,7 @@
             "currency": "EUR",
             "comment": "Fond",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_16262622",
@@ -6562,7 +6562,7 @@
             "currency": "EUR",
             "comment": "Car insurance",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_ce71671c",
@@ -6573,7 +6573,7 @@
             "currency": "EUR",
             "comment": "Car",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_085bce7c",
@@ -6584,7 +6584,7 @@
             "currency": "EUR",
             "comment": "Bila",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_a84d737d",
@@ -6595,7 +6595,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_1e84568e",
@@ -6606,7 +6606,7 @@
             "currency": "EUR",
             "comment": "Photo for ID AUSTRIA",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_49e46f1d",
@@ -6617,7 +6617,7 @@
             "currency": "EUR",
             "comment": "Termos",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_5d14c667",
@@ -6628,7 +6628,7 @@
             "currency": "EUR",
             "comment": "Laptop bag, Cable HDMI DVI",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_283407e8",
@@ -6639,7 +6639,7 @@
             "currency": "EUR",
             "comment": "Kiki pice",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_90b8d82d",
@@ -6650,7 +6650,7 @@
             "currency": "EUR",
             "comment": "Kiki i Marko",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_1816e653",
@@ -6661,7 +6661,7 @@
             "currency": "EUR",
             "comment": "Drink gas station HR",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_1532bf84",
@@ -6672,7 +6672,7 @@
             "currency": "EUR",
             "comment": "Libro mapa+sveska",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_bd1fb161",
@@ -6683,7 +6683,7 @@
             "currency": "EUR",
             "comment": "Parking",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_737a4034",
@@ -6694,7 +6694,7 @@
             "currency": "EUR",
             "comment": "Tablets",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2ab79971",
@@ -6705,7 +6705,7 @@
             "currency": "EUR",
             "comment": "Tolls HR return",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_83471035",
@@ -6716,7 +6716,7 @@
             "currency": "EUR",
             "comment": "Jache i koshulje",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_ed5591d1",
@@ -6727,7 +6727,7 @@
             "currency": "EUR",
             "comment": "H&M stvari za posao",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_a1e7bc1e",
@@ -6738,7 +6738,7 @@
             "currency": "EUR",
             "comment": "Petrol celje",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_b5b72b25",
@@ -6749,7 +6749,7 @@
             "currency": "EUR",
             "comment": "ZG (Zagreb)",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_264b7db1",
@@ -6760,7 +6760,7 @@
             "currency": "EUR",
             "comment": "Celje crkva i za marka",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_56f9c4d1",
@@ -6771,7 +6771,7 @@
             "currency": "EUR",
             "comment": "Parking",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_d062db5b",
@@ -6782,7 +6782,7 @@
             "currency": "EUR",
             "comment": "Fine",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_86514949",
@@ -6793,7 +6793,7 @@
             "currency": "EUR",
             "comment": "Mikrokredit denzel",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_adb85cc2",
@@ -6804,7 +6804,7 @@
             "currency": "EUR",
             "comment": "Mtl",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_a8e4bb7d",
@@ -6815,7 +6815,7 @@
             "currency": "EUR",
             "comment": "Netfliks",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_aacbdd4f",
@@ -6826,7 +6826,7 @@
             "currency": "EUR",
             "comment": "Battery",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_7cc7e12a",
@@ -6837,7 +6837,7 @@
             "currency": "EUR",
             "comment": "Cuff",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_39debb80",
@@ -6848,7 +6848,7 @@
             "currency": "EUR",
             "comment": "Fond",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_92c21709",
@@ -6859,7 +6859,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_40d01e70",
@@ -6870,7 +6870,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_8ec86f2a",
@@ -6881,7 +6881,7 @@
             "currency": "EUR",
             "comment": "City transport",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_96a6fb88",
@@ -6892,7 +6892,7 @@
             "currency": "EUR",
             "comment": "Don't know",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_f6cc23df",
@@ -6903,7 +6903,7 @@
             "currency": "EUR",
             "comment": "Watch shortening",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_10307125",
@@ -6914,7 +6914,7 @@
             "currency": "EUR",
             "comment": "Milk",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2e617e78",
@@ -6925,7 +6925,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_829dee7c",
@@ -6936,7 +6936,7 @@
             "currency": "EUR",
             "comment": "Spar sister",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_b7cc35bd",
@@ -6947,7 +6947,7 @@
             "currency": "EUR",
             "comment": "Drink Radomirko",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_4f5aa4f0",
@@ -6958,7 +6958,7 @@
             "currency": "EUR",
             "comment": "Cinema",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_665dec2d",
@@ -6969,7 +6969,7 @@
             "currency": "EUR",
             "comment": "Kebab",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_fb0abd67",
@@ -6980,7 +6980,7 @@
             "currency": "EUR",
             "comment": "Vignette",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_dd3b8117",
@@ -6991,7 +6991,7 @@
             "currency": "EUR",
             "comment": "Parking ticket",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_aca3bc19",
@@ -7002,7 +7002,7 @@
             "currency": "EUR",
             "comment": "Mirid",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_3457c74c",
@@ -7013,7 +7013,7 @@
             "currency": "EUR",
             "comment": "Seescape Nigel",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_4b2bee1a",
@@ -7024,7 +7024,7 @@
             "currency": "EUR",
             "comment": "SD kartica",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_928819a0",
@@ -7035,7 +7035,7 @@
             "currency": "EUR",
             "comment": "Book gesäuse",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_a0b9b3bb",
@@ -7046,7 +7046,7 @@
             "currency": "EUR",
             "comment": "KUD entrance",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_f14d3989",
@@ -7057,7 +7057,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_0cf49d80",
@@ -7068,7 +7068,7 @@
             "currency": "EUR",
             "comment": "Slovenia",
             "from_account": "acc_02d6f8c9",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_b85c06e7",
@@ -7079,7 +7079,7 @@
             "currency": "EUR",
             "comment": "Bibac pjevanje",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_3918cec2",
@@ -7090,7 +7090,7 @@
             "currency": "EUR",
             "comment": "Toll Macelj",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_026a3dd4",
@@ -7101,7 +7101,7 @@
             "currency": "EUR",
             "comment": "Toll Zagreb",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_44ef217e",
@@ -7112,7 +7112,7 @@
             "currency": "EUR",
             "comment": "MTL",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_ea530d2b",
@@ -7123,7 +7123,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_fc80039a",
@@ -7134,7 +7134,7 @@
             "currency": "EUR",
             "comment": "Netfliks",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_52c84a5b",
@@ -7145,7 +7145,7 @@
             "currency": "EUR",
             "comment": "Alpenverein membership",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_ef19d72f",
@@ -7156,7 +7156,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_4dca302b",
@@ -7167,7 +7167,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_f6510a2f",
@@ -7178,7 +7178,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_a7380e0d",
@@ -7189,7 +7189,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_43fcf1a9",
@@ -7200,7 +7200,7 @@
             "currency": "EUR",
             "comment": "Tolls",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_a67f8631",
@@ -7211,7 +7211,7 @@
             "currency": "EUR",
             "comment": "For sister dishes Amazon",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_5a7f12bc",
@@ -7222,7 +7222,7 @@
             "currency": "EUR",
             "comment": "Godparents cutlery",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_04d949f9",
@@ -7233,7 +7233,7 @@
             "currency": "EUR",
             "comment": "Parking",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_72db943d",
@@ -7244,7 +7244,7 @@
             "currency": "EUR",
             "comment": "Slovenia vignette, Maribor",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_a056506c",
@@ -7255,7 +7255,7 @@
             "currency": "EUR",
             "comment": "Fine",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_fe2e4814",
@@ -7266,7 +7266,7 @@
             "currency": "EUR",
             "comment": "Kontopaket",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_fc6926b2",
@@ -7277,7 +7277,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_7b72d500",
@@ -7288,7 +7288,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_85c529eb",
@@ -7299,7 +7299,7 @@
             "currency": "EUR",
             "comment": "Swing kitchen",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_5c4e480b",
@@ -7310,7 +7310,7 @@
             "currency": "EUR",
             "comment": "Mac Maribor",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_39d19859",
@@ -7321,7 +7321,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_dedf348a",
@@ -7332,7 +7332,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_5b1affb4",
@@ -7343,7 +7343,7 @@
             "currency": "EUR",
             "comment": "MTL",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_895352cd",
@@ -7354,7 +7354,7 @@
             "currency": "EUR",
             "comment": "Netfliks",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_a859555e",
@@ -7365,7 +7365,7 @@
             "currency": "EUR",
             "comment": "Skiing",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_46e004e5",
@@ -7376,7 +7376,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_ffbf6900",
@@ -7387,7 +7387,7 @@
             "currency": "EUR",
             "comment": "Spar",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_dd24e807",
@@ -7398,7 +7398,7 @@
             "currency": "EUR",
             "comment": "Knippserklub godishnja",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_74d0ef72",
@@ -7409,7 +7409,7 @@
             "currency": "EUR",
             "comment": "Djoletu za Branka Antica",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_a12dc5a1",
@@ -7420,7 +7420,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_5b35b4e6",
@@ -7431,7 +7431,7 @@
             "currency": "EUR",
             "comment": "Return from BL",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_001b8dfd",
@@ -7442,7 +7442,7 @@
             "currency": "EUR",
             "comment": "Minor service",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_94dee29e",
@@ -7453,7 +7453,7 @@
             "currency": "EUR",
             "comment": "Winter tires with timing",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_861e5e2b",
@@ -7464,7 +7464,7 @@
             "currency": "EUR",
             "comment": "Toll HR",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_c9270108",
@@ -7475,7 +7475,7 @@
             "currency": "EUR",
             "comment": "Toll",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_df642ea4",
@@ -7486,7 +7486,7 @@
             "currency": "EUR",
             "comment": "Netfliks",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2a97d64d",
@@ -7497,7 +7497,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_c75298df",
@@ -7508,7 +7508,7 @@
             "currency": "EUR",
             "comment": "Coffee HR",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_d56f6a72",
@@ -7519,7 +7519,7 @@
             "currency": "EUR",
             "comment": "Vienna",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_6d045277",
@@ -7530,7 +7530,7 @@
             "currency": "EUR",
             "comment": "Fudora",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_2b8092cc",
@@ -7541,7 +7541,7 @@
             "currency": "EUR",
             "comment": "Cap amazon",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_6cb4fddc",
@@ -7552,7 +7552,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_f95d5952",
@@ -7563,7 +7563,7 @@
             "currency": "EUR",
             "comment": "Credit card / fuel in Bosnia and Netflix",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_ac3d6348",
@@ -7574,7 +7574,7 @@
             "currency": "EUR",
             "comment": "",
             "from_account": "acc_b44f7c50",
-            "to_account": null
+            "to_account": ""
         },
         {
             "_id": "txn_b53b880b",
@@ -7584,7 +7584,7 @@
             "amount": 150.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -7595,7 +7595,7 @@
             "amount": 1917.16,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -7606,7 +7606,7 @@
             "amount": 200.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -7617,7 +7617,7 @@
             "amount": 25.5,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -7628,7 +7628,7 @@
             "amount": 550.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -7639,7 +7639,7 @@
             "amount": 2802.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -7650,7 +7650,7 @@
             "amount": 2122.57,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -7661,7 +7661,7 @@
             "amount": 515.0,
             "currency": "EUR",
             "comment": "Kope dolari",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -7672,7 +7672,7 @@
             "amount": 515.42,
             "currency": "EUR",
             "comment": "Transferred from dollars",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -7683,7 +7683,7 @@
             "amount": 1.5,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -7694,7 +7694,7 @@
             "amount": 2000.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -7705,7 +7705,7 @@
             "amount": 2116.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -7716,7 +7716,7 @@
             "amount": 550.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -7727,7 +7727,7 @@
             "amount": 100.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -7738,7 +7738,7 @@
             "amount": 306.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -7749,7 +7749,7 @@
             "amount": 2022.87,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -7760,7 +7760,7 @@
             "amount": 100.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -7771,7 +7771,7 @@
             "amount": 300.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -7782,7 +7782,7 @@
             "amount": 2.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -7793,7 +7793,7 @@
             "amount": 180.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -7804,7 +7804,7 @@
             "amount": 2116.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -7815,7 +7815,7 @@
             "amount": 2047.8,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -7826,7 +7826,7 @@
             "amount": 1351.0,
             "currency": "EUR",
             "comment": "Tax return",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -7837,7 +7837,7 @@
             "amount": 1248.72,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -7848,7 +7848,7 @@
             "amount": 2116.06,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -7859,7 +7859,7 @@
             "amount": 150.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -7870,7 +7870,7 @@
             "amount": 2047.8,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -7881,7 +7881,7 @@
             "amount": 100.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -7892,7 +7892,7 @@
             "amount": 15.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -7903,7 +7903,7 @@
             "amount": 2116.06,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -7914,7 +7914,7 @@
             "amount": 1974.53,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -7925,7 +7925,7 @@
             "amount": 35.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -7936,7 +7936,7 @@
             "amount": 50.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -7947,7 +7947,7 @@
             "amount": 2116.06,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -7958,7 +7958,7 @@
             "amount": 15.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -7969,7 +7969,7 @@
             "amount": 1296.94,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -7980,7 +7980,7 @@
             "amount": 114.34,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -7991,7 +7991,7 @@
             "amount": 7.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -8002,7 +8002,7 @@
             "amount": 6.7,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -8013,7 +8013,7 @@
             "amount": 6.7,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -8024,7 +8024,7 @@
             "amount": 445.88,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8035,7 +8035,7 @@
             "amount": 1742.44,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8046,7 +8046,7 @@
             "amount": 2.5,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -8057,7 +8057,7 @@
             "amount": 781.2,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8068,7 +8068,7 @@
             "amount": 1500.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8079,7 +8079,7 @@
             "amount": 1.49,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -8090,7 +8090,7 @@
             "amount": 5.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -8101,7 +8101,7 @@
             "amount": 105.25,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8112,7 +8112,7 @@
             "amount": 100.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -8123,7 +8123,7 @@
             "amount": 2024.1,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8134,7 +8134,7 @@
             "amount": 339.91,
             "currency": "EUR",
             "comment": "Ams ne znam zashto",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8145,7 +8145,7 @@
             "amount": 0.4,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -8156,7 +8156,7 @@
             "amount": 1874.26,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8167,7 +8167,7 @@
             "amount": 17.3,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8178,7 +8178,7 @@
             "amount": 2.23,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -8189,7 +8189,7 @@
             "amount": 5.05,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -8200,7 +8200,7 @@
             "amount": 166.05,
             "currency": "EUR",
             "comment": "Povratka Amazon pik",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8211,7 +8211,7 @@
             "amount": 1813.8,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8222,7 +8222,7 @@
             "amount": 130.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -8233,7 +8233,7 @@
             "amount": 20.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -8244,7 +8244,7 @@
             "amount": 5739.19,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8255,7 +8255,7 @@
             "amount": 195.0,
             "currency": "EUR",
             "comment": "Klimabonusplus",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8266,7 +8266,7 @@
             "amount": 3279.28,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8277,7 +8277,7 @@
             "amount": 18.0,
             "currency": "EUR",
             "comment": "Return pharmacy",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -8288,7 +8288,7 @@
             "amount": 3320.6,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8299,7 +8299,7 @@
             "amount": 5.0,
             "currency": "EUR",
             "comment": "Urka transport Maribor",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -8310,7 +8310,7 @@
             "amount": 100.0,
             "currency": "EUR",
             "comment": "Don't know from where hahah",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_8fb7fc8e"
         },
         {
@@ -8321,7 +8321,7 @@
             "amount": 6943.58,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8332,7 +8332,7 @@
             "amount": 199.0,
             "currency": "EUR",
             "comment": "Steuerausgleich",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8343,7 +8343,7 @@
             "amount": 0.62,
             "currency": "EUR",
             "comment": "Don't know from where plus",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -8354,7 +8354,7 @@
             "amount": 3193.7,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8365,7 +8365,7 @@
             "amount": 3188.6,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8376,7 +8376,7 @@
             "amount": 3192.42,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8387,7 +8387,7 @@
             "amount": 30.0,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -8398,7 +8398,7 @@
             "amount": 20.96,
             "currency": "EUR",
             "comment": "Vlado",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_02d6f8c9"
         },
         {
@@ -8409,7 +8409,7 @@
             "amount": 3093.4,
             "currency": "EUR",
             "comment": "",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8420,7 +8420,7 @@
             "amount": 3344.43,
             "currency": "EUR",
             "comment": "Salary",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8431,7 +8431,7 @@
             "amount": 33.15,
             "currency": "EUR",
             "comment": "Don't know",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8442,7 +8442,7 @@
             "amount": 0.48,
             "currency": "EUR",
             "comment": "Habenzinsen",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8453,7 +8453,7 @@
             "amount": 190.0,
             "currency": "EUR",
             "comment": "Daco for iron",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8464,7 +8464,7 @@
             "amount": 100.0,
             "currency": "EUR",
             "comment": "Transferred from car fund",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8475,7 +8475,7 @@
             "amount": 80.0,
             "currency": "EUR",
             "comment": "80 euros total Corfu",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8486,7 +8486,7 @@
             "amount": 3028.61,
             "currency": "EUR",
             "comment": "Salary",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         },
         {
@@ -8497,7 +8497,7 @@
             "amount": 6215.0,
             "currency": "EUR",
             "comment": "Palace",
-            "from_account": null,
+            "from_account": "",
             "to_account": "acc_b44f7c50"
         }
     ],
