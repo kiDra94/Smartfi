@@ -4,157 +4,157 @@
             "_id": "cat_aaa15b4d",
             "name": "Food & Drinks, Restaurant/Bar",
             "type": "Expense",
-            "is_fav": "false"
+            "is_fav": false
         },
         {
             "_id": "cat_06e7707f",
             "name": "Telephone",
             "type": "Expense",
-            "is_fav": "false"
+            "is_fav": false
         },
         {
             "_id": "cat_42ea305e",
             "name": "Donations",
             "type": "Expense",
-            "is_fav": "false"
+            "is_fav": false
         },
         {
             "_id": "cat_f36c3067",
             "name": "Groceries",
             "type": "Expense",
-            "is_fav": "false"
+            "is_fav": false
         },
         {
             "_id": "cat_78181c4d",
             "name": "Other",
             "type": "Expense",
-            "is_fav": "false"
+            "is_fav": false
         },
         {
             "_id": "cat_fcf8a02d",
             "name": "Fuel",
             "type": "Expense",
-            "is_fav": "false"
+            "is_fav": false
         },
         {
             "_id": "cat_2f92263b",
             "name": "Car (Other)",
             "type": "Expense",
-            "is_fav": "false"
+            "is_fav": false
         },
         {
             "_id": "cat_795246ea",
             "name": "Insurance & Funds",
             "type": "Expense",
-            "is_fav": "false"
+            "is_fav": false
         },
         {
             "_id": "cat_28aa7d0e",
             "name": "Gifts",
             "type": "Expense",
-            "is_fav": "false"
+            "is_fav": false
         },
         {
             "_id": "cat_4bf74ff5",
             "name": "Clothing",
             "type": "Expense",
-            "is_fav": "false"
+            "is_fav": false
         },
         {
             "_id": "cat_f9f23ee3",
             "name": "Going Home (Travel)",
             "type": "Expense",
-            "is_fav": "false"
+            "is_fav": false
         },
         {
             "_id": "cat_57a9a350",
             "name": "Credit/Credit Card",
             "type": "Expense",
-            "is_fav": "false"
+            "is_fav": false
         },
         {
             "_id": "cat_debec47a",
             "name": "Birthday",
             "type": "Expense",
-            "is_fav": "false"
+            "is_fav": false
         },
         {
             "_id": "cat_13390a95",
             "name": "Printing, Photo Equipment",
             "type": "Expense",
-            "is_fav": "false"
+            "is_fav": false
         },
         {
             "_id": "cat_3911499f",
             "name": "Books",
             "type": "Expense",
-            "is_fav": "false"
+            "is_fav": false
         },
         {
             "_id": "cat_b0fef440",
             "name": "Sports",
             "type": "Expense",
-            "is_fav": "false"
+            "is_fav": false
         },
         {
             "_id": "cat_654b1af3",
             "name": "Health",
             "type": "Expense",
-            "is_fav": "false"
+            "is_fav": false
         },
         {
             "_id": "cat_904e9f5c",
             "name": "Workout",
             "type": "Expense",
-            "is_fav": "false"
+            "is_fav": false
         },
         {
             "_id": "cat_f9d47229",
             "name": "Photography",
             "type": "Expense",
-            "is_fav": "false"
+            "is_fav": false
         },
         {
             "_id": "cat_7da465c9",
             "name": "Education",
             "type": "Expense",
-            "is_fav": "false"
+            "is_fav": false
         },
         {
             "_id": "cat_1c7dbb12",
             "name": "Savings",
             "type": "Expense",
-            "is_fav": "false"
+            "is_fav": false
         },
         {
             "_id": "cat_c42e3846",
             "name": "Salary",
             "type": "Income",
-            "is_fav": "false"
+            "is_fav": false
         },
         {
             "_id": "cat_ecaabda6",
             "name": "Gift",
             "type": "Income",
-            "is_fav": "false"
+            "is_fav": false
         },
         {
             "_id": "cat_729d8e44",
             "name": "Interests",
             "type": "Income",
-            "is_fav": "false"
+            "is_fav": false
         },
         {
             "_id": "cat_c7d450c2",
             "name": "Religious Donations",
             "type": "Income",
-            "is_fav": "false"
+            "is_fav": false
         },
         {
             "_id": "cat_759d3bd1",
             "name": "Exchange from EUR",
             "type": "Income",
-            "is_fav": "false"
+            "is_fav": false
         }
     ],
     "accounts": [
