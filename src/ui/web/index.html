@@ -3,14 +3,31 @@
     <head>
         <meta charset="utf-8" />
         <title>SmartFi</title>
+        <style>
+            .view {display: none;}
+            .active {display: block;}
+        </style>
     </head>
     <body>
         Testing!
-        <div id='dashboard'>]
-            TODO: implement Dashboard
+        <div id='dashboard' class='view active'>
+            <p>TODO: implement Dashboard</p>
+            <pre id='data_output'></pre>
         </div>
-        <div id='transactions'>
+        <div id='transactions' class='view'>
             TODO: implement Transactions
         </div>
     </body>
+    <script>
+        window.showPage => (pageId) {
+            document.querySelectorAll('.view').forEach( el => el.classList.remove('active'));
+            const target = document.getElementById(pageId);
+            if (target) { target.classList.add('active'); }
+        }
+
+        window.loadData => (jsonData) {
+            const output = document.getElementById('data_output');
+            if (output) { output.textContent = JSON.stringify(jsonData, null, 2); }
+        }
+    </script>
 </html>

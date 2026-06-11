@@ -10,14 +10,20 @@
 
 #include <wx/wx.h>
 
+class SmartFIContent;
+
 class SmartfiSidebar : public wxPanel {
   public:
     SmartfiSidebar(wxWindow* parent);
+
+    void SetContentPanel(SmartFIContent* contentPanel) {contentPanel_ = contentPanel;}
 
   private:
     void OnDashboard(wxCommandEvent& event);
     void OnTransactions(wxCommandEvent& event);
     void OnCategories(wxCommandEvent& event);
+
+    SmartFIContent* contentPanel_ = nullptr;
 };
 
 #endif

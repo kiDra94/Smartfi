@@ -37,6 +37,10 @@ SmartfiUI::SmartfiUI(const wxString& title, Database* db)
 
     SmartfiSidebar* sidebar = new SmartfiSidebar(panel);
     SmartFIContent* content = new SmartFIContent(panel);
+
+    sidebar->SetContentPanel(content);
+    content->SetDatabase(data_);
+
     wxStaticLine* seperationLineV = new wxStaticLine(
         panel, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxLI_VERTICAL);
     contentSizer->Add(sidebar, 0, wxEXPAND | wxRIGHT, 1);
