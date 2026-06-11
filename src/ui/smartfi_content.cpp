@@ -57,7 +57,7 @@ void SmartFIContent::updateData() {
 	const DB_Data& data = db_->getData();
 	nlohmann::json payload = data;
 
-	std::string jsonStr = payload.dump();
-	wxString script = wxString::Format("loadData(%s);", jsonStr);
+	wxString jsonStr = wxString::FromUTF8(payload.dump().c_str());
+	wxString script = "window.loadData(" + jsonStr + ");";
 	webView_->RunScript(script);
 }
