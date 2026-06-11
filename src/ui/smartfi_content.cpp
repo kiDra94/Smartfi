@@ -9,6 +9,7 @@
 #include "smartfi_content.hpp"
 #include <wx/filename.h>
 #include <wx/stdpaths.h>
+#include <nlohmann/json.hpp>
 
 SmartFIContent::SmartFIContent(wxWindow* parent) : wxPanel(parent) {
 	webView_ = wxWebView::New(this, wxID_ANY);
@@ -31,5 +32,34 @@ void SmartFIContent::loadIndex() {
 }
 
 void SmartFIContent::onWebViewLoaded(wxWebViewEvent& event) {
+	if(event.GetURL().Contains("index.html")) {
+		showDashboard();
+		updateData();
+	}
 	event.Skip();
+}
+
+void SmartFIContent::showDashboard() {
+	if(webView_) {
+		webView_->RunScript("showPage('dashboard')");
+	}
+}
+
+void SmartFIContent::showTransaction() {
+	if(webView_) {
+		webView_->RunScript("showPage('transactions')");
+	}
+}
+
+void SmartFIContent::updateData() {
+	// Test JSON data
+	nlohmann::json testData = {
+		{"status", "it works"},
+		{"balance", 880.56},
+		{"currency", "EUR"},
+	};
+
+	std::string jsonStr = testData.dump();
+	wxString script = wxString::Format("loadData(%s);", jsonStr);
+	webView_->RunScript(script);
 }
