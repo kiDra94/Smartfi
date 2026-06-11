@@ -7,6 +7,7 @@
  */
 
 #include "smartfi_content.hpp"
+#include "logic/db.hpp"
 #include <wx/filename.h>
 #include <wx/stdpaths.h>
 #include <nlohmann/json.hpp>
@@ -52,14 +53,11 @@ void SmartFIContent::showTransaction() {
 }
 
 void SmartFIContent::updateData() {
-	// Test JSON data
-	nlohmann::json testData = {
-		{"status", "it works"},
-		{"balance", 880.56},
-		{"currency", "EUR"},
-	};
+	if(!webView_ || !db_) return;
+	const DB_Data& data = db_->getData();
+	nlohmann::json payload = data;
 
-	std::string jsonStr = testData.dump();
+	std::string jsonStr = payload.dump();
 	wxString script = wxString::Format("loadData(%s);", jsonStr);
 	webView_->RunScript(script);
 }

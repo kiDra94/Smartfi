@@ -12,10 +12,14 @@
 #include <wx/webview.h>
 #include <wx/wx.h>
 
+class Database;
+
 class SmartFIContent : public wxPanel {
   public:
     SmartFIContent(wxWindow* parent);
     ~SmartFIContent() = default;
+
+    void SetDatabase(Database* db) { db_ = db; }
 
     void showDashboard();
     void showTransaction();
@@ -23,6 +27,8 @@ class SmartFIContent : public wxPanel {
 
   private:
     wxWebView* webView_;
+    Database* db_ = nullptr;
+
     void loadIndex();
     void onWebViewLoaded(wxWebViewEvent& event);
 };
