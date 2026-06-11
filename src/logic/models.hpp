@@ -5,16 +5,17 @@
 #include <string>
 #include <vector>
 #include <nlohmann/json.hpp>
+#include <wx/datetime.h>
 
 struct Category {
     std::string _id;
-    std::string name;
+    std::string description;
     std::string type;
     bool is_fav;
 };
 
 // prevent error by initializing empty json-keys with default values:
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Category, _id, name, type,
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Category, _id, description, type,
                                                 is_fav)
 
 struct Account {

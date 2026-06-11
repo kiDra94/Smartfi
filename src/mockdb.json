@@ -168,7 +168,7 @@
         },
         {
             "_id": "acc_b44f7c50",
-            "name": "Bank",
+            "description": "Bank",
             "currency": "EUR",
             "balance": 55286.21,
             "type": "asset",
@@ -176,7 +176,7 @@
         },
         {
             "_id": "acc_8fb7fc8e",
-            "name": "Photography Fund",
+            "description": "Photography Fund",
             "currency": "EUR",
             "balance": 100.0,
             "type": "asset",
