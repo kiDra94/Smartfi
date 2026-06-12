@@ -9,13 +9,14 @@
 #include <wx/artprov.h>
 #include <wx/wx.h>
 #include "smartfi_dialog.hpp"
+#include "smartfi_ui.hpp"
 
 enum ToolID { New = 1, Save };
 
 SmartfiToolBar::SmartfiToolBar(wxFrame* parent) : wxToolBar(parent, wxID_ANY) {
 
-    AddTool(static_cast<int>(ToolID::New), "New",
-            wxArtProvider::GetBitmap(wxART_NEW));
+    AddTool(static_cast<int>(ToolID::New), "New Account",
+            wxArtProvider::GetBitmap(wxART_LIST_VIEW));
     AddTool(static_cast<int>(ToolID::Save), "Save",
             wxArtProvider::GetBitmap(wxART_FILE_SAVE));
     Realize();
@@ -27,10 +28,44 @@ SmartfiToolBar::SmartfiToolBar(wxFrame* parent) : wxToolBar(parent, wxID_ANY) {
 }
 
 void SmartfiToolBar::onNew(wxCommandEvent& event) {
-    SmartfiDialog dialog(this);
+    openAccountDialog(-1);
+};
+
+void SmartfiToolBar::openAccountDialog(int accountId) {
+    SmartfiUI* mainFrame = static_cast<SmartfiUI*>(GetParent());
+    Database& db = mainFrame->getData();
+    Account* accountToEdit = nullptr;
+
+    if (accountId != -1) {
+        for (auto& acc : db.getMutableData().accounts) {
+            if (acc._id == accountId) {
+                accountToEdit = &acc;
+                break;
+            }
+        }
+    }
+
+    SmartfiDialog dialog(this, accountToEdit);
     if (dialog.ShowModal() == wxID_OK) {
-        wxMessageBox("New data saved!",
-                     "About Nothing", wxOK | wxICON_INFORMATION);
+        if (accountToEdit != nullptr) {
+            // --- Pfad A: Bestehenden Datensatz editieren ---
+            accountToEdit->name = dialog.GetDesc().ToStdString();
+            accountToEdit->category = dialog.GetCategory().ToStdString();
+            accountToEdit->balance = dialog.GetAmount();
+
+            wxMessageBox("Account changes saved!", "Success", wxOK | wxICON_INFORMATION);
+        }
+        else {
+        Account newAccount;
+        newAccount._id = db.getNextId("accounts");
+        newAccount.name = dialog.GetDesc();
+        newAccount.category = dialog.GetCategory();
+        newAccount.balance = dialog.GetAmount();
+        wxMessageBox("New account saved!", "About Nothing",
+                     wxOK | wxICON_INFORMATION);
+        db.getMutableData().accounts.push_back(newAccount);
+        }
+        db.save();
     }
 };
 void SmartfiToolBar::onSave(wxCommandEvent& event) { /* ... */ };

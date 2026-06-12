@@ -17,7 +17,7 @@ class SmartfiUI : public wxFrame {
   public:
     SmartfiUI(const wxString& title, Database* db);
     ~SmartfiUI();
-
+    Database& getData() {return *data_;};
   private:
     Database* data_;
 };
