@@ -3,31 +3,118 @@
     <head>
         <meta charset="utf-8" />
         <title>SmartFi</title>
+        <link rel="stylesheet" href="style.css">
         <style>
             .view {display: none;}
             .active {display: block;}
         </style>
     </head>
     <body>
-        Testing!
         <div id='dashboard' class='view active'>
-            <p>TODO: implement Dashboard</p>
-            <pre id='data_output'></pre>
+            <div class="section-heading">
+                Financial Overview
+                <span style="font-size:12px;font-weight:400;color:var(--kde-text-inactive)" id="dashboard-month">Current Month</span>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-tile">
+                    <div class="kpi-tile-label">Total Balance</div>
+                    <div class="kpi-tile-value" id="kpi-total-balance">€ 0.00</div>
+                    <div class="kprogress"><div class="kprogress-fill" style="width:100%;background:var(--kde-highlight)"></div></div>
+                    <div class="kpi-tile-sub" style="color:var(--kde-text-disabled)">Across all accounts</div>
+                </div>
+                <div class="kpi-tile">
+                    <div class="kpi-tile-label">Total Income</div>
+                    <div class="kpi-tile-value" id="kpi-total-income">€ 0.00</div>
+                    <div class="kprogress"><div class="kprogress-fill" style="width:100%;background:var(--kde-positive)"></div></div>
+                    <div class="kpi-tile-sub"><span class="kpi-trend-pos" id="kpi-income-trend"></span>&ensp;Current Month</div>
+                </div>
+                <div class="kpi-tile">
+                    <div class="kpi-tile-label">Total Expenses</div>
+                    <div class="kpi-tile-value" id="kpi-total-expenses">€ 0.00</div>
+                    <div class="kprogress"><div class="kprogress-fill" style="width:100%;background:var(--kde-negative)"></div></div>
+                    <div class="kpi-tile-sub"><span class="kpi-trend-neg" id="kpi-expense-trend"></span>&ensp;Current Month</div>
+                </div>
+                <div class="kpi-tile">
+                    <div class="kpi-tile-label">Available Balance</div>
+                    <div class="kpi-tile-value" id="kpi-available-balance">€ 0.00</div>
+                    <div class="kprogress"><div class="kprogress-fill" style="width:100%;background:var(--kde-neutral)"></div></div>
+                    <div class="kpi-tile-sub" style="color:var(--kde-text-disabled)">Remaining</div>
+                </div>
+            </div>
+
+            <div class="section-metric">
+                <div class="kframe">
+                    <div class="kframe-header">
+                        <span class="kframe-title">Income vs Expenses</span>
+                        <div class="kframe-actions">
+                            <select id="dashboard-month-select" style="height:24px;font-size:11px">
+                                </select>
+                        </div>
+                    </div>
+                    <div class="kframe-body">
+                        <div class="donut-wrap" style="justify-content: center; width: 100%; height: 260px;">
+                            <canvas id="incomeExpenseChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kframe">
+                    <div class="kframe-header">
+                        <span class="kframe-title">Top 5 Expenses</span>
+                    </div>
+                    <div class="kframe-body" id="top-categories-container">
+                        <p style="color:var(--kde-text-inactive); font-size: 12px; text-align: center;">Loading data...</p>
+                    </div>
+                </div>
+
+                <div class="kframe">
+                    <div class="kframe-header">
+                        <span class="kframe-title">Budget Status</span>
+                        <div class="kframe-actions">
+                            <button class="kbtn" style="padding:2px 8px;font-size:11px" onclick="openModalTransaction()">+ Edit</button>
+                        </div>
+                    </div>
+                    <div class="kframe-body" id="budget-progress-container">
+                        <p style="color:var(--kde-text-inactive); font-size: 12px; text-align: center;">Loading data...</p>
+                    </div>
+                </div>
+            </div>
+
+            <pre id='data_output' style="display:none;"></pre>
         </div>
+
         <div id='transactions' class='view'>
             TODO: implement Transactions
         </div>
     </body>
     <script>
+        let data = null;
+        let currentActivePage = "dashboard";
+
         window.showPage = (pageId) => {
+            currentActivePage = pageId;
             document.querySelectorAll('.view').forEach( el => el.classList.remove('active'));
             const target = document.getElementById(pageId);
             if (target) { target.classList.add('active'); }
+            if(data) { renderActivePage(); }
         }
 
         window.loadData = (jsonData) => {
-            const output = document.getElementById('data_output');
-            if (output) { output.textContent = JSON.stringify(jsonData, null, 2); }
+            data = jsonData;
+            renderActivePage();
+        }
+
+        function renderActivePage() {
+            if(currentActivePage === "dashboard") {
+                if(typeof window.initDashboard === "function") {
+                    window.initDashboard(data);
+                }
+            } else if (currentActivePage === "transactions") {
+                if(typeof window.initDashboard === "function") {
+                    window.initTransactions(data);
+                }
+            }
         }
     </script>
 </html>
