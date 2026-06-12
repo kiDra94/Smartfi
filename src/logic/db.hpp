@@ -22,11 +22,11 @@ class Database {
 
     const DB_Data& getData() const { return data_; };
     DB_Data& getMutableData() { return data_; };
+    int getNextId(const std::string& target) const;
 
   private:
     std::string filename_;
     DB_Data data_;
-    int getNextId(const std::string& target) const;
 };
 
 #endif

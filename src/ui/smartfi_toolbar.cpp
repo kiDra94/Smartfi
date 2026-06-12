@@ -9,6 +9,7 @@
 #include <wx/artprov.h>
 #include <wx/wx.h>
 #include "smartfi_dialog.hpp"
+#include "smartfi_ui.hpp"
 
 enum ToolID { New = 1, Save };
 
@@ -28,9 +29,18 @@ SmartfiToolBar::SmartfiToolBar(wxFrame* parent) : wxToolBar(parent, wxID_ANY) {
 
 void SmartfiToolBar::onNew(wxCommandEvent& event) {
     SmartfiDialog dialog(this);
+    SmartfiUI* mainFrame = static_cast<SmartfiUI*>(GetParent());
+    Database& db = mainFrame->getData();
     if (dialog.ShowModal() == wxID_OK) {
+        Account newAccount;
+        newAccount._id = db.getNextId("accounts");
+        newAccount.name = dialog.GetDesc();
+        newAccount.category = dialog.GetCategory();
+        newAccount.balance = dialog.GetAmount();
         wxMessageBox("New account saved!",
                      "About Nothing", wxOK | wxICON_INFORMATION);
+        db.getMutableData().accounts.push_back(newAccount);
+        db.save();
     }
 };
 void SmartfiToolBar::onSave(wxCommandEvent& event) { /* ... */ };
