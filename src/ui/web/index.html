@@ -19,13 +19,13 @@
         </div>
     </body>
     <script>
-        window.showPage => (pageId) {
+        window.showPage = (pageId) => {
             document.querySelectorAll('.view').forEach( el => el.classList.remove('active'));
             const target = document.getElementById(pageId);
             if (target) { target.classList.add('active'); }
         }
 
-        window.loadData => (jsonData) {
+        window.loadData = (jsonData) => {
             const output = document.getElementById('data_output');
             if (output) { output.textContent = JSON.stringify(jsonData, null, 2); }
         }
