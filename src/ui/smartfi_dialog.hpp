@@ -11,6 +11,7 @@
 #include <wx/wx.h>
 #include <wx/datectrl.h>
 #include <wx/dateevt.h>
+#include <wx/datetime.h>
 
 class SmartfiDialog : public wxDialog {
   public:
@@ -18,10 +19,18 @@ class SmartfiDialog : public wxDialog {
 
     wxString GetDesc() const;
     double GetAmount() const;
+    // wxString GetOpeningDate() const;
+    // wxString GetCurrency() const;
+    wxString GetCategory() const;
+    // bool GetReal() const;
 
   private:
     wxTextCtrl* descInput_;
     wxTextCtrl* amountInput_;
+    wxChoice* categoryInput_;
+    // wxChoice* currencyInput_;
+    // wxCheckBox* realInput_;
+    // wxDatePickerCtrl* datePicker_;
 };
 
 #endif

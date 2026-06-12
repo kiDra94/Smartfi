@@ -7,41 +7,81 @@
  */
 
 #include "smartfi_dialog.hpp"
+#include <wx/valnum.h>
 
 SmartfiDialog::SmartfiDialog(wxWindow* parent)
-    : wxDialog(parent, wxID_ANY, "New input", wxDefaultPosition, wxSize(200, 300))
-    {
-        wxBoxSizer* mainSizer = new wxBoxSizer(wxVERTICAL);
+    : wxDialog(parent, wxID_ANY, "New account", wxDefaultPosition,
+               wxDefaultSize, wxDEFAULT_DIALOG_STYLE | wxRESIZE_BORDER) {
+    wxBoxSizer* mainSizer = new wxBoxSizer(wxVERTICAL);
 
-        wxFlexGridSizer* inputfieldSizer = new wxFlexGridSizer(3,2, 10, 10);
-        // Inputtextfields grow with window, column 2 = index 1
-        inputfieldSizer->AddGrowableCol(1,1);
+    wxFlexGridSizer* inputfieldSizer = new wxFlexGridSizer(0, 2, 10, 10);
+    // Inputtextfields grow with window, column 2 = index 1
+    inputfieldSizer->AddGrowableCol(1, 1);
 
-        inputfieldSizer->Add(new wxStaticText(this, wxID_ANY, "Label 1"), 0, wxALIGN_RIGHT | wxALIGN_CENTER_VERTICAL);
-        wxTextCtrl* input01 = new wxTextCtrl(this, wxID_ANY);
-        input01->SetHint("Just a suggestion");
-        inputfieldSizer->Add(input01, 1, wxEXPAND);
+    inputfieldSizer->Add(new wxStaticText(this, wxID_ANY, "Title: "), 0,
+                         wxALIGN_RIGHT | wxALIGN_CENTER_VERTICAL);
+    descInput_ = new wxTextCtrl(this, wxID_ANY);
+    descInput_->SetHint("new account");
+    inputfieldSizer->Add(descInput_, 1, wxEXPAND);
 
-        inputfieldSizer->Add(new wxStaticText(this, wxID_ANY, "Label 2"), 0, wxALIGN_RIGHT | wxALIGN_CENTER_VERTICAL);
-        wxTextCtrl* input02 = new wxTextCtrl(this, wxID_ANY);
-        input02->SetHint("Just a suggestion");
-        inputfieldSizer->Add(input02, 1, wxEXPAND);
+    inputfieldSizer->Add(new wxStaticText(this, wxID_ANY, "Initial amount"), 0,
+                         wxALIGN_RIGHT | wxALIGN_CENTER_VERTICAL);
+    // validator for floating numbers:
+    wxFloatingPointValidator<double> amountValidator(nullptr, wxNUM_VAL_DEFAULT);
+    amountValidator.SetRange(0.0, 99999999.0);
+    amountInput_ = new wxTextCtrl(this, wxID_ANY);
+    amountInput_->SetHint("starting with");
+    amountInput_->SetValidator(amountValidator);
 
-        inputfieldSizer->Add(new wxStaticText(this, wxID_ANY, "Date"), 0, wxALIGN_RIGHT | wxALIGN_CENTER_VERTICAL);
-        wxDatePickerCtrl* datePicker = new wxDatePickerCtrl(this, wxID_ANY, wxDefaultDateTime, wxDefaultPosition, wxDefaultSize, wxDP_DROPDOWN | wxDP_SHOWCENTURY);
-        inputfieldSizer->Add(datePicker, 1, wxEXPAND);
+    inputfieldSizer->Add(amountInput_, 1, wxEXPAND);
 
-        mainSizer->Add(inputfieldSizer, 1, wxEXPAND | wxALL, 20);
+    // inputfieldSizer->Add(new wxStaticText(this, wxID_ANY, "Opening date"), 0,
+    //                      wxALIGN_RIGHT | wxALIGN_CENTER_VERTICAL);
+    // datePicker_ = new wxDatePickerCtrl(
+    //     this, wxID_ANY, wxDateTime::Now(), wxDefaultPosition, wxDefaultSize,
+    //     wxDP_DROPDOWN | wxDP_SHOWCENTURY);
+    // inputfieldSizer->Add(datePicker_, 1, wxEXPAND);
 
-        wxBoxSizer* buttonSizer = new wxBoxSizer(wxHORIZONTAL);
+    inputfieldSizer->Add(new wxStaticText(this, wxID_ANY, "Category: "), 0,
+                         wxALIGN_RIGHT | wxALIGN_CENTER_VERTICAL);
+    wxArrayString choices;
+    choices.Add("cash");
+    choices.Add("bank account");
+    choices.Add("savings");
 
-        wxButton* btnSave = new wxButton(this, wxID_OK, "Save");
-        wxButton* btnCancel = new wxButton(this, wxID_CANCEL, "Cancel");
+    categoryInput_ =
+        new wxChoice(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, choices);
+    categoryInput_->SetSelection(0);
 
-        buttonSizer->Add(btnSave, 0, wxRIGHT, 10);
-        buttonSizer->Add(btnCancel, 0, wxRIGHT, 10);
+    inputfieldSizer->Add(categoryInput_, 1, wxEXPAND);
 
-        mainSizer->Add(buttonSizer, 0, wxBOTTOM | wxRIGHT | wxLEFT, 20);
+    mainSizer->Add(inputfieldSizer, 1, wxEXPAND | wxALL, 20);
 
-        SetSizerAndFit(mainSizer);
-    };
+    wxBoxSizer* buttonSizer = new wxBoxSizer(wxHORIZONTAL);
+
+    wxButton* btnSave = new wxButton(this, wxID_OK, "Save");
+    wxButton* btnCancel = new wxButton(this, wxID_CANCEL, "Cancel");
+
+    buttonSizer->Add(btnSave, 0, wxRIGHT, 10);
+    buttonSizer->Add(btnCancel, 0, 0, 0, 0);
+
+    mainSizer->Add(buttonSizer, 0, wxALIGN_RIGHT | wxBOTTOM | wxRIGHT | wxLEFT,
+                   20);
+
+    SetMinSize(wxSize(350, 250));
+    SetSizer(mainSizer);
+};
+
+wxString SmartfiDialog::GetDesc() const {
+    return descInput_->GetValue();
+}
+
+double SmartfiDialog::GetAmount() const {
+    double value{0};
+    amountInput_->GetValue().ToDouble(&value);
+    return value;
+}
+
+wxString SmartfiDialog::GetCategory() const {
+    return categoryInput_->GetStringSelection();
+}
