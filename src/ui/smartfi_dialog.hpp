@@ -19,18 +19,18 @@ class SmartfiDialog : public wxDialog {
 
     wxString GetDesc() const;
     double GetAmount() const;
-    wxDateTime GetOpeningDate() const;
-    wxString GetCurrency() const;
-    wxString GetType() const;
-    bool GetReal() const;
+    // wxString GetOpeningDate() const;
+    // wxString GetCurrency() const;
+    wxString GetCategory() const;
+    // bool GetReal() const;
 
   private:
     wxTextCtrl* descInput_;
     wxTextCtrl* amountInput_;
-    wxChoice* typeInput_;
-    wxChoice* currencyInput_;
-    wxCheckBox* realInput_;
-    wxDatePickerCtrl* datePicker_;
+    wxChoice* categoryInput_;
+    // wxChoice* currencyInput_;
+    // wxCheckBox* realInput_;
+    // wxDatePickerCtrl* datePicker_;
 };
 
 #endif

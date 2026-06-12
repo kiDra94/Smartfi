@@ -35,12 +35,12 @@ SmartfiDialog::SmartfiDialog(wxWindow* parent)
 
     inputfieldSizer->Add(amountInput_, 1, wxEXPAND);
 
-    inputfieldSizer->Add(new wxStaticText(this, wxID_ANY, "Opening date"), 0,
-                         wxALIGN_RIGHT | wxALIGN_CENTER_VERTICAL);
-    datePicker_ = new wxDatePickerCtrl(
-        this, wxID_ANY, wxDateTime::Now(), wxDefaultPosition, wxDefaultSize,
-        wxDP_DROPDOWN | wxDP_SHOWCENTURY);
-    inputfieldSizer->Add(datePicker_, 1, wxEXPAND);
+    // inputfieldSizer->Add(new wxStaticText(this, wxID_ANY, "Opening date"), 0,
+    //                      wxALIGN_RIGHT | wxALIGN_CENTER_VERTICAL);
+    // datePicker_ = new wxDatePickerCtrl(
+    //     this, wxID_ANY, wxDateTime::Now(), wxDefaultPosition, wxDefaultSize,
+    //     wxDP_DROPDOWN | wxDP_SHOWCENTURY);
+    // inputfieldSizer->Add(datePicker_, 1, wxEXPAND);
 
     inputfieldSizer->Add(new wxStaticText(this, wxID_ANY, "Category: "), 0,
                          wxALIGN_RIGHT | wxALIGN_CENTER_VERTICAL);
@@ -49,11 +49,11 @@ SmartfiDialog::SmartfiDialog(wxWindow* parent)
     choices.Add("bank account");
     choices.Add("savings");
 
-    typeInput_ =
+    categoryInput_ =
         new wxChoice(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, choices);
-    typeInput_->SetSelection(0);
+    categoryInput_->SetSelection(0);
 
-    inputfieldSizer->Add(typeInput_, 1, wxEXPAND);
+    inputfieldSizer->Add(categoryInput_, 1, wxEXPAND);
 
     mainSizer->Add(inputfieldSizer, 1, wxEXPAND | wxALL, 20);
 
@@ -71,3 +71,17 @@ SmartfiDialog::SmartfiDialog(wxWindow* parent)
     SetMinSize(wxSize(350, 250));
     SetSizer(mainSizer);
 };
+
+wxString SmartfiDialog::GetDesc() const {
+    return descInput_->GetValue();
+}
+
+double SmartfiDialog::GetAmount() const {
+    double value{0};
+    amountInput_->GetValue().ToDouble(&value);
+    return value;
+}
+
+wxString SmartfiDialog::GetCategory() const {
+    return categoryInput_->GetCurrentSelection();
+}
