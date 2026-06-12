@@ -29,7 +29,8 @@ class SmartfiDialog : public wxDialog {
     wxTextCtrl* amountInput_;
     wxChoice* typeInput_;
     wxChoice* currencyInput_;
-    wxCheckBox realInput_;
+    wxCheckBox* realInput_;
+    wxDatePickerCtrl* datePicker_;
 };
 
 #endif

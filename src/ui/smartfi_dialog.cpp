@@ -37,10 +37,10 @@ SmartfiDialog::SmartfiDialog(wxWindow* parent)
 
     inputfieldSizer->Add(new wxStaticText(this, wxID_ANY, "Opening date"), 0,
                          wxALIGN_RIGHT | wxALIGN_CENTER_VERTICAL);
-    wxDatePickerCtrl* datePicker = new wxDatePickerCtrl(
+    datePicker_ = new wxDatePickerCtrl(
         this, wxID_ANY, wxDateTime::Now(), wxDefaultPosition, wxDefaultSize,
         wxDP_DROPDOWN | wxDP_SHOWCENTURY);
-    inputfieldSizer->Add(datePicker, 1, wxEXPAND);
+    inputfieldSizer->Add(datePicker_, 1, wxEXPAND);
 
     inputfieldSizer->Add(new wxStaticText(this, wxID_ANY, "Category: "), 0,
                          wxALIGN_RIGHT | wxALIGN_CENTER_VERTICAL);
