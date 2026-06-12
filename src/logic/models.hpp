@@ -9,13 +9,14 @@
 
 struct Category {
     int _id;
+    std::string name;
     std::string description;
     std::string type;  // income, expense
     bool is_fav;
 };
 
 // prevent error by initializing empty json-keys with default values:
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Category, _id, description,
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Category, _id, name, description,
                                                 type, is_fav)
 
 struct Account {
