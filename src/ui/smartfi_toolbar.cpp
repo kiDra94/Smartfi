@@ -14,8 +14,8 @@ enum ToolID { New = 1, Save };
 
 SmartfiToolBar::SmartfiToolBar(wxFrame* parent) : wxToolBar(parent, wxID_ANY) {
 
-    AddTool(static_cast<int>(ToolID::New), "New",
-            wxArtProvider::GetBitmap(wxART_NEW));
+    AddTool(static_cast<int>(ToolID::New), "New Account",
+            wxArtProvider::GetBitmap(wxART_LIST_VIEW));
     AddTool(static_cast<int>(ToolID::Save), "Save",
             wxArtProvider::GetBitmap(wxART_FILE_SAVE));
     Realize();
@@ -29,7 +29,7 @@ SmartfiToolBar::SmartfiToolBar(wxFrame* parent) : wxToolBar(parent, wxID_ANY) {
 void SmartfiToolBar::onNew(wxCommandEvent& event) {
     SmartfiDialog dialog(this);
     if (dialog.ShowModal() == wxID_OK) {
-        wxMessageBox("New data saved!",
+        wxMessageBox("New account saved!",
                      "About Nothing", wxOK | wxICON_INFORMATION);
     }
 };
