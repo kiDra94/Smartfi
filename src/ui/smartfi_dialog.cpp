@@ -14,7 +14,7 @@ SmartfiDialog::SmartfiDialog(wxWindow* parent)
                wxDefaultSize, wxDEFAULT_DIALOG_STYLE | wxRESIZE_BORDER) {
     wxBoxSizer* mainSizer = new wxBoxSizer(wxVERTICAL);
 
-    wxFlexGridSizer* inputfieldSizer = new wxFlexGridSizer(5, 2, 10, 10);
+    wxFlexGridSizer* inputfieldSizer = new wxFlexGridSizer(0, 2, 10, 10);
     // Inputtextfields grow with window, column 2 = index 1
     inputfieldSizer->AddGrowableCol(1, 1);
 
@@ -83,5 +83,5 @@ double SmartfiDialog::GetAmount() const {
 }
 
 wxString SmartfiDialog::GetCategory() const {
-    return categoryInput_->GetCurrentSelection();
+    return categoryInput_->GetStringSelection();
 }
