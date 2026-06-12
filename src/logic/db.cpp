@@ -54,6 +54,39 @@ bool Database::save() {
     return true;
 }
 
-const DB_Data& Database::getData() const {
-    return data_;
+// helper function
+template <typename T>
+int calcNextId(const std::vector<T>& vec) {
+    if (vec.empty()) {
+        return 1;
+    }
+    auto maxIt =
+        std::max_element(vec.begin(), vec.end(), [](const T& a, const T& b) {
+            return a._id < b._id;
+        });
+
+    return maxIt->_id + 1;
 }
+
+int Database::getNextId(const std::string& target) const {
+    if (target == "categories") {
+        return calcNextId(data_.categories);
+    }
+    else if (target == "accounts") {
+        return calcNextId(data_.accounts);
+    }
+    else if (target == "transactions") {
+        return calcNextId(data_.transactions);
+    }
+    else if (target == "standing_orders") {
+        return calcNextId(data_.standing_orders);
+    }
+    else if (target == "credit_cards") {
+        return calcNextId(data_.credit_cards);
+    }
+    else if (target == "budgets") {
+        return calcNextId(data_.budgets);
+    }
+    return 1;
+}
+

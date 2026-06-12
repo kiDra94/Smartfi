@@ -22,9 +22,10 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Category, _id, name, description
 struct Account {
     int _id;
     std::string name;
+    std::string category;
     double balance = 0.0;
 };
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Account, _id, name, balance)
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Account, _id, name, category, balance)
 
 struct Transaction {
     int _id;

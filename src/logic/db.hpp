@@ -20,7 +20,9 @@ class Database {
     bool load();
     bool save();
 
-    const DB_Data& getData() const;
+    const DB_Data& getData() const { return data_; };
+    DB_Data& getMutableData() { return data_; };
+    int getNextId(const std::string& target) const;
 
   private:
     std::string filename_;
