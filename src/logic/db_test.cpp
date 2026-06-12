@@ -10,7 +10,6 @@
 #include <catch2/catch_test_macros.hpp>
 #include <fstream>
 #include <filesystem>
-/*
 // helper for cleaning up:
 struct FileCleaner {
     std::string filename;
@@ -70,10 +69,10 @@ TEST_CASE("Database: valid json correctly parsed", "[database]") {
     out << R"({
         "transactions": [
             {
-                "_id": "txn_123",
+                "_id": 1,
                 "amount": 50.0,
-                "from_account": "acc_1",
-                "to_account": null
+                "from_account": 1,
+                "to_account": 0
             }
         ]
     })";
@@ -87,9 +86,10 @@ TEST_CASE("Database: valid json correctly parsed", "[database]") {
     REQUIRE(data.transactions.size() == 1);
 
     CHECK(data.transactions[0].amount == 50.0);
-    CHECK(data.transactions[0]._id == "txn_123");
+    CHECK(data.transactions[0]._id == 1);
 
     // check for correct parsing of "null"
-    CHECK(data.transactions[0].to_account.has_value() == false);
+    CHECK(data.transactions[0].to_account == 0);
+
+    CHECK(data.transactions[0].from_account == 1);
 }
-*/
