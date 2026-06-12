@@ -14,23 +14,33 @@ let latestYear = 0;
 let latestMonth = 0;
 let expensesPerCategory = {};
 let incomePerCategory = {};
+let categoriesName = {};
 
 window.initDashboard = function(data) {
 	if(!data) return;
     dashboardData = data;
+
+	totalBalance = 0;
+	totalIncome = 0;
+	totalExpenses = 0;;
+	expensesPerCategory = {};
+	incomePerCategory = {};
+	categoriesName = {};
+
 	const latest = getLatestMonth();
     latestYear = latest.latestYear;
     latestMonth = latest.latestMonth;
 
+	mapCategoriesName();
 	setTransactionsMetrics(latestYear, latestMonth);
-	let totalBalance = setTotalBalance();
-	let expensesPerCategory = {};
-	let incomePerCategory = {};
+	setTotalBalance();
 
     renderBalances();
     renderIncomeExpenseChart();
-    // renderTopCategories();
-    // renderBudgetProgress();
+    renderTopCategories();
+    // debug tool !
+	// document.getElementById('top-categories-container').innerHTML =
+ //    `<pre>${JSON.stringify(dashboardData.categories, null, 2)}</pre>`;
 };
 
 function renderBalances() {
@@ -70,6 +80,60 @@ function renderIncomeExpenseChart() {
     });
 }
 
+function renderTopCategories() {
+    let categoryArray = Object.entries(expensesPerCategory);
+    categoryArray.sort((a, b) => b[1] - a[1]);
+    let topFive = categoryArray.slice(0, 5);
+
+    const container = document.getElementById('top-categories-container');
+    container.innerHTML = "";
+
+    for (const item of topFive){
+        const catId = parseInt(item[0], 10);
+        const amount = item[1];
+        const name = categoriesName[catId] || "Unknown Category";
+
+        let budget = null;
+        if (dashboardData.budgets) {
+            budget = dashboardData.budgets.find(b => b.categoryId === catId);
+        }
+
+        const limit = budget ? budget.limit : 0;
+
+        const categoryDiv = document.createElement('div');
+        categoryDiv.style.marginBottom = "12px";
+
+        let innerHTML = `
+            <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px;">
+                <span style="font-weight: 500;">${name}</span>
+                <span>€ ${amount.toFixed(2)}</span>
+            </div>
+        `;
+
+        let percentage = 0;
+        if (limit > 0) {
+            percentage = (amount / limit) * 100;
+        } else if (amount > 0) {
+            percentage = 100;
+        }
+
+        let barWidth = percentage > 100 ? 100 : percentage;
+        let isOverBudget = percentage >= 100 || limit === 0;
+        let barColor = isOverBudget ? 'var(--kde-negative)' : 'var(--kde-highlight)';
+        let textColor = isOverBudget ? 'var(--kde-negative)' : 'var(--kde-text-inactive)';
+        let percentageText = limit > 0 ? percentage.toFixed(0) : ">100";
+        innerHTML += `
+            <div class="kprogress" style="height: 4px; background: rgba(0,0,0,0.1); border-radius: 2px; overflow: hidden; margin-bottom: 2px;">
+                <div class="kprogress-fill" style="width: ${barWidth}%; background: ${barColor}; height: 100%; transition: width 0.3s ease;"></div>
+            </div>
+            <div style="font-size: 10px; color: ${textColor}; text-align: right;">
+                ${percentageText}% of € ${limit.toFixed(2)}
+            </div>
+        `;
+        categoryDiv.innerHTML = innerHTML;
+        container.appendChild(categoryDiv);
+    }
+}
 /*
  * HELPER FUNCTIONS
 */
@@ -107,24 +171,32 @@ function setTransactionsMetrics(latestYear, latestMonth) {
             const transMonth = parseInt(dateParts[1], 10);
 
             if (transYear === latestYear && transMonth === latestMonth) {
+				const amount = Math.abs(trans.amount);
+                const catId = trans.categoryId;
                 if (trans.type === "Income" || trans.type === "income") {
                     totalIncome += trans.amount;
-					let catId = trans.categoryId;
 					if(incomePerCategory[catId] === undefined) {
-						incomePerCategory[catId] = trans.amount;
+						incomePerCategory[catId] = amount;
 					} else {
-						incomePerCategory[catId] += trans.amount;
+						incomePerCategory[catId] += amount;
 					}
                 } else {
                     totalExpenses += Math.abs(trans.amount);
-					let catId = trans.categoryId;
 					if(expensesPerCategory[catId] === undefined) {
-						expensesPerCategory[catId] = trans.amount;
+						expensesPerCategory[catId] = amount;
 					} else {
-						expensesPerCategory[catId] += trans.amount;
+						expensesPerCategory[catId] += amount;
 					}
                 }
             }
         }
     }
+}
+
+function mapCategoriesName() {
+	if(dashboardData.categories) {
+		for(const cat of dashboardData.categories) {
+			categoriesName[cat._id] = cat.name;
+		}
+	}
 }
