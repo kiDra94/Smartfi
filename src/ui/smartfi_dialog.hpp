@@ -13,9 +13,11 @@
 #include <wx/dateevt.h>
 #include <wx/datetime.h>
 
+#include "models.hpp"
+
 class SmartfiDialog : public wxDialog {
   public:
-    SmartfiDialog(wxWindow* parent);
+    SmartfiDialog(wxWindow* parent, const Account* accountToEdit = nullptr);
 
     wxString GetDesc() const;
     double GetAmount() const;

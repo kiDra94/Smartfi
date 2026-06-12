@@ -9,7 +9,7 @@
 #include "smartfi_dialog.hpp"
 #include <wx/valnum.h>
 
-SmartfiDialog::SmartfiDialog(wxWindow* parent)
+SmartfiDialog::SmartfiDialog(wxWindow* parent, const Account* accountToEdit)
     : wxDialog(parent, wxID_ANY, "New account", wxDefaultPosition,
                wxDefaultSize, wxDEFAULT_DIALOG_STYLE | wxRESIZE_BORDER) {
     wxBoxSizer* mainSizer = new wxBoxSizer(wxVERTICAL);
@@ -67,6 +67,13 @@ SmartfiDialog::SmartfiDialog(wxWindow* parent)
 
     mainSizer->Add(buttonSizer, 0, wxALIGN_RIGHT | wxBOTTOM | wxRIGHT | wxLEFT,
                    20);
+    // option edit:
+    if (accountToEdit != nullptr) {
+        SetTitle("Edit account");
+        descInput_->SetValue(accountToEdit->name);
+        amountInput_->SetValue(wxString::FromDouble(accountToEdit->balance));
+        categoryInput_->SetStringSelection(accountToEdit->category);
+    }
 
     SetMinSize(wxSize(350, 250));
     SetSizer(mainSizer);
