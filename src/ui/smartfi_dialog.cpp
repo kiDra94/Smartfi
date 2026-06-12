@@ -33,7 +33,7 @@ SmartfiDialog::SmartfiDialog(wxWindow* parent)
 
         inputfieldSizer->Add(new wxStaticText(this, wxID_ANY, "Category: "), 0, wxALIGN_RIGHT | wxALIGN_CENTER_VERTICAL);
         // intializer list for hardcoded types
-        wxChoice* typeInput_ = new wxChoice(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, { "asset"});
+        wxChoice* typeInput_ = new wxChoice(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, { "cash", "bank account", "savings"});
 
         inputfieldSizer->Add(typeInput_, 1, wxEXPAND);
 
