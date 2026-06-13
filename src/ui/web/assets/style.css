@@ -241,3 +241,219 @@ body {
 #dashboard .section-metric:last-child {
     flex-direction: column;
 }
+
+/* ── Transactions View ───────────────────────────────────────────── */
+.tx-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp4);
+}
+
+.tx-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp3);
+    background: var(--kde-window);
+    border: 1px solid var(--kde-border-solid);
+    border-radius: var(--radius-lg);
+    padding: var(--sp4);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.tx-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp3);
+}
+
+.tx-title {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.count-badge {
+    min-width: 24px;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: var(--kde-highlight);
+    color: var(--kde-highlight-text);
+    font-size: var(--font-small);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tx-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp3);
+}
+
+.tx-summary-item {
+    background: var(--kde-base);
+    border: 1px solid var(--kde-border);
+    border-radius: var(--radius);
+    padding: var(--sp3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp1);
+}
+
+.tx-summary-label {
+    font-size: var(--font-small);
+    color: var(--kde-text-inactive);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.tx-summary-value {
+    font-size: var(--font-medium);
+    font-weight: 600;
+    color: var(--kde-text);
+}
+
+.tx-diff-positive {
+    color: var(--kde-positive);
+}
+
+.tx-diff-negative {
+    color: var(--kde-negative);
+}
+
+.tx-toolbar {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--sp3);
+    flex-wrap: wrap;
+    background: var(--kde-window);
+    border: 1px solid var(--kde-border-solid);
+    border-radius: var(--radius-lg);
+    padding: var(--sp3) var(--sp4);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.tx-filters {
+    display: flex;
+    align-items: end;
+    gap: var(--sp3);
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.tx-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 150px;
+}
+
+.filter-label {
+    font-size: var(--font-small);
+    color: var(--kde-text-inactive);
+    font-weight: 600;
+}
+
+.kselect {
+    height: 30px;
+    min-width: 140px;
+    padding: 0 10px;
+    border: 1px solid var(--kde-border-solid);
+    border-radius: var(--radius);
+    background: var(--kde-base);
+    color: var(--kde-text);
+    font-family: var(--font);
+    font-size: var(--font-size);
+    outline: none;
+}
+
+.kselect:hover {
+    border-color: var(--kde-highlight);
+}
+
+.kselect:focus {
+    border-color: var(--kde-highlight);
+    box-shadow: 0 0 0 2px rgba(61, 174, 233, 0.15);
+}
+
+.tx-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--sp2);
+}
+
+.tx-table-wrap {
+    background: var(--kde-window);
+    border: 1px solid var(--kde-border-solid);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    overflow: auto;
+}
+
+.tx-table {
+    min-width: 980px;
+}
+
+.tx-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--kde-window);
+    cursor: pointer;
+    user-select: none;
+}
+
+.tx-table thead th:last-child {
+    cursor: default;
+}
+
+.tx-table tbody tr {
+    transition: background-color 0.15s ease-in-out;
+}
+
+.tx-table tbody tr:hover {
+    background-color: rgba(61, 174, 233, 0.05);
+}
+
+.sort-icon {
+    color: var(--kde-text-disabled);
+    font-size: 11px;
+    margin-left: 4px;
+}
+
+.tx-amount-col {
+    text-align: right;
+}
+
+.tx-actions-col {
+    width: 40px;
+}
+
+.tx-table td:nth-child(6),
+.tx-table th:nth-child(6) {
+    text-align: right;
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+    .tx-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .tx-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .tx-filters {
+        width: 100%;
+    }
+
+    .tx-actions {
+        justify-content: flex-end;
+    }
+}

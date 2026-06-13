@@ -10,7 +10,7 @@
         </style>
     </head>
     <body>
-        <div id='dashboard' class='view active'>
+        <div id='dashboard' class='view'>
             <div class="section-heading">
                 Financial Overview
                 <span style="font-size:12px;font-weight:400;color:var(--kde-text-inactive)" id="dashboard-month">Current Month</span>
@@ -113,15 +113,99 @@
             </div>
         </div>
 
-        <div id='transactions' class='view'>
-            TODO: implement Transactions
+        <div id="transaktionen" class="view active">
+            <div class="tx-panel">
+                <div class="tx-header">
+                    <div class="tx-title-row">
+                        <h2 class="section-heading tx-title">
+                            <span>Account:</span>
+                            <span id="tx-account-name">Main Account</span>
+                        </h2>
+                        <span class="count-badge" id="tx-count">0</span>
+                    </div>
+
+                    <div class="tx-summary">
+                        <div class="tx-summary-item">
+                            <span class="tx-summary-label">Balance</span>
+                            <span class="tx-summary-value" id="tx-balance">€ 500.00</span>
+                        </div>
+                        <div class="tx-summary-item">
+                            <span class="tx-summary-label">Initial Value</span>
+                            <span class="tx-summary-value" id="tx-initial-value">€ 800.00</span>
+                        </div>
+                        <div class="tx-summary-item">
+                            <span class="tx-summary-label">Difference</span>
+                            <span class="tx-summary-value tx-diff-negative" id="tx-difference">€ -300.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tx-toolbar">
+                    <div class="tx-filters">
+                        <div class="tx-filter-group">
+                            <label class="filter-label" for="filter-category">Category:</label>
+                            <select id="filter-category" class="kselect" onchange="filterKat(this.value)">
+                                <option value="">All</option>
+                                <option>Housing</option>
+                                <option>Groceries</option>
+                                <option>Transport</option>
+                                <option>Leisure</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="tx-filter-group">
+                            <label class="filter-label" for="filter-month">Month:</label>
+                            <select id="filter-month" class="kselect">
+                                <option>All</option>
+                                <option>April 2026</option>
+                                <option>March 2026</option>
+                            </select>
+                        </div>
+
+                        <div class="tx-filter-group">
+                            <label class="filter-label" for="filter-type">Type:</label>
+                            <select id="filter-type" class="kselect">
+                                <option>All</option>
+                                <option>Expenses</option>
+                                <option>Income</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="tx-actions">
+                        <button class="kbtn" onclick="exportCSV()">⬇ CSV</button>
+                        <button class="kbtn" onclick="exportXLS()">⬇ XLS</button>
+                    </div>
+                </div>
+
+                <div class="ktable-wrap tx-table-wrap">
+                    <table id="tx-table" class="ktable tx-table">
+                        <thead>
+                            <tr>
+                                <th onclick="sortTable(0)">Date <span class="sort-icon">↕</span></th>
+                                <th onclick="sortTable(1)">Description <span class="sort-icon">↕</span></th>
+                                <th onclick="sortTable(2)">Category <span class="sort-icon">↕</span></th>
+                                <th onclick="sortTable(3)">TSP <span class="sort-icon">↕</span></th>
+                                <th onclick="sortTable(4)">Basis <span class="sort-icon">↕</span></th>
+                                <th onclick="sortTable(5)" class="tx-amount-col">Amount <span class="sort-icon">↕</span></th>
+                                <th>Status</th>
+                                <th class="tx-actions-col"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tx-body">
+                            <!-- JS renders rows here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </body>
     <script src="js/chart.umd.min.js"></script>
     <script src="js/dashboard.js"></script>
     <script>
         let data = null;
-        let currentActivePage = "dashboard";
+        let currentActivePage = "transactions";
 
         window.showPage = (pageId) => {
             currentActivePage = pageId;
@@ -141,10 +225,11 @@
                 if(typeof window.initDashboard === "function") {
                     window.initDashboard(data);
                 }
-            } else if (currentActivePage === "transactions") {
-                if(typeof window.initDashboard === "function") {
-                    window.initTransactions(data);
-                }
+            } else if (currentActivePage === "transactions")
+                console.log("testing");
+                // if(typeof window.initDashboard === "function") {
+                //     window.initTransactions(data);
+                // }
             }
         }
     </script>
