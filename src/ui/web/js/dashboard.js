@@ -10,6 +10,7 @@
 
 let dashboardData = null;
 let incomeExpenseChart = null;
+let expensesCategoryChart = null;
 let totalIncome = 0;
 let totalExpenses = 0;
 let totalBalance = 0;
@@ -54,6 +55,7 @@ window.initDashboard = function(data) {
         renderIncomeExpenseChart();
         renderTopCategories();
         renderStandingOrder();
+        renderExpensesCategoryChart();
 
     } catch (error) {
         document.getElementById('dashboard').innerHTML = `
@@ -204,6 +206,41 @@ function renderStandingOrder() {
         </table>
     `;
     container.innerHTML = html;
+}
+
+function renderExpensesCategoryChart() {
+	if(!expensesPerCategory || Object.keys(expensesPerCategory).length === 0) return;
+	if(expensesCategoryChart != null) { expensesCategoryChart.destroy() };
+
+	const ctx = document.getElementById('expensesCategoryChart').getContext('2d');
+
+    let labelsExp = [];
+    let dataExp = [];
+
+    for (const item of Object.entries(expensesPerCategory)){
+        const catId = parseInt(item[0], 10);
+        const amount = item[1];
+        const name = categoriesName[catId] || "Unknown Category"
+        labelsExp.push(name);
+        dataExp.push(amount);
+    }
+
+	incomeExpenseChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labelsExp,
+            datasets: [{
+                data: dataExp,
+                backgroundColor: [
+                    '#27ae60',
+                    '#da4453'
+                ]
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+        }
+    });
 }
 
 /*
