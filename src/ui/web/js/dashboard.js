@@ -5,6 +5,9 @@
  * @date    2026-06-12
  */
 
+// debugging tool
+// document.getElementById('debugging').innerHTML = `<pre>${JSON.stringify(orders, null, 2,)}</pre>`
+
 let dashboardData = null;
 let incomeExpenseChart = null;
 let totalIncome = 0;
@@ -23,32 +26,45 @@ const currentDay = today.getDate();
 const currentMonth = today.getMonth() + 1;
 
 window.initDashboard = function(data) {
-	if(!data) return;
-    dashboardData = data;
+    try {
+        if(!data) return;
+        dashboardData = typeof data === 'string' ? JSON.parse(data) : data;
 
-	totalBalance = 0;
-	totalIncome = 0;
-	totalExpenses = 0;;
-	expensesPerCategory = {};
-	incomePerCategory = {};
-	categoriesName = {};
+        totalBalance = 0;
+        totalIncome = 0;
+        totalExpenses = 0;
+        futureStandingOrders = 0;
+        openCreditCardExpenses = 0;
+        expensesPerCategory = {};
+        incomePerCategory = {};
+        categoriesName = {};
 
-	const latest = getLatestMonth();
-    latestYear = latest.latestYear;
-    latestMonth = latest.latestMonth;
+        const latest = getLatestMonth();
+        latestYear = latest.latestYear;
+        latestMonth = latest.latestMonth;
 
-	mapCategoriesName();
-	setTransactionsMetrics(latestYear, latestMonth);
-	setTotalBalance();
-    calculateFutureStandingOrders();
-    calculateOpenCreditCardBalance();
+        mapCategoriesName();
+        setTransactionsMetrics(latestYear, latestMonth);
+        setTotalBalance();
 
-    renderBalances();
-    renderIncomeExpenseChart();
-    renderTopCategories();
-    // debug tool !
-	// document.getElementById('top-categories-container').innerHTML =
- //    `<pre>${JSON.stringify(dashboardData.categories, null, 2)}</pre>`;
+        calculateFutureStandingOrders();
+        calculateOpenCreditCardBalance();
+
+        renderBalances();
+        renderIncomeExpenseChart();
+        renderTopCategories();
+        renderStandingOrder();
+        renderCategoryCharts();
+
+    } catch (error) {
+        document.getElementById('dashboard').innerHTML = `
+            <div style="background: #da4453; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                <h2 style="margin-top: 0; font-size: 18px;">🚨 JavaScript Crash!</h2>
+                <p>Das Dashboard ist an einer bestimmten Stelle abgestürzt:</p>
+                <pre style="background: rgba(0,0,0,0.2); padding: 10px; border-radius: 4px; overflow-x: auto; font-size: 12px;">${error.name}: ${error.message}\n\n${error.stack}</pre>
+            </div>
+        `;
+    }
 };
 
 function renderBalances() {
@@ -145,6 +161,52 @@ function renderTopCategories() {
         container.appendChild(categoryDiv);
     }
 }
+
+function renderStandingOrder() {
+    const container = document.getElementById('standing-orders-container');
+
+    if (!dashboardData.standing_orders || dashboardData.standing_orders.length === 0) {
+        container.innerHTML = `<p style="color:var(--kde-text-inactive); font-size: 12px; text-align: center; padding: 12px 0;">No pending orders for this month.</p>`;
+        return;
+    }
+    let orders = [...dashboardData.standing_orders];
+    orders.sort((a, b) => a.billing_day - b.billing_day);
+
+    let html = `
+        <table class="ktable">
+            <thead>
+                <tr>
+                    <th style="width: 60px;">Day</th>
+                    <th>Description</th>
+                    <th style="width: 100px;">Status</th>
+                    <th style="text-align: right; width: 120px;">Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+    `;
+    for (const sto of orders) {
+        const isPending = sto.billing_day > currentDay;
+        const statusText = isPending ? "Pending" : "Paid";
+
+        const badgeClass = isPending ? "sb-neutral" : "sb-positive";
+        const amountColor = isPending ? "var(--kde-text)" : "var(--kde-text-disabled)";
+
+        html += `
+            <tr>
+                <td style="color: var(--kde-text-inactive);">${sto.billing_day}.</td>
+                <td style="font-weight: 500;">${sto.description}</td>
+                <td><span class="status-badge ${badgeClass}">${statusText}</span></td>
+                <td style="text-align: right; color: ${amountColor};">€ ${sto.amount.toFixed(2)}</td>
+            </tr>
+        `;
+    }
+    html += `
+            </tbody>
+        </table>
+    `;
+    container.innerHTML = html;
+}
+
 /*
  * HELPER FUNCTIONS
 */
@@ -215,7 +277,7 @@ function mapCategoriesName() {
 function calculateFutureStandingOrders() {
     if(dashboardData.standing_orders){
         for(const sto of dashboardData.standing_orders) {
-            if(sto.day_of_month > currentDay) {
+            if(sto.billing_day > currentDay) {
                 futureStandingOrders += sto.amount;
             }
         }
@@ -231,7 +293,6 @@ function calculateOpenCreditCardBalance() {
         }
     }
 }
-
 
 
 
