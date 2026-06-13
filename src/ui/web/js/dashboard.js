@@ -11,6 +11,7 @@
 let dashboardData = null;
 let incomeExpenseChart = null;
 let expensesCategoryChart = null;
+let incomeCategoryChart = null;
 let totalIncome = 0;
 let totalExpenses = 0;
 let totalBalance = 0;
@@ -56,6 +57,7 @@ window.initDashboard = function(data) {
         renderTopCategories();
         renderStandingOrder();
         renderExpensesCategoryChart();
+        renderIncomeCategoryChart();
 
     } catch (error) {
         document.getElementById('dashboard').innerHTML = `
@@ -107,7 +109,7 @@ function renderIncomeExpenseChart() {
         }
     });
 }
-
+incomeCategoryChart
 function renderTopCategories() {
     let categoryArray = Object.entries(expensesPerCategory);
     categoryArray.sort((a, b) => b[1] - a[1]);
@@ -218,6 +220,41 @@ function renderExpensesCategoryChart() {
     let dataExp = [];
 
     for (const item of Object.entries(expensesPerCategory)){
+        const catId = parseInt(item[0], 10);
+        const amount = item[1];
+        const name = categoriesName[catId] || "Unknown Category"
+        labelsExp.push(name);
+        dataExp.push(amount);
+    }
+
+	incomeExpenseChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labelsExp,
+            datasets: [{
+                data: dataExp,
+                backgroundColor: [
+                    '#27ae60',
+                    '#da4453'
+                ]
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+        }
+    });
+}
+
+function renderIncomeCategoryChart() {
+	if(!incomePerCategory || Object.keys(incomePerCategory).length === 0) return;
+	if(incomeCategoryChart != null) { incomeCategoryChart.destroy() };
+
+	const ctx = document.getElementById('incomeCategoryChart').getContext('2d');
+
+    let labelsExp = [];
+    let dataExp = [];
+
+    for (const item of Object.entries(incomePerCategory)){
         const catId = parseInt(item[0], 10);
         const amount = item[1];
         const name = categoriesName[catId] || "Unknown Category"
