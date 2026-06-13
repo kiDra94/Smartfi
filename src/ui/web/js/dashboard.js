@@ -12,9 +12,15 @@ let totalExpenses = 0;
 let totalBalance = 0;
 let latestYear = 0;
 let latestMonth = 0;
+let futureStandingOrders = 0;
+let openCreditCardExpenses = 0;
 let expensesPerCategory = {};
 let incomePerCategory = {};
 let categoriesName = {};
+
+const today = new Date();
+const currentDay = today.getDate();
+const currentMonth = today.getMonth() + 1;
 
 window.initDashboard = function(data) {
 	if(!data) return;
@@ -34,6 +40,8 @@ window.initDashboard = function(data) {
 	mapCategoriesName();
 	setTransactionsMetrics(latestYear, latestMonth);
 	setTotalBalance();
+    calculateFutureStandingOrders();
+    calculateOpenCreditCardBalance();
 
     renderBalances();
     renderIncomeExpenseChart();
@@ -53,6 +61,9 @@ function renderBalances() {
 
     const monthText = latestMonth < 10 ? `0${latestMonth}` : `${latestMonth}`;
     document.getElementById('dashboard-month').textContent = `Data from ${monthText}/${latestYear}`;
+
+    const predictedBalance = available - futureStandingOrders - openCreditCardExpenses;
+    document.getElementById('kpi-predicted-balance').textContent = `€ ${predictedBalance.toFixed(2)}`;
 }
 
 function renderIncomeExpenseChart() {
@@ -200,3 +211,40 @@ function mapCategoriesName() {
 		}
 	}
 }
+
+function calculateFutureStandingOrders() {
+    if(dashboardData.standing_orders){
+        for(const sto of dashboardData.standing_orders) {
+            if(sto.day_of_month > currentDay) {
+                futureStandingOrders += sto.amount;
+            }
+        }
+    }
+}
+
+function calculateOpenCreditCardBalance() {
+    if(dashboardData.credit_cards){
+        for(const cc of dashboardData.credit_cards) {
+            if(cc.billing_day > currentDay) {
+                openCreditCardExpenses += cc.current_balance;
+            }
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
