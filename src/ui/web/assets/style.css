@@ -236,3 +236,8 @@ body {
 /* Utility Colors for Trends */
 .kpi-trend-pos { color: var(--kde-positive); }
 .kpi-trend-neg { color: var(--kde-negative); }
+
+/* Stack the bottom Category Bar Charts vertically */
+#dashboard .section-metric:last-child {
+    flex-direction: column;
+}
