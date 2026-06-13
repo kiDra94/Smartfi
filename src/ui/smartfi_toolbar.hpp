@@ -19,6 +19,7 @@ class SmartfiToolBar : public wxToolBar {
     void onNew(wxCommandEvent& event);
     void onSave(wxCommandEvent& event);
     void openAccountDialog(int accountId);
+    bool deleteAccount(int accountId);
 };
 
 #endif
