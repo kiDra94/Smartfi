@@ -11,6 +11,7 @@
 #include <algorithm>
 #include <vector>
 #include "smartfi_dialog.hpp"
+#include "smartfi_dialog_category.hpp"
 #include "smartfi_ui.hpp"
 
 enum ToolID { New = 1, Save };
