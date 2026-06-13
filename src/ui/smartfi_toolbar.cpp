@@ -8,6 +8,8 @@
 #include "smartfi_toolbar.hpp"
 #include <wx/artprov.h>
 #include <wx/wx.h>
+#include <algorithm>
+#include <vector>
 #include "smartfi_dialog.hpp"
 #include "smartfi_ui.hpp"
 
@@ -29,6 +31,8 @@ SmartfiToolBar::SmartfiToolBar(wxFrame* parent) : wxToolBar(parent, wxID_ANY) {
 
 void SmartfiToolBar::onNew(wxCommandEvent& event) {
     openAccountDialog(-1);
+    // testing delete:
+    // deleteAccount(3);
 };
 
 void SmartfiToolBar::openAccountDialog(int accountId) {
@@ -48,24 +52,44 @@ void SmartfiToolBar::openAccountDialog(int accountId) {
     SmartfiDialog dialog(this, accountToEdit);
     if (dialog.ShowModal() == wxID_OK) {
         if (accountToEdit != nullptr) {
-            // --- Pfad A: Bestehenden Datensatz editieren ---
             accountToEdit->name = dialog.GetDesc().ToStdString();
             accountToEdit->category = dialog.GetCategory().ToStdString();
             accountToEdit->balance = dialog.GetAmount();
 
-            wxMessageBox("Account changes saved!", "Success", wxOK | wxICON_INFORMATION);
-        }
-        else {
-        Account newAccount;
-        newAccount._id = db.getNextId("accounts");
-        newAccount.name = dialog.GetDesc();
-        newAccount.category = dialog.GetCategory();
-        newAccount.balance = dialog.GetAmount();
-        wxMessageBox("New account saved!", "About Nothing",
-                     wxOK | wxICON_INFORMATION);
-        db.getMutableData().accounts.push_back(newAccount);
+            wxMessageBox("Account changes saved!", "Success",
+                         wxOK | wxICON_INFORMATION);
+        } else {
+            Account newAccount;
+            newAccount._id = db.getNextId("accounts");
+            newAccount.name = dialog.GetDesc();
+            newAccount.category = dialog.GetCategory();
+            newAccount.balance = dialog.GetAmount();
+            wxMessageBox("New account saved!", "About Nothing",
+                         wxOK | wxICON_INFORMATION);
+            db.getMutableData().accounts.push_back(newAccount);
         }
         db.save();
     }
-};
-void SmartfiToolBar::onSave(wxCommandEvent& event) { /* ... */ };
+}
+
+void SmartfiToolBar::onSave(wxCommandEvent& event) { /* ... */ }
+
+bool SmartfiToolBar::deleteAccount(int accountId) {
+
+    SmartfiUI* mainFrame = static_cast<SmartfiUI*>(GetParent());
+    Database& db = mainFrame->getData();
+
+    std::vector<Account>& vec_acc = db.getMutableData().accounts;
+    auto to_delete = std::find_if(
+        vec_acc.begin(), vec_acc.end(),
+        [&accountId](Account& acc) { return acc._id == accountId; });
+    if (to_delete != vec_acc.end()) {
+        vec_acc.erase(to_delete);
+
+        db.save();
+        return true;
+    }
+    return false;
+}
+
+
