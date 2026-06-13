@@ -27,6 +27,18 @@ const today = new Date();
 const currentDay = today.getDate();
 const currentMonth = today.getMonth() + 1;
 
+function getKdeChartColor(index, alpha = 0.35) {
+    const palette = [
+        { fill: `rgba(61, 174, 233, ${alpha})`, border: '#3daee9' },
+        { fill: `rgba(39, 174, 96, ${alpha})`, border: '#27ae60' },
+        { fill: `rgba(246, 116, 0, ${alpha})`, border: '#f67400' },
+        { fill: `rgba(218, 68, 83, ${alpha})`, border: '#da4453' },
+        { fill: `rgba(45, 157, 216, ${alpha})`, border: '#2d9dd8' }
+    ];
+
+    return palette[index % palette.length];
+}
+
 window.initDashboard = function(data) {
     try {
         if(!data) return;
@@ -92,17 +104,30 @@ function renderIncomeExpenseChart() {
 	const ctx = document.getElementById('incomeExpenseChart').getContext('2d');
 
 	incomeExpenseChart = new Chart(ctx, {
-        type: 'doughnut',
+        type: 'pie',
         data: {
-            labels: ['Income', 'Expenses'],
-            datasets: [{
-                data: [totalIncome, totalExpenses],
-                backgroundColor: [
-                    '#27ae60',
-                    '#da4453'
-                ]
-            }]
-        },
+        labels: ['Income', 'Expenses'],
+        datasets: [{
+            data: [totalIncome, totalExpenses],
+            backgroundColor: [
+                'rgba(61, 174, 233, 0.85)', // KDE highlight blue
+                'rgba(218, 68, 83, 0.85)'   // KDE negative red
+            ],
+            borderColor: [
+                '#3daee9',
+                '#da4453'
+            ],
+            borderWidth: 1.5,
+            hoverBackgroundColor: [
+                'rgba(61, 174, 233, 1)',
+                'rgba(218, 68, 83, 1)'
+            ],
+            hoverBorderColor: [
+                '#2d9dd8',
+                '#c03948'
+            ]
+        }]
+    },
         options: {
             responsive: true,
             maintainAspectRatio: false
@@ -211,36 +236,44 @@ function renderStandingOrder() {
 }
 
 function renderExpensesCategoryChart() {
-	if(!expensesPerCategory || Object.keys(expensesPerCategory).length === 0) return;
-	if(expensesCategoryChart != null) { expensesCategoryChart.destroy() };
+    if (!expensesPerCategory || Object.keys(expensesPerCategory).length === 0) return;
+    if (expensesCategoryChart != null) {
+        expensesCategoryChart.destroy();
+    }
 
-	const ctx = document.getElementById('expensesCategoryChart').getContext('2d');
+    const ctx = document.getElementById('expensesCategoryChart').getContext('2d');
 
     let labelsExp = [];
     let dataExp = [];
 
-    for (const item of Object.entries(expensesPerCategory)){
+    for (const item of Object.entries(expensesPerCategory)) {
         const catId = parseInt(item[0], 10);
         const amount = item[1];
-        const name = categoriesName[catId] || "Unknown Category"
+        const name = categoriesName[catId] || "Unknown Category";
         labelsExp.push(name);
         dataExp.push(amount);
     }
 
-	incomeExpenseChart = new Chart(ctx, {
+    const backgroundColors = dataExp.map((_, index) => getKdeChartColor(index, 0.28).fill);
+    const borderColors = dataExp.map((_, index) => getKdeChartColor(index, 0.28).border);
+
+    expensesCategoryChart = new Chart(ctx, {
         type: 'bar',
         data: {
             labels: labelsExp,
             datasets: [{
+                label: 'Category',
                 data: dataExp,
-                backgroundColor: [
-                    '#27ae60',
-                    '#da4453'
-                ]
+                backgroundColor:backgroundColors,
+                borderColor: borderColors,
+                borderWidth: 1,
+                borderRadius: 3
             }]
         },
         options: {
             indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false
         }
     });
 }
@@ -251,31 +284,36 @@ function renderIncomeCategoryChart() {
 
 	const ctx = document.getElementById('incomeCategoryChart').getContext('2d');
 
-    let labelsExp = [];
-    let dataExp = [];
+    let labelsInc = [];
+    let dataInc = [];
 
     for (const item of Object.entries(incomePerCategory)){
         const catId = parseInt(item[0], 10);
         const amount = item[1];
         const name = categoriesName[catId] || "Unknown Category"
-        labelsExp.push(name);
-        dataExp.push(amount);
+        labelsInc.push(name);
+        dataInc.push(amount);
     }
 
-	incomeExpenseChart = new Chart(ctx, {
+    const backgroundColors = dataInc.map((_, index) => getKdeChartColor(index, 0.28).fill);
+    const borderColors = dataInc.map((_, index) => getKdeChartColor(index, 0.28).border);
+	incomeCategoryChart = new Chart(ctx, {
         type: 'bar',
         data: {
-            labels: labelsExp,
+            labels: labelsInc,
             datasets: [{
-                data: dataExp,
-                backgroundColor: [
-                    '#27ae60',
-                    '#da4453'
-                ]
+                label: 'Category',
+                data: dataInc,
+                backgroundColor:backgroundColors,
+                borderColor: borderColors,
+                borderWidth: 1,
+                borderRadius: 3
             }]
         },
         options: {
             indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false
         }
     });
 }
