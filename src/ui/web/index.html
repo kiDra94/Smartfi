@@ -10,7 +10,7 @@
         </style>
     </head>
     <body>
-        <div id='dashboard' class='view'>
+        <div id='dashboard' class='view active'>
             <div class="section-heading">
                 Financial Overview
                 <span style="font-size:12px;font-weight:400;color:var(--kde-text-inactive)" id="dashboard-month">Current Month</span>
@@ -113,7 +113,7 @@
             </div>
         </div>
 
-        <div id="transaktionen" class="view active">
+        <div id="transactions" class="view">
             <div class="tx-panel">
                 <div class="tx-header">
                     <div class="tx-title-row">
@@ -194,18 +194,20 @@
                             </tr>
                         </thead>
                         <tbody id="tx-body">
-                            <!-- JS renders rows here -->
                         </tbody>
                     </table>
                 </div>
+            </div>
+            <div id="debugging">
             </div>
         </div>
     </body>
     <script src="js/chart.umd.min.js"></script>
     <script src="js/dashboard.js"></script>
+<!--     <script src="js/transactions.js"></script> -->
     <script>
         let data = null;
-        let currentActivePage = "transactions";
+        let currentActivePage = "dashboard";
 
         window.showPage = (pageId) => {
             currentActivePage = pageId;
@@ -226,10 +228,9 @@
                     window.initDashboard(data);
                 }
             } else if (currentActivePage === "transactions")
-                console.log("testing");
-                // if(typeof window.initDashboard === "function") {
-                //     window.initTransactions(data);
-                // }
+                if(typeof window.initTransactions === "function") {
+                    window.initTransactions(data);
+                }
             }
         }
     </script>
