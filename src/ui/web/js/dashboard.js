@@ -5,42 +5,81 @@
  * @date    2026-06-12
  */
 
+// debugging tool
+// document.getElementById('debugging').innerHTML = `<pre>${JSON.stringify(orders, null, 2,)}</pre>`
+
 let dashboardData = null;
 let incomeExpenseChart = null;
+let expensesCategoryChart = null;
+let incomeCategoryChart = null;
 let totalIncome = 0;
 let totalExpenses = 0;
 let totalBalance = 0;
 let latestYear = 0;
 let latestMonth = 0;
+let futureStandingOrders = 0;
+let openCreditCardExpenses = 0;
 let expensesPerCategory = {};
 let incomePerCategory = {};
 let categoriesName = {};
 
+const today = new Date();
+const currentDay = today.getDate();
+const currentMonth = today.getMonth() + 1;
+
+function getKdeChartColor(index, alpha = 0.35) {
+    const palette = [
+        { fill: `rgba(61, 174, 233, ${alpha})`, border: '#3daee9' },
+        { fill: `rgba(39, 174, 96, ${alpha})`, border: '#27ae60' },
+        { fill: `rgba(246, 116, 0, ${alpha})`, border: '#f67400' },
+        { fill: `rgba(218, 68, 83, ${alpha})`, border: '#da4453' },
+        { fill: `rgba(45, 157, 216, ${alpha})`, border: '#2d9dd8' }
+    ];
+
+    return palette[index % palette.length];
+}
+
 window.initDashboard = function(data) {
-	if(!data) return;
-    dashboardData = data;
+    try {
+        if(!data) return;
+        dashboardData = typeof data === 'string' ? JSON.parse(data) : data;
 
-	totalBalance = 0;
-	totalIncome = 0;
-	totalExpenses = 0;;
-	expensesPerCategory = {};
-	incomePerCategory = {};
-	categoriesName = {};
+        totalBalance = 0;
+        totalIncome = 0;
+        totalExpenses = 0;
+        futureStandingOrders = 0;
+        openCreditCardExpenses = 0;
+        expensesPerCategory = {};
+        incomePerCategory = {};
+        categoriesName = {};
 
-	const latest = getLatestMonth();
-    latestYear = latest.latestYear;
-    latestMonth = latest.latestMonth;
+        const latest = getLatestMonth();
+        latestYear = latest.latestYear;
+        latestMonth = latest.latestMonth;
 
-	mapCategoriesName();
-	setTransactionsMetrics(latestYear, latestMonth);
-	setTotalBalance();
+        mapCategoriesName();
+        setTransactionsMetrics(latestYear, latestMonth);
+        setTotalBalance();
 
-    renderBalances();
-    renderIncomeExpenseChart();
-    renderTopCategories();
-    // debug tool !
-	// document.getElementById('top-categories-container').innerHTML =
- //    `<pre>${JSON.stringify(dashboardData.categories, null, 2)}</pre>`;
+        calculateFutureStandingOrders();
+        calculateOpenCreditCardBalance();
+
+        renderBalances();
+        renderIncomeExpenseChart();
+        renderTopCategories();
+        renderStandingOrder();
+        renderExpensesCategoryChart();
+        renderIncomeCategoryChart();
+
+    } catch (error) {
+        document.getElementById('dashboard').innerHTML = `
+            <div style="background: #da4453; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                <h2 style="margin-top: 0; font-size: 18px;">🚨 JavaScript Crash!</h2>
+                <p>Das Dashboard ist an einer bestimmten Stelle abgestürzt:</p>
+                <pre style="background: rgba(0,0,0,0.2); padding: 10px; border-radius: 4px; overflow-x: auto; font-size: 12px;">${error.name}: ${error.message}\n\n${error.stack}</pre>
+            </div>
+        `;
+    }
 };
 
 function renderBalances() {
@@ -53,6 +92,9 @@ function renderBalances() {
 
     const monthText = latestMonth < 10 ? `0${latestMonth}` : `${latestMonth}`;
     document.getElementById('dashboard-month').textContent = `Data from ${monthText}/${latestYear}`;
+
+    const predictedBalance = available - futureStandingOrders - openCreditCardExpenses;
+    document.getElementById('kpi-predicted-balance').textContent = `€ ${predictedBalance.toFixed(2)}`;
 }
 
 function renderIncomeExpenseChart() {
@@ -62,24 +104,37 @@ function renderIncomeExpenseChart() {
 	const ctx = document.getElementById('incomeExpenseChart').getContext('2d');
 
 	incomeExpenseChart = new Chart(ctx, {
-        type: 'doughnut',
+        type: 'pie',
         data: {
-            labels: ['Income', 'Expenses'],
-            datasets: [{
-                data: [totalIncome, totalExpenses],
-                backgroundColor: [
-                    '#27ae60',
-                    '#da4453'
-                ]
-            }]
-        },
+        labels: ['Income', 'Expenses'],
+        datasets: [{
+            data: [totalIncome, totalExpenses],
+            backgroundColor: [
+                'rgba(61, 174, 233, 0.85)', // KDE highlight blue
+                'rgba(218, 68, 83, 0.85)'   // KDE negative red
+            ],
+            borderColor: [
+                '#3daee9',
+                '#da4453'
+            ],
+            borderWidth: 1.5,
+            hoverBackgroundColor: [
+                'rgba(61, 174, 233, 1)',
+                'rgba(218, 68, 83, 1)'
+            ],
+            hoverBorderColor: [
+                '#2d9dd8',
+                '#c03948'
+            ]
+        }]
+    },
         options: {
             responsive: true,
             maintainAspectRatio: false
         }
     });
 }
-
+incomeCategoryChart
 function renderTopCategories() {
     let categoryArray = Object.entries(expensesPerCategory);
     categoryArray.sort((a, b) => b[1] - a[1]);
@@ -134,6 +189,135 @@ function renderTopCategories() {
         container.appendChild(categoryDiv);
     }
 }
+
+function renderStandingOrder() {
+    const container = document.getElementById('standing-orders-container');
+
+    if (!dashboardData.standing_orders || dashboardData.standing_orders.length === 0) {
+        container.innerHTML = `<p style="color:var(--kde-text-inactive); font-size: 12px; text-align: center; padding: 12px 0;">No pending orders for this month.</p>`;
+        return;
+    }
+    let orders = [...dashboardData.standing_orders];
+    orders.sort((a, b) => a.billing_day - b.billing_day);
+
+    let html = `
+        <table class="ktable">
+            <thead>
+                <tr>
+                    <th style="width: 60px;">Day</th>
+                    <th>Description</th>
+                    <th style="width: 100px;">Status</th>
+                    <th style="text-align: right; width: 120px;">Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+    `;
+    for (const sto of orders) {
+        const isPending = sto.billing_day > currentDay;
+        const statusText = isPending ? "Pending" : "Paid";
+
+        const badgeClass = isPending ? "sb-neutral" : "sb-positive";
+        const amountColor = isPending ? "var(--kde-text)" : "var(--kde-text-disabled)";
+
+        html += `
+            <tr>
+                <td style="color: var(--kde-text-inactive);">${sto.billing_day}.</td>
+                <td style="font-weight: 500;">${sto.description}</td>
+                <td><span class="status-badge ${badgeClass}">${statusText}</span></td>
+                <td style="text-align: right; color: ${amountColor};">€ ${sto.amount.toFixed(2)}</td>
+            </tr>
+        `;
+    }
+    html += `
+            </tbody>
+        </table>
+    `;
+    container.innerHTML = html;
+}
+
+function renderExpensesCategoryChart() {
+    if (!expensesPerCategory || Object.keys(expensesPerCategory).length === 0) return;
+    if (expensesCategoryChart != null) {
+        expensesCategoryChart.destroy();
+    }
+
+    const ctx = document.getElementById('expensesCategoryChart').getContext('2d');
+
+    let labelsExp = [];
+    let dataExp = [];
+
+    for (const item of Object.entries(expensesPerCategory)) {
+        const catId = parseInt(item[0], 10);
+        const amount = item[1];
+        const name = categoriesName[catId] || "Unknown Category";
+        labelsExp.push(name);
+        dataExp.push(amount);
+    }
+
+    const backgroundColors = dataExp.map((_, index) => getKdeChartColor(index, 0.28).fill);
+    const borderColors = dataExp.map((_, index) => getKdeChartColor(index, 0.28).border);
+
+    expensesCategoryChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labelsExp,
+            datasets: [{
+                label: 'Category',
+                data: dataExp,
+                backgroundColor:backgroundColors,
+                borderColor: borderColors,
+                borderWidth: 1,
+                borderRadius: 3
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+}
+
+function renderIncomeCategoryChart() {
+	if(!incomePerCategory || Object.keys(incomePerCategory).length === 0) return;
+	if(incomeCategoryChart != null) { incomeCategoryChart.destroy() };
+
+	const ctx = document.getElementById('incomeCategoryChart').getContext('2d');
+
+    let labelsInc = [];
+    let dataInc = [];
+
+    for (const item of Object.entries(incomePerCategory)){
+        const catId = parseInt(item[0], 10);
+        const amount = item[1];
+        const name = categoriesName[catId] || "Unknown Category"
+        labelsInc.push(name);
+        dataInc.push(amount);
+    }
+
+    const backgroundColors = dataInc.map((_, index) => getKdeChartColor(index, 0.28).fill);
+    const borderColors = dataInc.map((_, index) => getKdeChartColor(index, 0.28).border);
+	incomeCategoryChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labelsInc,
+            datasets: [{
+                label: 'Category',
+                data: dataInc,
+                backgroundColor:backgroundColors,
+                borderColor: borderColors,
+                borderWidth: 1,
+                borderRadius: 3
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+}
+
 /*
  * HELPER FUNCTIONS
 */
@@ -200,3 +384,39 @@ function mapCategoriesName() {
 		}
 	}
 }
+
+function calculateFutureStandingOrders() {
+    if(dashboardData.standing_orders){
+        for(const sto of dashboardData.standing_orders) {
+            if(sto.billing_day > currentDay) {
+                futureStandingOrders += sto.amount;
+            }
+        }
+    }
+}
+
+function calculateOpenCreditCardBalance() {
+    if(dashboardData.credit_cards){
+        for(const cc of dashboardData.credit_cards) {
+            if(cc.billing_day > currentDay) {
+                openCreditCardExpenses += cc.current_balance;
+            }
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

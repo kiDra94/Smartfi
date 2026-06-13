@@ -7749,7 +7749,7 @@
             "amount": 800.0,
             "accountId": 2,
             "categoryId": 8,
-            "day_of_month": 1,
+            "billing_day": 1,
             "active": true
         },
         {
@@ -7758,7 +7758,7 @@
             "amount": 29.99,
             "accountId": 2,
             "categoryId": 2,
-            "day_of_month": 5,
+            "billing_day": 5,
             "active": true
         },
         {
@@ -7767,7 +7767,7 @@
             "amount": 35.0,
             "accountId": 2,
             "categoryId": 18,
-            "day_of_month": 10,
+            "billing_day": 10,
             "active": true
         },
         {
@@ -7776,7 +7776,7 @@
             "amount": 17.99,
             "accountId": 2,
             "categoryId": 5,
-            "day_of_month": 15,
+            "billing_day": 15,
             "active": true
         },
         {
@@ -7785,7 +7785,7 @@
             "amount": 27.95,
             "accountId": 2,
             "categoryId": 2,
-            "day_of_month": 16,
+            "billing_day": 16,
             "active": true
         }
     ],
