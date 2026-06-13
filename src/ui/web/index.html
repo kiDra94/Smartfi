@@ -45,7 +45,7 @@
                     <div class="kpi-tile-label">Predicted Balance</div>
                     <div class="kpi-tile-value" id="kpi-predicted-balance">€ 0.00</div>
                     <div class="kprogress"><div class="kprogress-fill" style="width:100%;background:var(--kde-neutral)"></div></div>
-                    <div class="kpi-tile-sub" style="color:var(--kde-text-disabled)">Remaining</div>
+                    <div class="kpi-tile-sub"><span class="kpi-trend-neg" id="kpi-expense-trend"></span>&ensp;Current Month</div>
                 </div>
             </div>
 
@@ -71,6 +71,41 @@
                     </div>
                     <div class="kframe-body" id="top-categories-container">
                         <p style="color:var(--kde-text-inactive); font-size: 12px; text-align: center;">Loading data...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-metric">
+                <div class="kframe" style="width: 100%;">
+                    <div class="kframe-header">
+                        <span class="kframe-title">Pending Standing Orders</span>
+                    </div>
+                    <div class="kframe-body" id="standing-orders-container" style="overflow-x: auto;">
+                        <p style="color:var(--kde-text-inactive); font-size: 12px; text-align: center;">No pending orders for this month.</p>
+                        </div>
+                </div>
+            </div>
+
+            <div class="section-metric">
+                <div class="kframe">
+                    <div class="kframe-header">
+                        <span class="kframe-title">Expenses by Category</span>
+                    </div>
+                    <div class="kframe-body">
+                        <div style="position: relative; width: 100%; height: 300px;">
+                            <canvas id="expensesCategoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kframe">
+                    <div class="kframe-header">
+                        <span class="kframe-title">Income by Category</span>
+                    </div>
+                    <div class="kframe-body">
+                        <div style="position: relative; width: 100%; height: 300px;">
+                            <canvas id="incomeCategoryChart"></canvas>
+                        </div>
                     </div>
                 </div>
             </div>
