@@ -14,23 +14,27 @@
 #include "smartfi_dialog_category.hpp"
 #include "smartfi_ui.hpp"
 
-enum ToolID { New = 1, Save };
+enum ToolID { TransactionTool = 1, StandingOrderTool, AccountTool };
 
 SmartfiToolBar::SmartfiToolBar(wxFrame* parent) : wxToolBar(parent, wxID_ANY) {
 
-    AddTool(static_cast<int>(ToolID::New), "New Account",
-            wxArtProvider::GetBitmap(wxART_LIST_VIEW));
-    AddTool(static_cast<int>(ToolID::Save), "Save",
-            wxArtProvider::GetBitmap(wxART_FILE_SAVE));
+    AddTool(static_cast<int>(ToolID::TransactionTool), "New Transaction",
+            wxArtProvider::GetBitmap(wxART_REPORT_VIEW), "Add new transaction");
+    AddTool(static_cast<int>(ToolID::StandingOrderTool), "New Standing Order",
+            wxArtProvider::GetBitmap(wxART_EXECUTABLE_FILE), "Add new standing order");
+    AddTool(static_cast<int>(ToolID::AccountTool), "New Account",
+            wxArtProvider::GetBitmap(wxART_LIST_VIEW), "Add new account");
     Realize();
 
-    Bind(wxEVT_TOOL, &SmartfiToolBar::onNew, this,
-         static_cast<int>(ToolID::New));
-    Bind(wxEVT_TOOL, &SmartfiToolBar::onSave, this,
-         static_cast<int>(ToolID::Save));
+    Bind(wxEVT_TOOL, &SmartfiToolBar::onNewAccount, this,
+         static_cast<int>(ToolID::AccountTool));
+    Bind(wxEVT_TOOL, &SmartfiToolBar::onNewTransaction, this,
+         static_cast<int>(ToolID::TransactionTool));
+    Bind(wxEVT_TOOL, &SmartfiToolBar::onNewStandingOrder, this,
+         static_cast<int>(ToolID::StandingOrderTool));
 }
 
-void SmartfiToolBar::onNew(wxCommandEvent& event) {
+void SmartfiToolBar::onNewAccount(wxCommandEvent& event) {
     openAccountDialog(-1);
     // testing delete:
     // deleteAccount(3);
@@ -73,7 +77,7 @@ void SmartfiToolBar::openAccountDialog(int accountId) {
     }
 }
 
-void SmartfiToolBar::onSave(wxCommandEvent& event) { /* ... */ }
+void SmartfiToolBar::onNewTransaction(wxCommandEvent& event) { /* ... */ }
 
 bool SmartfiToolBar::deleteAccount(int accountId) {
 
@@ -93,4 +97,4 @@ bool SmartfiToolBar::deleteAccount(int accountId) {
     return false;
 }
 
-
+void SmartfiToolBar::onNewStandingOrder(wxCommandEvent& event) {}
