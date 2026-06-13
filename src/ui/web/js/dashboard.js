@@ -54,7 +54,6 @@ window.initDashboard = function(data) {
         renderIncomeExpenseChart();
         renderTopCategories();
         renderStandingOrder();
-        renderCategoryCharts();
 
     } catch (error) {
         document.getElementById('dashboard').innerHTML = `
