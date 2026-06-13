@@ -113,7 +113,7 @@
             </div>
         </div>
 
-        <div id="transactions" class="view">
+        <div id='transactions' class='view'>
             <div class="tx-panel">
                 <div class="tx-header">
                     <div class="tx-title-row">
@@ -200,11 +200,12 @@
             </div>
             <div id="debugging">
             </div>
+
         </div>
     </body>
     <script src="js/chart.umd.min.js"></script>
     <script src="js/dashboard.js"></script>
-<!--     <script src="js/transactions.js"></script> -->
+    <script src="js/transactions.js"></script>
     <script>
         let data = null;
         let currentActivePage = "dashboard";
@@ -227,8 +228,8 @@
                 if(typeof window.initDashboard === "function") {
                     window.initDashboard(data);
                 }
-            } else if (currentActivePage === "transactions")
-                if(typeof window.initTransactions === "function") {
+            } else if (currentActivePage === "transactions") {
+                if(typeof window.initDashboard === "function") {
                     window.initTransactions(data);
                 }
             }
