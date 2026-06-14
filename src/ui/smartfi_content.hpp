@@ -26,6 +26,8 @@ class SmartFIContent : public wxPanel {
     void showTransaction();
     void updateData();
     void pushNewItem(const std::string& type, const nlohmann::json& itemJson);
+    void pushUpdatedItem(const std::string& type, const nlohmann::json& itemJson);
+    void pushDeletedItem(const std::string& type, int id);
 
   private:
     wxWebView* webView_;
@@ -33,6 +35,7 @@ class SmartFIContent : public wxPanel {
 
     void loadIndex();
     void onWebViewLoaded(wxWebViewEvent& event);
+    void onScriptMessage(wxWebViewEvent& event);
 };
 
 #endif  // SMARTFI_CONTENT_HPP_INCLUDED

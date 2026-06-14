@@ -37,15 +37,15 @@ SmartfiToolBar::SmartfiToolBar(wxFrame* parent) : wxToolBar(parent, wxID_ANY) {
          static_cast<int>(ToolID::StandingOrderTool));
 }
 
-void SmartfiToolBar::onNewAccount(wxCommandEvent& event) {
+void SmartfiToolBar::onNewAccount([[maybe_unused]] wxCommandEvent& event) {
     openAccountDialog(-1);
 };
 
-void SmartfiToolBar::onNewTransaction(wxCommandEvent& event) {
+void SmartfiToolBar::onNewTransaction([[maybe_unused]] wxCommandEvent& event) {
     openTransactionDialog(-1);
 };
 
-void SmartfiToolBar::onNewStandingOrder(wxCommandEvent& event) {
+void SmartfiToolBar::onNewStandingOrder([[maybe_unused]] wxCommandEvent& event) {
     openStandingOrderDialog(-1);
 }
 
@@ -114,6 +114,10 @@ void SmartfiToolBar::openTransactionDialog(int transactionId)  {
             transactionToEdit->comment = dialog.GetComment();
             transactionToEdit->from_account = dialog.GetFromAcc();
             transactionToEdit->to_account = dialog.GetToAcc();
+
+            if (auto contentPanel = mainFrame->getContentPanel()) {
+                contentPanel->pushUpdatedItem("transaction", *transactionToEdit);
+            }
 
             wxMessageBox("Transaction changes saved!", "Success", wxOK | wxICON_INFORMATION);
         } else {
@@ -215,6 +219,9 @@ bool SmartfiToolBar::deleteTransaction(int transactionId) {
     if (to_delete != vec_trans.end()) {
         vec_trans.erase(to_delete);
         db.save();
+        if (auto contentPanel = mainFrame->getContentPanel()) {
+            contentPanel->pushDeletedItem("transaction", transactionId);
+        }
         return true;
     }
     return false;

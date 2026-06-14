@@ -160,6 +160,59 @@ window.addSingleAccount = function(acc) {
 };
 
 /*
+ * COMMUNICATION TO C++ (SENDING)
+ */
+
+function editTransaction(btn) {
+    const id = parseInt(btn.getAttribute('data-id'), 10);
+    const payload = { action: 'edit_transaction', id: id };
+
+    if (window.wx && window.wx.postMessage) {
+        window.wx.postMessage(JSON.stringify(payload), 'smartfi');
+    } else {
+        console.warn("wx bridge missing - payload:", payload);
+        document.getElementById('debugging').innerHTML = `<pre>wx missing - payload</pre>`
+    }
+}
+
+function deleteTransaction(btn) {
+    const id = parseInt(btn.getAttribute('data-id'), 10);
+    const payload = { action: 'delete_transaction', id: id };
+
+    if (confirm("Are you sure you want to delete this transaction?")) {
+        if (window.wx && window.wx.postMessage) {
+            window.wx.postMessage(JSON.stringify(payload), 'smartfi');
+        }
+    }
+}
+
+
+/*
+ * COMMUNICATION TO C++ (SENDING)
+ */
+
+window.updateSingleTransaction = function(updatedTx) {
+    const formattedTx = {
+        ...updatedTx,
+        categoryName: categoriesMap[updatedTx.categoryId] || "Unknown Category",
+        fromAccountName: accountMap[updatedTx.from_account] || "Unknown From Account",
+        toAccountName: accountMap[updatedTx.to_account] || "Unknown To Account"
+    };
+
+    const index = allTransactions.findIndex(t => t._id === updatedTx._id);
+    if (index !== -1) {
+        allTransactions[index] = formattedTx; // Overwrite old data
+        applyCurrentSort();
+        renderTransactionsLists();
+    }
+};
+
+window.removeSingleTransaction = function(id) {
+    allTransactions = allTransactions.filter(t => t._id !== id); // Remove from array
+    renderTransactionsLists();
+};
+
+/*
  * HELPER FUNCTIONS
 */
 

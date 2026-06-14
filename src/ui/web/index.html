@@ -274,5 +274,22 @@
                 }
             }
         }
+
+        window.updateItem = (type, item) => {
+            if (!data) return;
+            if (type === 'transaction') {
+                const index = data.transactions.findIndex(t => t._id === item._id);
+                if (index !== -1) data.transactions[index] = item;
+                if (typeof window.updateSingleTransaction === "function") window.updateSingleTransaction(item);
+            }
+        };
+
+        window.deleteItem = (type, id) => {
+            if (!data) return;
+            if (type === 'transaction') {
+                data.transactions = data.transactions.filter(t => t._id !== id);
+                if (typeof window.removeSingleTransaction === "function") window.removeSingleTransaction(id);
+            }
+        };
     </script>
 </html>

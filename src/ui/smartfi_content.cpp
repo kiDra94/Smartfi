@@ -11,9 +11,14 @@
 #include <wx/filename.h>
 #include <wx/stdpaths.h>
 #include <nlohmann/json.hpp>
+#include "smartfi_ui.hpp"
+#include "smartfi_toolbar.hpp"
 
 SmartFIContent::SmartFIContent(wxWindow* parent) : wxPanel(parent) {
 	webView_ = wxWebView::New(this, wxID_ANY);
+
+	webView_->AddScriptMessageHandler("smartfi");
+    Bind(wxEVT_WEBVIEW_SCRIPT_MESSAGE_RECEIVED, &SmartFIContent::onScriptMessage, this);
 
 	wxBoxSizer* sizer = new wxBoxSizer(wxVERTICAL);
     sizer->Add(webView_, 1, wxEXPAND);
@@ -69,3 +74,39 @@ void SmartFIContent::pushNewItem(const std::string& type, const nlohmann::json& 
     webView_->RunScript(script);
 }
 
+void SmartFIContent::onScriptMessage(wxWebViewEvent& event) {
+    if (event.GetMessageHandler() == "smartfi") {
+        try {
+            auto payload = nlohmann::json::parse(event.GetString().ToStdString());
+            std::string action = payload["action"];
+            int id = payload["id"];
+
+            SmartfiUI* mainFrame = dynamic_cast<SmartfiUI*>(wxGetTopLevelParent(this));
+            if (mainFrame) {
+                SmartfiToolBar* toolbar = dynamic_cast<SmartfiToolBar*>(mainFrame->GetToolBar());
+                if (toolbar) {
+                    if (action == "edit_transaction") {
+                        toolbar->openTransactionDialog(id);
+                    } else if (action == "delete_transaction") {
+                        toolbar->deleteTransaction(id);
+                    }
+                }
+            }
+        } catch (...) {
+            wxLogError("Failed to process JS script message.");
+        }
+    }
+}
+
+void SmartFIContent::pushUpdatedItem(const std::string& type, const nlohmann::json& itemJson) {
+    if(!webView_) return;
+    wxString jsonStr = wxString::FromUTF8(itemJson.dump().c_str());
+    wxString script = "window.updateItem('" + type + "', " + jsonStr + ");";
+    webView_->RunScript(script);
+}
+
+void SmartFIContent::pushDeletedItem(const std::string& type, int id) {
+    if(!webView_) return;
+    wxString script = wxString::Format("window.deleteItem('%s', %d);", type.c_str(), id);
+    webView_->RunScript(script);
+}
