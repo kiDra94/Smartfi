@@ -20,10 +20,24 @@ let accountMap = {};
 let currentSortColumn = null;
 let currentSortDirection = "asc";
 
+let activeFilters = {
+    category: "",
+    month: "",
+    account: "",
+    type: ""
+};
+let filterListenersAttached = false;
+
 window.initTransactions = function(data) {
     try {
         if(!data) return;
         transactionsData = typeof data === 'string' ? JSON.parse(data) : data;
+
+        if (!filterListenersAttached) {
+            setupFilterListeners();
+            filterListenersAttached = true;
+        }
+
 
         mapCatName();
         mapAccounttName();
@@ -251,3 +265,15 @@ function populateFilterDropdowns() {
     }
 }
 
+function setupFilterListeners() {
+    const filterIds = ['filter-category', 'filter-month', 'filter-account', 'filter-type'];
+    for (const id of filterIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const filterKey = id.replace('filter-', '');
+        el.addEventListener('change', function() {
+            activeFilters[filterKey] = this.value;
+            renderTransactionsLists();
+        });
+    }
+}
