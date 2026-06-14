@@ -10,6 +10,8 @@
 
 #include <fstream>
 #include <iostream>
+#include <algorithm>
+#include <wx/datetime.h>
 
 Database::Database(const std::string& filename) : filename_(filename) {}
 
@@ -88,5 +90,68 @@ int Database::getNextId(const std::string& target) const {
         return calcNextId(data_.budgets);
     }
     return 1;
+}
+
+// creating standing orders:
+
+void Database::ProcessStandingOrders() {
+    wxDateTime today = wxDateTime::Today();
+    wxDateTime lastRun;
+    // look in database for last program start
+    std::string last_run_str = data_.last_run_date;
+
+    // check if empty and if last_run_date is valid, then setting new last_run_date
+    if (last_run_str.empty() || !lastRun.ParseISODate(last_run_str)) {
+        data_.last_run_date = today.FormatISODate().ToStdString();
+        save();
+        return;
+    }
+
+    if (lastRun.IsSameDate(today)) {
+        return;
+    }
+
+    // create new transactions:
+    wxDateTime checkDate = lastRun;
+    checkDate.Add(wxDateSpan::Days(1)); // starting the day after last run
+
+    bool transactionsAdded = false;
+
+    while (checkDate <= today) {
+        int currentDay = checkDate.GetDay();
+        // check day in month: 28,30 or 31
+        int daysInMonth = wxDateTime::GetNumberOfDays(checkDate.GetMonth(), checkDate.GetYear());
+
+        for (const auto& order : data_.standing_orders) {
+            if (!order.active) continue;
+
+            int effectiveBillingDay = std::min(order.billing_day, daysInMonth);
+
+            if (currentDay == effectiveBillingDay) {
+
+                Transaction t;
+                t._id = getNextId("transactions");
+                t.date = checkDate.FormatISODate().ToStdString();
+
+                t.categoryId = order.categoryId;
+                t.amount = order.amount;
+                t.comment = order.description + " (Auto)";
+                t.from_account = order.accountId;
+
+                t.type = "Expense"; // hardcoded
+                t.to_account = 0;   // hardcoded
+
+                data_.transactions.push_back(t);
+                transactionsAdded = true;
+            }
+        }
+
+        checkDate.Add(wxDateSpan::Days(1));
+    }
+
+    data_.last_run_date = today.FormatISODate().ToStdString();
+    if (transactionsAdded) {
+        save();
+    }
 }
 

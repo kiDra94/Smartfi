@@ -29,6 +29,7 @@ foreach(sourcefile ${TEST_SRCS})
   message(STATUS "${sourcefile} + ${testfile} => ${testname}")
   add_executable(${testname} ${sourcefile} ${testfile})
   target_link_libraries(${testname} PRIVATE Catch2::Catch2WithMain)
+  target_link_libraries(${testname} PRIVATE ${wxWidgets_LIBRARIES})
   target_include_directories(${testname} PRIVATE src src/ui src/logic)
   if(EXISTS "./${testname}")
     # create ctest definitions (required by KDevelop's unit tests tool view)
@@ -56,6 +57,7 @@ set(GUI_SRCS
     src/ui/smartfi_sidebar.cpp
     src/ui/smartfi_dialog.cpp
     src/ui/smartfi_dialog_transaction.cpp
+    src/ui/smartfi_dialog_standing_orders.cpp
     src/ui/smartfi_content.cpp
     src/logic/smartfi_logic.cpp
     src/logic/db.cpp)
