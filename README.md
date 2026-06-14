@@ -4,7 +4,7 @@
 
 ## Download (Linux)
 
-In Progress!
+Pre-compiled binaries will be available here once the first stable version is released.
 
 ## Features
 
@@ -26,11 +26,36 @@ In Progress!
 
 ### Prerequisites
 
-In Progress!
+- **OS:** Linux (Ubuntu/Debian recommended)
+- **Build Tools:** CMake (>= 3.19), `build-essential` (g++, make), and `git` (required to fetch Catch2 automatically).
+- **Libraries:** wxWidgets 3.2+ (including core, base, net, and webview modules) and WebKit2GTK development files.
+
+Install all required dependencies via `apt`:
+```bash
+sudo apt update
+sudo apt install build-essential cmake git libwxgtk3.2-dev libwxgtk-webview3.2-dev libwebkit2gtk-4.1-dev
+```
 
 ### Build Instructions
 
-In Progress!
+- Clone or download the repository, then navigate to the project root directory.
+
+- Build the main application and unit tests using CMake:
+```bash
+mkdir build && cd build
+cmake ..
+make
+```
+
+To run the application:
+```bash
+./smartfi
+```
+
+To run the unit tests (Catch2 Framework):
+```bash
+ctest
+```
 
 
 ## Screenshots
@@ -43,15 +68,17 @@ In progress!
 Contributions are more than welcome! 
 
 1.  Fork the project.
-2.  Create a feature branch (`git checkout -b feature/AmazingFeature`).
-3.  Commit your changes (`git commit -m 'Add some amazing feature'`).
-4.  Push to the branch (`git push origin feature/AmazingFeature`).
+2.  Create a feature branch (`git checkout -b feature/[issue-nbr]/AmazingFeature`).
+3.  Commit your changes (`git commit -m '#[issue-nbr]: Add some amazing feature'`).
+4.  Push to the branch (`git push origin feature/[issue-nbr]/AmazingFeature`).
 5.  Open a Pull Request.
 
 
 ## License
 
-In Progress!
+Apache License 2.0 © 2026 SmartFi Contributors
+
+See the [LICENSE](LICENSE) file for details.
 
 
 ## Contact

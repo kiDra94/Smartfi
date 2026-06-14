@@ -1,5 +1,5 @@
 /**
- * @file    bussines_logic.cpp
+ * @file    smartfi_logic.hpp
  * @brief   Core business logic for SmartFi - Interface
  * @author  Drazen Plavsic
  * @author  Martin Orthacker

@@ -11,8 +11,15 @@
 #include <wx/dcbuffer.h>
 #include <wx/wx.h>
 
+#include "db.hpp"
+
 class SmartfiUI : public wxFrame {
   public:
-    SmartfiUI(const wxString& title);
+    SmartfiUI(const wxString& title, Database* db);
+    ~SmartfiUI();
+    Database& getData() {return *data_;};
+  private:
+    Database* data_;
 };
+
 #endif  // SMARTFI_UI_HPP_INCLUDED

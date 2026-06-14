@@ -1,0 +1,459 @@
+:root {
+    /* Breeze Light colour roles */
+    --kde-window: #eff0f1;
+    --kde-base: #fcfcfc;
+    --kde-alt-base: #f7f7f7;
+    --kde-button: #e8e8e8;
+    --kde-button-hover: #d6d6d6;
+    --kde-button-pressed: #c8c8c8;
+    --kde-highlight: #3daee9;
+    --kde-highlight-dim: #2d9dd8;
+    --kde-highlight-text: #ffffff;
+    --kde-positive: #27ae60;
+    --kde-negative: #da4453;
+    --kde-neutral: #f67400;
+
+    --kde-text: #31363b;
+    --kde-text-disabled: #a0a4a8;
+    --kde-text-inactive: #6e7175;
+    --kde-link: #2980b9;
+
+    --kde-border: rgba(0, 0, 0, 0.12);
+    --kde-border-solid: #bdc3c7;
+    --kde-separator: rgba(0, 0, 0, 0.08);
+
+    /* Spacing (8-px grid) */
+    --sp1: 4px;
+    --sp2: 8px;
+    --sp3: 12px;
+    --sp4: 16px;
+    --sp5: 24px;
+
+    /* Typography */
+    --font: 'Noto Sans', 'Noto Sans CJK', 'Segoe UI', Cantarell, sans-serif;
+    --font-size: 13px;
+    --font-small: 11px;
+    --font-medium: 14px;
+    --font-large: 16px;
+    --font-title: 20px;
+
+    /* Border radius */
+    --radius: 3px;
+    --radius-lg: 4px;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ── Body Layout (Optimized for wxWebView) ── */
+body {
+    background: var(--kde-base);
+    color: var(--kde-text);
+    font-family: var(--font);
+    font-size: var(--font-size);
+    line-height: 1.5;
+    padding: var(--sp4);
+    height: 100vh;
+    overflow-y: auto; /* Enables native scrolling */
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.view {
+    display: none;
+    animation: fadeIn 0.2s ease-in-out;
+}
+
+.view.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Section Heading ── */
+.section-heading {
+    font-size: var(--font-medium);
+    font-weight: 600;
+    color: var(--kde-text);
+    margin-bottom: var(--sp3);
+    padding-bottom: var(--sp2);
+    border-bottom: 1px solid var(--kde-separator);
+    display: flex;
+    align-items: center;
+    gap: var(--sp2);
+}
+
+/* ── KPI Grid (Top Row) ── */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 Tiles perfectly aligned */
+    gap: var(--sp3);
+    margin-bottom: var(--sp4);
+}
+
+.kpi-tile {
+    background: var(--kde-window);
+    border: 1px solid var(--kde-border-solid);
+    border-radius: var(--radius-lg);
+    padding: var(--sp3) var(--sp4);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.kpi-tile-label {
+    font-size: var(--font-small);
+    color: var(--kde-text-inactive);
+    margin-bottom: var(--sp1);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.kpi-tile-value {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--kde-text);
+    line-height: 1.2;
+    margin-bottom: var(--sp1);
+}
+
+.kpi-tile-sub {
+    font-size: var(--font-small);
+    color: var(--kde-text-disabled);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: var(--sp1);
+}
+
+/* ── Section Metric (Flex Layout for Frames) ── */
+.section-metric {
+    display: flex;
+    gap: var(--sp3);
+    margin-bottom: var(--sp3);
+    width: 100%;
+}
+
+/* ── KFrame (Dashboard Boxes) ── */
+.kframe {
+    flex: 1; /* Makes frames expand to fill the screen width */
+    border: 1px solid var(--kde-border-solid);
+    border-radius: var(--radius-lg);
+    background: var(--kde-window);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.kframe-header {
+    display: flex;
+    align-items: center;
+    gap: var(--sp2);
+    padding: 8px var(--sp3);
+    border-bottom: 1px solid var(--kde-separator);
+    background: rgba(0, 0, 0, 0.02);
+}
+
+.kframe-title {
+    font-weight: 600;
+    font-size: var(--font-size);
+    color: var(--kde-text);
+}
+
+.kframe-body {
+    padding: var(--sp3);
+    flex: 1;
+}
+
+/* ── Progress bar ── */
+.kprogress {
+    height: 3px;
+    background: var(--kde-alt-base);
+    border-radius: 2px;
+    margin-top: auto;
+    overflow: hidden;
+    width: 100%;
+}
+
+.kprogress-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width .5s ease;
+}
+
+/* ── Tables (Excel-Style Lists) ── */
+.ktable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+}
+
+.ktable th {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--kde-border);
+    color: var(--kde-text-inactive);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ktable td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--kde-border);
+    color: var(--kde-text);
+}
+
+.ktable tbody tr:hover {
+    background-color: rgba(61, 174, 233, 0.05); /* Subtle KDE Blue hover */
+}
+
+/* ── Scrollbar Styling (Native KDE feel) ── */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* Utility Colors for Trends */
+.kpi-trend-pos { color: var(--kde-positive); }
+.kpi-trend-neg { color: var(--kde-negative); }
+
+/* Stack the bottom Category Bar Charts vertically */
+#dashboard .section-metric:last-child {
+    flex-direction: column;
+}
+
+/* ── Transactions View ───────────────────────────────────────────── */
+.tx-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp4);
+}
+
+.tx-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp3);
+    background: var(--kde-window);
+    border: 1px solid var(--kde-border-solid);
+    border-radius: var(--radius-lg);
+    padding: var(--sp4);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.tx-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp3);
+}
+
+.tx-title {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.count-badge {
+    min-width: 24px;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: var(--kde-highlight);
+    color: var(--kde-highlight-text);
+    font-size: var(--font-small);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tx-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp3);
+}
+
+.tx-summary-item {
+    background: var(--kde-base);
+    border: 1px solid var(--kde-border);
+    border-radius: var(--radius);
+    padding: var(--sp3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp1);
+}
+
+.tx-summary-label {
+    font-size: var(--font-small);
+    color: var(--kde-text-inactive);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.tx-summary-value {
+    font-size: var(--font-medium);
+    font-weight: 600;
+    color: var(--kde-text);
+}
+
+.tx-diff-positive {
+    color: var(--kde-positive);
+}
+
+.tx-diff-negative {
+    color: var(--kde-negative);
+}
+
+.tx-toolbar {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--sp3);
+    flex-wrap: wrap;
+    background: var(--kde-window);
+    border: 1px solid var(--kde-border-solid);
+    border-radius: var(--radius-lg);
+    padding: var(--sp3) var(--sp4);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.tx-filters {
+    display: flex;
+    align-items: end;
+    gap: var(--sp3);
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.tx-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 150px;
+}
+
+.filter-label {
+    font-size: var(--font-small);
+    color: var(--kde-text-inactive);
+    font-weight: 600;
+}
+
+.kselect {
+    height: 30px;
+    min-width: 140px;
+    padding: 0 10px;
+    border: 1px solid var(--kde-border-solid);
+    border-radius: var(--radius);
+    background: var(--kde-base);
+    color: var(--kde-text);
+    font-family: var(--font);
+    font-size: var(--font-size);
+    outline: none;
+}
+
+.kselect:hover {
+    border-color: var(--kde-highlight);
+}
+
+.kselect:focus {
+    border-color: var(--kde-highlight);
+    box-shadow: 0 0 0 2px rgba(61, 174, 233, 0.15);
+}
+
+.tx-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--sp2);
+}
+
+.tx-table-wrap {
+    background: var(--kde-window);
+    border: 1px solid var(--kde-border-solid);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    overflow: auto;
+}
+
+.tx-table {
+    min-width: 980px;
+}
+
+.tx-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--kde-window);
+    cursor: pointer;
+    user-select: none;
+}
+
+.tx-table thead th:last-child {
+    cursor: default;
+}
+
+.tx-table tbody tr {
+    transition: background-color 0.15s ease-in-out;
+}
+
+.tx-table tbody tr:hover {
+    background-color: rgba(61, 174, 233, 0.05);
+}
+
+.sort-icon {
+    color: var(--kde-text-disabled);
+    font-size: 11px;
+    margin-left: 4px;
+}
+
+.tx-amount-col {
+    text-align: right;
+}
+
+.tx-actions-col {
+    width: 40px;
+}
+
+.tx-table td:nth-child(6),
+.tx-table th:nth-child(6) {
+    text-align: right;
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+    .tx-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .tx-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .tx-filters {
+        width: 100%;
+    }
+
+    .tx-actions {
+        justify-content: flex-end;
+    }
+}

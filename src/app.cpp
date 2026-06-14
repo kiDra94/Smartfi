@@ -6,13 +6,17 @@
  * @date    2026-05-10
  */
 #include "app.hpp"
+#include "db.hpp"
 
 #include <wx/wx.h>
 
 #include "smartfi_ui.hpp"
 
 bool App::OnInit() {
-    SmartfiUI* smartfi = new SmartfiUI("Smartfi");
+    Database* db = new Database("mockdb.json");
+    db->load();
+    db->ProcessStandingOrders();
+    SmartfiUI* smartfi = new SmartfiUI("Smartfi", db);
     smartfi->SetClientSize(1000, 800);
     smartfi->Center();
     smartfi->Show();

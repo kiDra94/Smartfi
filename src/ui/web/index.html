@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <title>SmartFi</title>
+        <link rel="stylesheet" href="assets/style.css">
+        <style>
+            .view {display: none;}
+            .active {display: block;}
+        </style>
+    </head>
+    <body>
+        <div id='dashboard' class='view active'>
+            <div class="section-heading">
+                Financial Overview
+                <span style="font-size:12px;font-weight:400;color:var(--kde-text-inactive)" id="dashboard-month">Current Month</span>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-tile">
+                    <div class="kpi-tile-label">Total Balance</div>
+                    <div class="kpi-tile-value" id="kpi-total-balance">€ 0.00</div>
+                    <div class="kprogress"><div class="kprogress-fill" style="width:100%;background:var(--kde-highlight)"></div></div>
+                    <div class="kpi-tile-sub" style="color:var(--kde-text-disabled)">Across all accounts</div>
+                </div>
+                <div class="kpi-tile">
+                    <div class="kpi-tile-label">Total Income</div>
+                    <div class="kpi-tile-value" id="kpi-total-income">€ 0.00</div>
+                    <div class="kprogress"><div class="kprogress-fill" style="width:100%;background:var(--kde-positive)"></div></div>
+                    <div class="kpi-tile-sub"><span class="kpi-trend-pos" id="kpi-income-trend"></span>&ensp;Current Month</div>
+                </div>
+                <div class="kpi-tile">
+                    <div class="kpi-tile-label">Total Expenses</div>
+                    <div class="kpi-tile-value" id="kpi-total-expenses">€ 0.00</div>
+                    <div class="kprogress"><div class="kprogress-fill" style="width:100%;background:var(--kde-negative)"></div></div>
+                    <div class="kpi-tile-sub"><span class="kpi-trend-neg" id="kpi-expense-trend"></span>&ensp;Current Month</div>
+                </div>
+                <div class="kpi-tile">
+                    <div class="kpi-tile-label">Available Balance</div>
+                    <div class="kpi-tile-value" id="kpi-available-balance">€ 0.00</div>
+                    <div class="kprogress"><div class="kprogress-fill" style="width:100%;background:var(--kde-neutral)"></div></div>
+                    <div class="kpi-tile-sub" style="color:var(--kde-text-disabled)">Remaining</div>
+                </div>
+                <div class="kpi-tile">
+                    <div class="kpi-tile-label">Predicted Balance</div>
+                    <div class="kpi-tile-value" id="kpi-predicted-balance">€ 0.00</div>
+                    <div class="kprogress"><div class="kprogress-fill" style="width:100%;background:var(--kde-neutral)"></div></div>
+                    <div class="kpi-tile-sub"><span class="kpi-trend-neg" id="kpi-expense-trend"></span>&ensp;Current Month</div>
+                </div>
+            </div>
+
+            <div class="section-metric">
+                <div class="kframe">
+                    <div class="kframe-header">
+                        <span class="kframe-title">Income vs Expenses</span>
+                        <div class="kframe-actions">
+                            <select id="dashboard-month-select" style="height:24px;font-size:11px">
+                                </select>
+                        </div>
+                    </div>
+                    <div class="kframe-body">
+                        <div class="donut-wrap" style="justify-content: center; width: 100%; height: 260px;">
+                            <canvas id="incomeExpenseChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kframe">
+                    <div class="kframe-header">
+                        <span class="kframe-title">Top 5 Expenses</span>
+                    </div>
+                    <div class="kframe-body" id="top-categories-container">
+                        <p style="color:var(--kde-text-inactive); font-size: 12px; text-align: center;">Loading data...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-metric">
+                <div class="kframe" style="width: 100%;">
+                    <div class="kframe-header">
+                        <span class="kframe-title">Pending Standing Orders</span>
+                    </div>
+                    <div class="kframe-body" id="standing-orders-container" style="overflow-x: auto;">
+                        <p style="color:var(--kde-text-inactive); font-size: 12px; text-align: center;">No pending orders for this month.</p>
+                        </div>
+                </div>
+            </div>
+
+            <div class="section-metric charts-column">
+                <div class="kframe">
+                    <div class="kframe-header">
+                        <span class="kframe-title">Expenses by Category</span>
+                    </div>
+                    <div class="kframe-body">
+                        <div style="position: relative; width: 100%; height: 300px;">
+                            <canvas id="expensesCategoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kframe">
+                    <div class="kframe-header">
+                        <span class="kframe-title">Income by Category</span>
+                    </div>
+                    <div class="kframe-body">
+                        <div style="position: relative; width: 100%; height: 300px;">
+                            <canvas id="incomeCategoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="debugging">
+            </div>
+        </div>
+
+        <div id='transactions' class='view'>
+            <div class="tx-panel">
+                <!--<div class="tx-header">
+                    <div class="tx-title-row">
+                        <h2 class="section-heading tx-title">
+                            <span>Account:</span>
+                            <span id="tx-account-name">Main Account</span>
+                        </h2>
+                        <span class="count-badge" id="tx-count">0</span>
+                    </div>
+
+                    <div class="tx-summary">
+                        <div class="tx-summary-item">
+                            <span class="tx-summary-label">Balance</span>
+                            <span class="tx-summary-value" id="tx-balance">€ 500.00</span>
+                        </div>
+                        <div class="tx-summary-item">
+                            <span class="tx-summary-label">Initial Value</span>
+                            <span class="tx-summary-value" id="tx-initial-value">€ 800.00</span>
+                        </div>
+                        <div class="tx-summary-item">
+                            <span class="tx-summary-label">Difference</span>
+                            <span class="tx-summary-value tx-diff-negative" id="tx-difference">€ -300.00</span>
+                        </div>
+                    </div>
+                </div>-->
+
+                <div class="section-heading">
+                    All Transactions
+                </div>
+
+                <div class="tx-toolbar">
+                    <div class="tx-filters">
+                        <div class="tx-filter-group">
+                            <label class="filter-label" for="filter-category">Category:</label>
+                            <select id="filter-category" class="kselect">
+                                <option value="">All</option>
+                            </select>
+                        </div>
+
+                        <div class="tx-filter-group">
+                            <label class="filter-label" for="filter-month">Month:</label>
+                            <select id="filter-month" class="kselect">
+                                <option>All</option>
+                            </select>
+                        </div>
+
+                        <div class="tx-filter-group">
+                            <label class="filter-label" for="filter-account">Account:</label>
+                            <select id="filter-account" class="kselect">
+                                <option value="">All</option>
+                            </select>
+                        </div>
+
+
+                        <div class="tx-filter-group">
+                            <label class="filter-label" for="filter-type">Type:</label>
+                            <select id="filter-type" class="kselect">
+                                <option>All</option>
+                                <option>Expenses</option>
+                                <option>Income</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="tx-actions">
+                        <button class="kbtn" onclick="exportCSV()">⬇ CSV</button>
+                        <button class="kbtn" onclick="exportXLS()">⬇ XLS</button>
+                    </div>
+                </div>
+
+                <div class="ktable-wrap tx-table-wrap">
+                    <table id="tx-table" class="ktable tx-table">
+                        <thead>
+                            <tr>
+                                <th onclick="sortTable(0)">Date <span class="sort-icon">↕</span></th>
+                                <th onclick="sortTable(1)">Description <span class="sort-icon">↕</span></th>
+                                <th onclick="sortTable(2)">Category <span class="sort-icon">↕</span></th>
+                                <th onclick="sortTable(3)">Destination Account <span class="sort-icon">↕</span></th>
+                                <th onclick="sortTable(4)">Source Account <span class="sort-icon">↕</span></th>
+                                <th onclick="sortTable(5)" class="tx-amount-col">Amount <span class="sort-icon">↕</span></th>
+                                <th onclick="sortTable(6)">Type <span class="sort-icon">↕</span></th>
+                                <th class="tx-actions-col"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tx-body">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div id="tr-debugging">
+            </div>
+
+        </div>
+    </body>
+    <script src="js/chart.umd.min.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/transactions.js"></script>
+    <script>
+        let data = null;
+        let currentActivePage = "dashboard";
+
+        window.showPage = (pageId) => {
+            currentActivePage = pageId;
+            document.querySelectorAll('.view').forEach( el => el.classList.remove('active'));
+            const target = document.getElementById(pageId);
+            if (target) { target.classList.add('active'); }
+            if(data) { renderActivePage(); }
+        }
+
+        window.loadData = (jsonData) => {
+            data = jsonData;
+            renderActivePage();
+        }
+
+        function renderActivePage() {
+            if(currentActivePage === "dashboard") {
+                if(typeof window.initDashboard === "function") {
+                    window.initDashboard(data);
+                }
+            } else if (currentActivePage === "transactions") {
+                if(typeof window.initDashboard === "function") {
+                    window.initTransactions(data);
+                }
+            }
+        }
+    </script>
+</html>

@@ -1,11 +1,12 @@
-cmake_minimum_required(VERSION 3.18)
+cmake_minimum_required(VERSION 3.19)
 project(smartfi VERSION 1.0)
 
 include(CMakeLists.config)
 
 
 set(TEST_SRCS
-  src/logic/bussines_logic.cpp
+  src/logic/smartfi_logic.cpp
+  src/logic/db.cpp
   )
 include(FetchContent)
 FetchContent_Declare(
@@ -15,21 +16,21 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(Catch2)
 
-find_package(wxWidgets REQUIRED COMPONENTS net core base)
+find_package(wxWidgets REQUIRED COMPONENTS webview net core base)
 if(wxWidgets_USE_FILE) # not defined in CONFIG mode
     include(${wxWidgets_USE_FILE})
 endif()
 
 # creating tests:
 foreach(sourcefile ${TEST_SRCS})
-  string(REPLACE "src/logic/" "tests/" testfile ${sourcefile})
-  string(REPLACE ".cpp" "_test.cpp" testfile ${testfile})
+  string(REPLACE ".cpp" "_test.cpp" testfile ${sourcefile})
   string(REPLACE ".cpp" "" testname ${testfile})
-  string(REPLACE "tests/" "" testname ${testname})
+  string(REPLACE "src/logic/" "" testname ${testname})
   message(STATUS "${sourcefile} + ${testfile} => ${testname}")
   add_executable(${testname} ${sourcefile} ${testfile})
   target_link_libraries(${testname} PRIVATE Catch2::Catch2WithMain)
-
+  target_link_libraries(${testname} PRIVATE ${wxWidgets_LIBRARIES})
+  target_include_directories(${testname} PRIVATE src src/ui src/logic)
   if(EXISTS "./${testname}")
     # create ctest definitions (required by KDevelop's unit tests tool view)
     execute_process(COMMAND ./${testname} --list-tests -v quiet
@@ -54,8 +55,15 @@ set(GUI_SRCS
     src/ui/smartfi_menubar.cpp
     src/ui/smartfi_toolbar.cpp
     src/ui/smartfi_sidebar.cpp
-    src/logic/bussines_logic.cpp)
+    src/ui/smartfi_dialog.cpp
+    src/ui/smartfi_dialog_transaction.cpp
+    src/ui/smartfi_dialog_standing_orders.cpp
+    src/ui/smartfi_content.cpp
+    src/logic/smartfi_logic.cpp
+    src/logic/db.cpp)
 
 add_executable(${PROJECT_NAME} ${GUI_SRCS})
 target_link_libraries(${PROJECT_NAME} ${wxWidgets_LIBRARIES})
 target_include_directories(${PROJECT_NAME} PRIVATE src src/ui src/logic)
+file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/src/ui/web DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
+file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/src/mockdb.json DESTINATION ${CMAKE_CURRENT_BINARY_DIR})

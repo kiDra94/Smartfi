@@ -6,6 +6,7 @@
  * @date    2026-05-10
  */
 #include "smartfi_sidebar.hpp"
+#include "smartfi_content.hpp"
 
 SmartfiSidebar::SmartfiSidebar(wxWindow* parent)
     : wxPanel(parent, wxID_ANY, wxDefaultPosition, wxSize(200, -1)) {
@@ -27,6 +28,15 @@ SmartfiSidebar::SmartfiSidebar(wxWindow* parent)
     btnCategories->Bind(wxEVT_BUTTON, &SmartfiSidebar::OnCategories, this);
 }
 
-void SmartfiSidebar::OnDashboard(wxCommandEvent& event) { /* ... */ }
-void SmartfiSidebar::OnTransactions(wxCommandEvent& event) { /* ... */ }
+void SmartfiSidebar::OnDashboard(wxCommandEvent& event) {
+    if(contentPanel_) {
+        contentPanel_->showDashboard();
+        contentPanel_->updateData();
+    }
+}
+void SmartfiSidebar::OnTransactions(wxCommandEvent& event) {
+    if(contentPanel_) {
+        contentPanel_->showTransaction();
+    }
+}
 void SmartfiSidebar::OnCategories(wxCommandEvent& event) { /* ... */ }
