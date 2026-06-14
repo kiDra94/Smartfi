@@ -33,19 +33,18 @@ window.initTransactions = function(data) {
         if(!data) return;
         transactionsData = typeof data === 'string' ? JSON.parse(data) : data;
 
-        if (!filterListenersAttached) {
-            setupFilterListeners();
-            filterListenersAttached = true;
-        }
-
-
         mapCatName();
         mapAccounttName();
         buildAllTransactions();
 
         populateFilterDropdowns();
+        if (!filterListenersAttached) {
+            setupFilterListeners();
+            filterListenersAttached = true;
+        }
+
         renderTransactionsLists();
-		document.getElementById('tr-debugging').innerHTML = `<pre>${JSON.stringify(allTransactions, null, 2,)}</pre>`
+		//document.getElementById('tr-debugging').innerHTML = `<pre>${JSON.stringify(allTransactions, null, 2,)}</pre>`
 
 
     } catch (error) {
@@ -63,8 +62,21 @@ window.initTransactions = function(data) {
 function renderTransactionsLists() {
     if (!allTransactions || Object.keys(allTransactions).length === 0) return;
     const container = document.getElementById('tx-body');
+
+    const filtered = getFilteredTransactions();
+    if (!filtered || filtered.length === 0) {
+        container.innerHTML = `
+            <tr>
+                <td colspan="8" style="text-align: center; color: var(--kde-text-inactive, #888); padding: 32px; font-size: 13px;">
+                    No transactions match the selected filters.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
     let html = ``;
-    for(const trans of allTransactions) {
+    for(const trans of filtered) {
         html += `
             <tr>
                 <td>${trans.date}</td>
@@ -276,4 +288,28 @@ function setupFilterListeners() {
             renderTransactionsLists();
         });
     }
+}
+
+
+function getFilteredTransactions() {
+    return allTransactions.filter(trans => {
+        if (activeFilters.category && trans.categoryName !== activeFilters.category) {
+            return false;
+        }
+        if (activeFilters.month) {
+            if (!trans.date || !trans.date.startsWith(activeFilters.month)) {
+                return false;
+            }
+        }
+        if (activeFilters.account) {
+            const matchFrom = trans.fromAccountName === activeFilters.account;
+            const matchTo   = trans.toAccountName   === activeFilters.account;
+            if (!matchFrom && !matchTo) return false;
+        }
+        if (activeFilters.type && trans.type !== activeFilters.type) {
+            return false;
+        }
+
+        return true;
+    });
 }
