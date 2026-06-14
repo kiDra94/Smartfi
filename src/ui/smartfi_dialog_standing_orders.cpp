@@ -88,6 +88,10 @@ SmartfiDialogStandingOrder::SmartfiDialogStandingOrder(
     if (standingOrderToEdit != nullptr) {
         SetTitle("Edit Standing order");
 
+        descInput_->SetValue(standingOrderToEdit->description);
+        billingDayInput_->SetValue(standingOrderToEdit->billing_day);
+        activeInput_->SetValue(standingOrderToEdit->active);
+
         UpdateCategories();
 
         // Category String anhand der ID finden und setzen
