@@ -21,8 +21,10 @@ class SmartfiToolBar : public wxToolBar {
     void onNewAccount(wxCommandEvent& event);
     void openAccountDialog(int accountId);
     void openTransactionDialog(int transactionId);
+    void openStandingOrderDialog(int standingOrderId);
     bool deleteAccount(int accountId);
     bool deleteTransaction(int transactionId);
+    bool deleteStandingOrder(int standingOrderId);
 };
 
 #endif
