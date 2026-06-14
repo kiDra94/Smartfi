@@ -115,7 +115,7 @@
 
         <div id='transactions' class='view'>
             <div class="tx-panel">
-                <div class="tx-header">
+                <!--<div class="tx-header">
                     <div class="tx-title-row">
                         <h2 class="section-heading tx-title">
                             <span>Account:</span>
@@ -138,6 +138,10 @@
                             <span class="tx-summary-value tx-diff-negative" id="tx-difference">€ -300.00</span>
                         </div>
                     </div>
+                </div>-->
+
+                <div class="section-heading">
+                    All Transactions
                 </div>
 
                 <div class="tx-toolbar">
@@ -189,7 +193,7 @@
                                 <th onclick="sortTable(3)">Destination Account <span class="sort-icon">↕</span></th>
                                 <th onclick="sortTable(4)">Source Account <span class="sort-icon">↕</span></th>
                                 <th onclick="sortTable(5)" class="tx-amount-col">Amount <span class="sort-icon">↕</span></th>
-                                <th>Type </th>
+                                <th onclick="sortTable(6)">Type <span class="sort-icon">↕</span></th>
                                 <th class="tx-actions-col"></th>
                             </tr>
                         </thead>

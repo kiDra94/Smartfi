@@ -17,6 +17,9 @@ let allTransactions = [];
 let categoriesMap = {};
 let accountMap = {};
 
+let currentSortColumn = null;
+let currentSortDirection = "asc";
+
 window.initTransactions = function(data) {
     try {
         if(!data) return;
@@ -76,7 +79,7 @@ function renderTransactionsLists() {
                 </td>
                 <td>
                     <div style="display: flex; gap: 6px; align-items: center; white-space: nowrap;">
-                        <button style="
+                        <button data-id="${trans._id}" onclick="editTransaction(this)" style="
                             padding: 5px 10px;
                             border: 1px solid rgba(0,0,0,0.14);
                             border-radius: 6px;
@@ -86,7 +89,7 @@ function renderTransactionsLists() {
                             font-weight: 500;
                             cursor: pointer;
                         ">Edit</button>
-                        <button style="
+                        <button data-id="${trans._id}" onclick="deleteTransaction(this)" style="
                             padding: 5px 10px;
                             border: 1px solid rgba(218, 68, 83, 0.28);
                             border-radius: 6px;
@@ -139,4 +142,57 @@ function buildAllTransactions() {
             };
         });
     }
+}
+
+function sortTable(columnIndex) {
+    let field = "";
+
+    switch (columnIndex) {
+        case 0:
+            field = "date";
+            break;
+        case 1:
+            field = "comment";
+            break;
+        case 2:
+            field = "categoryName";
+            break;
+        case 3:
+            field = "toAccountName";
+            break;
+        case 4:
+            field = "fromAccountName";
+            break;
+        case 5:
+            field = "amount";
+            break;
+        case 6:
+            field = "type";
+            break;
+        default:
+            return;
+    }
+
+    if (currentSortColumn === field) {
+        currentSortDirection = currentSortDirection === "asc" ? "desc" : "asc";
+    } else {
+        currentSortColumn = field;
+        currentSortDirection = "asc";
+    }
+
+    allTransactions.sort((a, b) => {
+        let result = 0;
+
+        if (field === "amount") {
+            result = a.amount - b.amount;
+        } else if (field === "date") {
+            result = a.date.localeCompare(b.date);
+        } else {
+            result = (a[field] || "").localeCompare(b[field] || "");
+        }
+
+        return currentSortDirection === "asc" ? result : -result;
+    });
+
+    renderTransactionsLists();
 }
