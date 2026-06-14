@@ -22,6 +22,7 @@ class SmartfiToolBar : public wxToolBar {
     void openAccountDialog(int accountId);
     void openTransactionDialog(int transactionId);
     bool deleteAccount(int accountId);
+    bool deleteTransaction(int transactionId);
 };
 
 #endif

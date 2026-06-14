@@ -145,4 +145,22 @@ bool SmartfiToolBar::deleteAccount(int accountId) {
     return false;
 }
 
+bool SmartfiToolBar::deleteTransaction(int transactionId) {
+
+    SmartfiUI* mainFrame = static_cast<SmartfiUI*>(GetParent());
+    Database& db = mainFrame->getData();
+
+    std::vector<Transaction>& vec_trans = db.getMutableData().transactions;
+    auto to_delete = std::find_if(
+        vec_trans.begin(), vec_trans.end(),
+        [&transactionId](Transaction& trans) { return trans._id == transactionId; });
+    if (to_delete != vec_trans.end()) {
+        vec_trans.erase(to_delete);
+
+        db.save();
+        return true;
+    }
+    return false;
+}
+
 void SmartfiToolBar::onNewStandingOrder(wxCommandEvent& event) {}
