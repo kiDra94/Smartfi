@@ -29,6 +29,7 @@ window.initTransactions = function(data) {
         mapAccounttName();
         buildAllTransactions();
 
+        populateFilterDropdowns();
         renderTransactionsLists();
 		document.getElementById('tr-debugging').innerHTML = `<pre>${JSON.stringify(allTransactions, null, 2,)}</pre>`
 
@@ -196,3 +197,57 @@ function sortTable(columnIndex) {
 
     renderTransactionsLists();
 }
+
+function populateFilterDropdowns() {
+    const catSelect = document.getElementById('filter-category');
+    if (catSelect) {
+        const savedCat = catSelect.value;
+        const catNames = Object.values(categoriesMap).sort((a, b) => a.localeCompare(b));
+        catSelect.innerHTML = '<option value="">All</option>';
+        for (const name of catNames) {
+            const opt = document.createElement('option');
+            opt.value = name;
+            opt.textContent = name;
+            catSelect.appendChild(opt);
+        }
+        if (savedCat) catSelect.value = savedCat;
+    }
+
+    const monthSelect = document.getElementById('filter-month');
+    if (monthSelect) {
+        const savedMonth = monthSelect.value;
+        const monthsSet = new Set();
+        for (const trans of allTransactions) {
+            if (trans.date && trans.date.length >= 7) {
+                monthsSet.add(trans.date.substring(0, 7)); // "YYYY-MM"
+            }
+        }
+        const sortedMonths = Array.from(monthsSet).sort().reverse();
+        monthSelect.innerHTML = '<option value="">All</option>';
+        for (const ym of sortedMonths) {
+            const [year, month] = ym.split('-');
+            const label = new Date(parseInt(year), parseInt(month) - 1, 1)
+                .toLocaleString('default', { month: 'long', year: 'numeric' });
+            const opt = document.createElement('option');
+            opt.value = ym;
+            opt.textContent = label;
+            monthSelect.appendChild(opt);
+        }
+        if (savedMonth) monthSelect.value = savedMonth;
+    }
+
+    const accSelect = document.getElementById('filter-account');
+    if (accSelect) {
+        const savedAcc = accSelect.value;
+        const accNames = Object.values(accountMap).sort((a, b) => a.localeCompare(b));
+        accSelect.innerHTML = '<option value="">All</option>';
+        for (const name of accNames) {
+            const opt = document.createElement('option');
+            opt.value = name;
+            opt.textContent = name;
+            accSelect.appendChild(opt);
+        }
+        if (savedAcc) accSelect.value = savedAcc;
+    }
+}
+

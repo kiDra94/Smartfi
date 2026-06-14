@@ -148,13 +148,8 @@
                     <div class="tx-filters">
                         <div class="tx-filter-group">
                             <label class="filter-label" for="filter-category">Category:</label>
-                            <select id="filter-category" class="kselect" onchange="filterKat(this.value)">
+                            <select id="filter-category" class="kselect">
                                 <option value="">All</option>
-                                <option>Housing</option>
-                                <option>Groceries</option>
-                                <option>Transport</option>
-                                <option>Leisure</option>
-                                <option>Other</option>
                             </select>
                         </div>
 
@@ -162,10 +157,16 @@
                             <label class="filter-label" for="filter-month">Month:</label>
                             <select id="filter-month" class="kselect">
                                 <option>All</option>
-                                <option>April 2026</option>
-                                <option>March 2026</option>
                             </select>
                         </div>
+
+                        <div class="tx-filter-group">
+                            <label class="filter-label" for="filter-account">Account:</label>
+                            <select id="filter-account" class="kselect">
+                                <option value="">All</option>
+                            </select>
+                        </div>
+
 
                         <div class="tx-filter-group">
                             <label class="filter-label" for="filter-type">Type:</label>
