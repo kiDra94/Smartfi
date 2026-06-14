@@ -75,6 +75,7 @@ struct Budget {
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Budget, _id, categoryId, limit)
 
 struct DB_Data {
+    std::string last_run_date = "";
     std::vector<Category> categories;
     std::vector<Account> accounts;
     std::vector<Transaction> transactions;
