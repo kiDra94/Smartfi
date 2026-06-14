@@ -8,23 +8,12 @@
 // debugging tool
 // document.getElementById('debugging').innerHTML = `<pre>${JSON.stringify(orders, null, 2,)}</pre>`
 
-// <tr>
-//                             <td>Date 03-03</td>
-//                             <td>Some Description</td>
-//                             <td>the Category</td>
-//                             <td>some tsp</td>
-//                             <td>some basis</td>
-//                             <td>2506€</td>
-//                             <td>status is done</td>
-//                             <td><button>Edit</button> <button>Delete</button></td>
-//                         </tr>
-
 const todayT = new Date();
 const currentDayT = todayT.getDate();
 const currentMonthT = todayT.getMonth() + 1;
 
 let transactionsData = null;
-let allTransactions = {};
+let allTransactions = [];
 let categoriesMap = {};
 let accountMap = {};
 
@@ -36,6 +25,8 @@ window.initTransactions = function(data) {
         mapCatName();
         mapAccounttName();
         buildAllTransactions();
+
+        renderTransactionsLists();
 		document.getElementById('tr-debugging').innerHTML = `<pre>${JSON.stringify(allTransactions, null, 2,)}</pre>`
 
 
@@ -52,7 +43,24 @@ window.initTransactions = function(data) {
 
 
 function renderTransactionsLists() {
-
+    if (!allTransactions || Object.keys(allTransactions).length === 0) return;
+    const container = document.getElementById('tx-body');
+    let html = ``;
+    for(const trans of allTransactions) {
+        html += `
+            <tr>
+                <td>${trans.date}</td>
+                <td>${trans.comment}</td>
+                <td>${trans.categoryName}</td>
+                <td>${trans.fromAccountName}</td>
+                <td>${trans.toAccountName}</td>
+                <td>${trans.amount}</td>
+                <td>${trans.type}</td>
+                <td><button>Edit</button> <button>Delete</button></td>
+            </tr>
+        `;
+    }
+    container.innerHTML = html;
 }
 
 /*
