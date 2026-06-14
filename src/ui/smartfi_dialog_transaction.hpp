@@ -15,9 +15,9 @@
 
 #include "models.hpp"
 
-class SmartfiDialog : public wxDialog {
+class SmartfiDialogTransaction : public wxDialog {
   public:
-    SmartfiDialog(wxWindow* parent, const Transaction* transactionToEdit = nullptr);
+    SmartfiDialogTransaction(wxWindow* parent, const Transaction* transactionToEdit = nullptr);
 
     wxString GetDate() const;
     wxString GetType() const;

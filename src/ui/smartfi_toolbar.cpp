@@ -40,6 +40,10 @@ void SmartfiToolBar::onNewAccount(wxCommandEvent& event) {
     // deleteAccount(3);
 };
 
+void SmartfiToolBar::onNewTransaction(wxCommandEvent& event) {
+    openTransactionDialog(-1);
+};
+
 void SmartfiToolBar::openAccountDialog(int accountId) {
     SmartfiUI* mainFrame = static_cast<SmartfiUI*>(GetParent());
     Database& db = mainFrame->getData();
@@ -77,7 +81,42 @@ void SmartfiToolBar::openAccountDialog(int accountId) {
     }
 }
 
-void SmartfiToolBar::onNewTransaction(wxCommandEvent& event) { /* ... */ }
+void SmartfiToolBar::openTransactionDialog(int transactionId)  {
+    SmartfiUI* mainFrame = static_cast<SmartfiUI*>(GetParent());
+    Database& db = mainFrame->getData();
+    Account* transactionToEdit = nullptr;
+
+    if (transactionId != -1) {
+        for (auto& trans : db.getMutableData().transactions) {
+            if (trans._id == transactionId) {
+                transactionToEdit = &trans;
+                break;
+            }
+        }
+    }
+
+    SmartfiDialog dialog(this, transactionToEdit);
+    if (dialog.ShowModal() == wxID_OK) {
+        if (transactionToEdit != nullptr) {
+            transactionToEdit->name = dialog.GetDesc().ToStdString();
+            transactionToEdit->category = dialog.GetCategory().ToStdString();
+            transactionToEdit->balance = dialog.GetAmount();
+
+            wxMessageBox("Account changes saved!", "Success",
+                         wxOK | wxICON_INFORMATION);
+        } else {
+            Account newAccount;
+            newAccount._id = db.getNextId("transactions");
+            newAccount.name = dialog.GetDesc();
+            newAccount.category = dialog.GetCategory();
+            newAccount.balance = dialog.GetAmount();
+            wxMessageBox("New transaction saved!", "About Nothing",
+                         wxOK | wxICON_INFORMATION);
+            db.getMutableData().transactions.push_back(newAccount);
+        }
+        db.save();
+    }
+}
 
 bool SmartfiToolBar::deleteAccount(int accountId) {
 
