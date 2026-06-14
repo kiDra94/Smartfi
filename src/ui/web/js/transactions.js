@@ -170,7 +170,7 @@ function editTransaction(btn) {
     if (window.wx && window.wx.postMessage) {
         window.wx.postMessage(JSON.stringify(payload), 'smartfi');
     } else {
-        console.warn("wx bridge missing - payload:", payload);
+        alert("CRITICAL ERROR: C++ Bridge not found! Is AddScriptMessageHandler failing?");
         document.getElementById('debugging').innerHTML = `<pre>wx missing - payload</pre>`
     }
 }
@@ -182,6 +182,8 @@ function deleteTransaction(btn) {
     if (confirm("Are you sure you want to delete this transaction?")) {
         if (window.wx && window.wx.postMessage) {
             window.wx.postMessage(JSON.stringify(payload), 'smartfi');
+        } else {
+            alert("CRITICAL ERROR: C++ Bridge not found! Is AddScriptMessageHandler failing?");
         }
     }
 }

@@ -24,7 +24,7 @@ SmartFIContent::SmartFIContent(wxWindow* parent) : wxPanel(parent) {
     sizer->Add(webView_, 1, wxEXPAND);
     SetSizer(sizer);
 
-	Bind(wxEVT_WEBVIEW_LOADED, &SmartFIContent::onWebViewLoaded, this);
+	webView_->Bind(wxEVT_WEBVIEW_LOADED, &SmartFIContent::onWebViewLoaded, this);
 	loadIndex();
 }
 
@@ -81,9 +81,9 @@ void SmartFIContent::onScriptMessage(wxWebViewEvent& event) {
             std::string action = payload["action"];
             int id = payload["id"];
 
-            SmartfiUI* mainFrame = dynamic_cast<SmartfiUI*>(wxGetTopLevelParent(this));
+            SmartfiUI* mainFrame = static_cast<SmartfiUI*>(wxGetTopLevelParent(this));
             if (mainFrame) {
-                SmartfiToolBar* toolbar = dynamic_cast<SmartfiToolBar*>(mainFrame->GetToolBar());
+                SmartfiToolBar* toolbar = static_cast<SmartfiToolBar*>(mainFrame->GetToolBar());
                 if (toolbar) {
                     if (action == "edit_transaction") {
                         toolbar->openTransactionDialog(id);
@@ -92,8 +92,8 @@ void SmartFIContent::onScriptMessage(wxWebViewEvent& event) {
                     }
                 }
             }
-        } catch (...) {
-            wxLogError("Failed to process JS script message.");
+        } catch (const std::exception& e) {
+            wxMessageBox(wxString::Format("Bridge parsing error: %s", e.what()), "C++ Error");
         }
     }
 }
