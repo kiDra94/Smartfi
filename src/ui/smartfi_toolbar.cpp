@@ -146,32 +146,30 @@ void SmartfiToolBar::openStandingOrderDialog(int standingOrderId)  {
         }
     }
 
-    SmartfiDialogStandingOrder dialog(this, db, transactionToEdit);
+    SmartfiDialogStandingOrder dialog(this, db, standingOrderToEdit);
     if (dialog.ShowModal() == wxID_OK) {
-        if (transactionToEdit != nullptr) {
-            transactionToEdit->date = dialog.GetDate();
-            transactionToEdit->type = dialog.GetType();
-            transactionToEdit->categoryId = dialog.GetCategoryId();
-            transactionToEdit->amount = dialog.GetAmount();
-            transactionToEdit->comment = dialog.GetComment();
-            transactionToEdit->from_account = dialog.GetFromAcc();
-            transactionToEdit->to_account = dialog.GetToAcc();
+        if (standingOrderToEdit != nullptr) {
+            standingOrderToEdit->categoryId = dialog.GetCategoryId();
+            standingOrderToEdit->amount = dialog.GetAmount();
+            standingOrderToEdit->description = dialog.GetDesc();
+            standingOrderToEdit->accountId = dialog.GetAcc();
+            standingOrderToEdit->active = dialog.GetActive();
+            standingOrderToEdit->billing_day = dialog.GetBillingDay();
 
-            wxMessageBox("Transaction changes saved!", "Success",
+            wxMessageBox("Standing order changes saved!", "Success",
                          wxOK | wxICON_INFORMATION);
         } else {
-            Transaction newTransaction;
-            newTransaction._id = db.getNextId("transactions");
-            newTransaction.date = dialog.GetDate();
-            newTransaction.type = dialog.GetType();
-            newTransaction.categoryId = dialog.GetCategoryId();
-            newTransaction.amount = dialog.GetAmount();
-            newTransaction.comment = dialog.GetComment();
-            newTransaction.from_account = dialog.GetFromAcc();
-            newTransaction.to_account = dialog.GetToAcc();
-            wxMessageBox("New transaction saved!", "About Nothing",
+            StandingOrder newStandingOrder;
+            newStandingOrder._id = db.getNextId("standing_orders");
+            newStandingOrder.billing_day = dialog.GetBillingDay();
+            newStandingOrder.active = dialog.GetActive();
+            newStandingOrder.categoryId = dialog.GetCategoryId();
+            newStandingOrder.amount = dialog.GetAmount();
+            newStandingOrder.description = dialog.GetDesc();
+            newStandingOrder.accountId = dialog.GetAcc();
+            wxMessageBox("New standing order saved!", "About Nothing",
                          wxOK | wxICON_INFORMATION);
-            db.getMutableData().transactions.push_back(newTransaction);
+            db.getMutableData().standing_orders.push_back(newStandingOrder);
         }
         db.save();
     }
