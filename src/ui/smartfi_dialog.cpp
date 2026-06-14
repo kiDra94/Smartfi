@@ -27,8 +27,9 @@ SmartfiDialog::SmartfiDialog(wxWindow* parent, const Account* accountToEdit)
     inputfieldSizer->Add(new wxStaticText(this, wxID_ANY, "Initial amount"), 0,
                          wxALIGN_RIGHT | wxALIGN_CENTER_VERTICAL);
     // validator for floating numbers:
-    wxFloatingPointValidator<double> amountValidator(nullptr, wxNUM_VAL_DEFAULT);
+    wxFloatingPointValidator<double> amountValidator(2, nullptr, wxNUM_VAL_DEFAULT);
     amountValidator.SetRange(0.0, 99999999.0);
+    amountValidator.SetStyle(wxNUM_VAL_DEFAULT | wxNUM_VAL_NO_TRAILING_ZEROES);
     amountInput_ = new wxTextCtrl(this, wxID_ANY);
     amountInput_->SetHint("starting with");
     amountInput_->SetValidator(amountValidator);

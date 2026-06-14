@@ -12,6 +12,7 @@
 #include <vector>
 #include "smartfi_dialog.hpp"
 #include "smartfi_dialog_category.hpp"
+#include "smartfi_dialog_transaction.hpp"
 #include "smartfi_ui.hpp"
 
 enum ToolID { TransactionTool = 1, StandingOrderTool, AccountTool };
@@ -84,7 +85,7 @@ void SmartfiToolBar::openAccountDialog(int accountId) {
 void SmartfiToolBar::openTransactionDialog(int transactionId)  {
     SmartfiUI* mainFrame = static_cast<SmartfiUI*>(GetParent());
     Database& db = mainFrame->getData();
-    Account* transactionToEdit = nullptr;
+    Transaction* transactionToEdit = nullptr;
 
     if (transactionId != -1) {
         for (auto& trans : db.getMutableData().transactions) {
@@ -95,24 +96,32 @@ void SmartfiToolBar::openTransactionDialog(int transactionId)  {
         }
     }
 
-    SmartfiDialog dialog(this, transactionToEdit);
+    SmartfiDialogTransaction dialog(this, db, transactionToEdit);
     if (dialog.ShowModal() == wxID_OK) {
         if (transactionToEdit != nullptr) {
-            transactionToEdit->name = dialog.GetDesc().ToStdString();
-            transactionToEdit->category = dialog.GetCategory().ToStdString();
-            transactionToEdit->balance = dialog.GetAmount();
+            transactionToEdit->date = dialog.GetDate();
+            transactionToEdit->type = dialog.GetType();
+            transactionToEdit->categoryId = dialog.GetCategoryId();
+            transactionToEdit->amount = dialog.GetAmount();
+            transactionToEdit->comment = dialog.GetComment();
+            transactionToEdit->from_account = dialog.GetFromAcc();
+            transactionToEdit->to_account = dialog.GetToAcc();
 
-            wxMessageBox("Account changes saved!", "Success",
+            wxMessageBox("Transaction changes saved!", "Success",
                          wxOK | wxICON_INFORMATION);
         } else {
-            Account newAccount;
-            newAccount._id = db.getNextId("transactions");
-            newAccount.name = dialog.GetDesc();
-            newAccount.category = dialog.GetCategory();
-            newAccount.balance = dialog.GetAmount();
+            Transaction newTransaction;
+            newTransaction._id = db.getNextId("transactions");
+            newTransaction.date = dialog.GetDate();
+            newTransaction.type = dialog.GetType();
+            newTransaction.categoryId = dialog.GetCategoryId();
+            newTransaction.amount = dialog.GetAmount();
+            newTransaction.comment = dialog.GetComment();
+            newTransaction.from_account = dialog.GetFromAcc();
+            newTransaction.to_account = dialog.GetToAcc();
             wxMessageBox("New transaction saved!", "About Nothing",
                          wxOK | wxICON_INFORMATION);
-            db.getMutableData().transactions.push_back(newAccount);
+            db.getMutableData().transactions.push_back(newTransaction);
         }
         db.save();
     }
