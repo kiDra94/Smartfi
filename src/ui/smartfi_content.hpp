@@ -35,7 +35,7 @@ class SmartFIContent : public wxPanel {
 
     void loadIndex();
     void onWebViewLoaded(wxWebViewEvent& event);
-    void onScriptMessage(wxWebViewEvent& event);
+    void onNavigating(wxWebViewEvent& event);
 };
 
 #endif  // SMARTFI_CONTENT_HPP_INCLUDED

@@ -165,29 +165,16 @@ window.addSingleAccount = function(acc) {
 
 function editTransaction(btn) {
     const id = parseInt(btn.getAttribute('data-id'), 10);
-    const payload = { action: 'edit_transaction', id: id };
-
-    if (window.wx && window.wx.postMessage) {
-        window.wx.postMessage(JSON.stringify(payload), 'smartfi');
-    } else {
-        alert("CRITICAL ERROR: C++ Bridge not found! Is AddScriptMessageHandler failing?");
-        document.getElementById('debugging').innerHTML = `<pre>wx missing - payload</pre>`
-    }
+    // Tell the browser to "navigate" to our custom scheme
+    window.location.href = `smartfi://edit_transaction/${id}`;
 }
 
 function deleteTransaction(btn) {
     const id = parseInt(btn.getAttribute('data-id'), 10);
-    const payload = { action: 'delete_transaction', id: id };
-
     if (confirm("Are you sure you want to delete this transaction?")) {
-        if (window.wx && window.wx.postMessage) {
-            window.wx.postMessage(JSON.stringify(payload), 'smartfi');
-        } else {
-            alert("CRITICAL ERROR: C++ Bridge not found! Is AddScriptMessageHandler failing?");
-        }
+        window.location.href = `smartfi://delete_transaction/${id}`;
     }
 }
-
 
 /*
  * COMMUNICATION TO C++ (SENDING)

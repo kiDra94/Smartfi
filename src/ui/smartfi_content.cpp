@@ -17,14 +17,12 @@
 SmartFIContent::SmartFIContent(wxWindow* parent) : wxPanel(parent) {
 	webView_ = wxWebView::New(this, wxID_ANY);
 
-	webView_->AddScriptMessageHandler("smartfi");
-    Bind(wxEVT_WEBVIEW_SCRIPT_MESSAGE_RECEIVED, &SmartFIContent::onScriptMessage, this);
-
 	wxBoxSizer* sizer = new wxBoxSizer(wxVERTICAL);
     sizer->Add(webView_, 1, wxEXPAND);
     SetSizer(sizer);
 
-	webView_->Bind(wxEVT_WEBVIEW_LOADED, &SmartFIContent::onWebViewLoaded, this);
+	Bind(wxEVT_WEBVIEW_LOADED, &SmartFIContent::onWebViewLoaded, this);
+    webView_->Bind(wxEVT_WEBVIEW_NAVIGATING, &SmartFIContent::onNavigating, this);
 	loadIndex();
 }
 
@@ -74,12 +72,23 @@ void SmartFIContent::pushNewItem(const std::string& type, const nlohmann::json& 
     webView_->RunScript(script);
 }
 
-void SmartFIContent::onScriptMessage(wxWebViewEvent& event) {
-    if (event.GetMessageHandler() == "smartfi") {
-        try {
-            auto payload = nlohmann::json::parse(event.GetString().ToStdString());
-            std::string action = payload["action"];
-            int id = payload["id"];
+void SmartFIContent::onNavigating(wxWebViewEvent& event) {
+    wxString url = event.GetURL();
+
+    // 1. Check if this is a custom bridge message
+    if (url.StartsWith("smartfi://")) {
+
+        // 2. VETO the event! This stops the browser from actually leaving the page.
+        event.Veto();
+
+        // 3. Parse the URL (e.g., "smartfi://edit_transaction/123")
+        wxString payload = url.Mid(10); // Removes "smartfi://"
+        int slashPos = payload.Find('/');
+
+        if (slashPos != wxNOT_FOUND) {
+            wxString action = payload.Left(slashPos);
+            long id = 0;
+            payload.Mid(slashPos + 1).ToLong(&id); // Convert the ID part to a number
 
             SmartfiUI* mainFrame = static_cast<SmartfiUI*>(wxGetTopLevelParent(this));
             if (mainFrame) {
@@ -92,9 +101,9 @@ void SmartFIContent::onScriptMessage(wxWebViewEvent& event) {
                     }
                 }
             }
-        } catch (const std::exception& e) {
-            wxMessageBox(wxString::Format("Bridge parsing error: %s", e.what()), "C++ Error");
         }
+    } else {
+        event.Skip();
     }
 }
 
