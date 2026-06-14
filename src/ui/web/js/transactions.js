@@ -8,17 +8,35 @@
 // debugging tool
 // document.getElementById('debugging').innerHTML = `<pre>${JSON.stringify(orders, null, 2,)}</pre>`
 
+// <tr>
+//                             <td>Date 03-03</td>
+//                             <td>Some Description</td>
+//                             <td>the Category</td>
+//                             <td>some tsp</td>
+//                             <td>some basis</td>
+//                             <td>2506€</td>
+//                             <td>status is done</td>
+//                             <td><button>Edit</button> <button>Delete</button></td>
+//                         </tr>
+
 const todayT = new Date();
 const currentDayT = todayT.getDate();
 const currentMonthT = todayT.getMonth() + 1;
 
 let transactionsData = null;
+let allTransactions = {};
+let categoriesMap = {};
+let accountMap = {};
 
 window.initTransactions = function(data) {
     try {
         if(!data) return;
         transactionsData = typeof data === 'string' ? JSON.parse(data) : data;
-		document.getElementById('tr-debugging').innerHTML = `<pre>${JSON.stringify(data, null, 2,)}</pre>`
+
+        mapCatName();
+        mapAccounttName();
+        buildAllTransactions();
+		document.getElementById('tr-debugging').innerHTML = `<pre>${JSON.stringify(allTransactions, null, 2,)}</pre>`
 
 
     } catch (error) {
@@ -31,3 +49,45 @@ window.initTransactions = function(data) {
         `;
     }
 };
+
+
+function renderTransactionsLists() {
+
+}
+
+/*
+ * HELPER FUNCTIONS
+*/
+
+function mapCatName() {
+	if(dashboardData.categories) {
+		for(const cat of dashboardData.categories) {
+			categoriesMap[cat._id] = cat.name;
+		}
+	}
+}
+
+function mapAccounttName() {
+	if(transactionsData.accounts) {
+		for(const acc of transactionsData.accounts) {
+			accountMap[acc._id] = acc.name;
+		}
+	}
+}
+
+function buildAllTransactions() {
+    if (transactionsData.transactions) {
+        allTransactions = transactionsData.transactions.map(trans => {
+            const catId = trans.categoryId;
+            const fromAccId = trans.from_account;
+            const toAccId = trans.to_account;
+
+            return {
+                ...trans,
+                categoryName: categoriesMap[catId] || "Unknown Category",
+                fromAccountName: accountMap[fromAccId] || "Unknown From Account",
+                toAccountName: accountMap[toAccId] || "Unknown To Account"
+            };
+        });
+    }
+}
