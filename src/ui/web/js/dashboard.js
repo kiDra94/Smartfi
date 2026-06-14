@@ -134,7 +134,7 @@ function renderIncomeExpenseChart() {
         }
     });
 }
-incomeCategoryChart
+
 function renderTopCategories() {
     let categoryArray = Object.entries(expensesPerCategory);
     categoryArray.sort((a, b) => b[1] - a[1]);
