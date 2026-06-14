@@ -55,6 +55,7 @@ set(GUI_SRCS
     src/ui/smartfi_toolbar.cpp
     src/ui/smartfi_sidebar.cpp
     src/ui/smartfi_dialog.cpp
+    src/ui/smartfi_dialog_transaction.cpp
     src/ui/smartfi_content.cpp
     src/logic/smartfi_logic.cpp
     src/logic/db.cpp)

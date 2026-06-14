@@ -12,6 +12,7 @@
 #include <vector>
 #include "smartfi_dialog.hpp"
 #include "smartfi_dialog_category.hpp"
+#include "smartfi_dialog_transaction.hpp"
 #include "smartfi_ui.hpp"
 
 enum ToolID { TransactionTool = 1, StandingOrderTool, AccountTool };
@@ -38,6 +39,10 @@ void SmartfiToolBar::onNewAccount(wxCommandEvent& event) {
     openAccountDialog(-1);
     // testing delete:
     // deleteAccount(3);
+};
+
+void SmartfiToolBar::onNewTransaction(wxCommandEvent& event) {
+    openTransactionDialog(-1);
 };
 
 void SmartfiToolBar::openAccountDialog(int accountId) {
@@ -77,7 +82,50 @@ void SmartfiToolBar::openAccountDialog(int accountId) {
     }
 }
 
-void SmartfiToolBar::onNewTransaction(wxCommandEvent& event) { /* ... */ }
+void SmartfiToolBar::openTransactionDialog(int transactionId)  {
+    SmartfiUI* mainFrame = static_cast<SmartfiUI*>(GetParent());
+    Database& db = mainFrame->getData();
+    Transaction* transactionToEdit = nullptr;
+
+    if (transactionId != -1) {
+        for (auto& trans : db.getMutableData().transactions) {
+            if (trans._id == transactionId) {
+                transactionToEdit = &trans;
+                break;
+            }
+        }
+    }
+
+    SmartfiDialogTransaction dialog(this, db, transactionToEdit);
+    if (dialog.ShowModal() == wxID_OK) {
+        if (transactionToEdit != nullptr) {
+            transactionToEdit->date = dialog.GetDate();
+            transactionToEdit->type = dialog.GetType();
+            transactionToEdit->categoryId = dialog.GetCategoryId();
+            transactionToEdit->amount = dialog.GetAmount();
+            transactionToEdit->comment = dialog.GetComment();
+            transactionToEdit->from_account = dialog.GetFromAcc();
+            transactionToEdit->to_account = dialog.GetToAcc();
+
+            wxMessageBox("Transaction changes saved!", "Success",
+                         wxOK | wxICON_INFORMATION);
+        } else {
+            Transaction newTransaction;
+            newTransaction._id = db.getNextId("transactions");
+            newTransaction.date = dialog.GetDate();
+            newTransaction.type = dialog.GetType();
+            newTransaction.categoryId = dialog.GetCategoryId();
+            newTransaction.amount = dialog.GetAmount();
+            newTransaction.comment = dialog.GetComment();
+            newTransaction.from_account = dialog.GetFromAcc();
+            newTransaction.to_account = dialog.GetToAcc();
+            wxMessageBox("New transaction saved!", "About Nothing",
+                         wxOK | wxICON_INFORMATION);
+            db.getMutableData().transactions.push_back(newTransaction);
+        }
+        db.save();
+    }
+}
 
 bool SmartfiToolBar::deleteAccount(int accountId) {
 
@@ -90,6 +138,24 @@ bool SmartfiToolBar::deleteAccount(int accountId) {
         [&accountId](Account& acc) { return acc._id == accountId; });
     if (to_delete != vec_acc.end()) {
         vec_acc.erase(to_delete);
+
+        db.save();
+        return true;
+    }
+    return false;
+}
+
+bool SmartfiToolBar::deleteTransaction(int transactionId) {
+
+    SmartfiUI* mainFrame = static_cast<SmartfiUI*>(GetParent());
+    Database& db = mainFrame->getData();
+
+    std::vector<Transaction>& vec_trans = db.getMutableData().transactions;
+    auto to_delete = std::find_if(
+        vec_trans.begin(), vec_trans.end(),
+        [&transactionId](Transaction& trans) { return trans._id == transactionId; });
+    if (to_delete != vec_trans.end()) {
+        vec_trans.erase(to_delete);
 
         db.save();
         return true;
