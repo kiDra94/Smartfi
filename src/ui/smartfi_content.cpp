@@ -61,3 +61,11 @@ void SmartFIContent::updateData() {
 	wxString script = "window.loadData(" + jsonStr + ");";
 	webView_->RunScript(script);
 }
+
+void SmartFIContent::pushNewItem(const std::string& type, const nlohmann::json& itemJson) {
+    if(!webView_) return;
+    wxString jsonStr = wxString::FromUTF8(itemJson.dump().c_str());
+    wxString script = "window.addNewItem('" + type + "'," + jsonStr + ");";
+    webView_->RunScript(script);
+}
+

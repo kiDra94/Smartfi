@@ -319,6 +319,62 @@ function renderIncomeCategoryChart() {
 }
 
 /*
+ * UPDATE FUNCTIONs
+ */
+
+window.addSingleTransactionDashboard = function(trans) {
+    const dateParts = trans.date.split('-');
+    const transYear = parseInt(dateParts[0], 10);
+    const transMonth = parseInt(dateParts[1], 10);
+
+    const amount = Math.abs(trans.amount);
+    const isIncome = (trans.type === "Income" || trans.type === "income");
+
+    if (isIncome) {
+        totalBalance += amount;
+    } else {
+        totalBalance -= amount;
+    }
+
+    if (transYear === latestYear && transMonth === latestMonth) {
+        const catId = trans.categoryId;
+
+        if (isIncome) {
+            totalIncome += amount;
+            incomePerCategory[catId] = (incomePerCategory[catId] || 0) + amount;
+        } else {
+            totalExpenses += amount;
+            expensesPerCategory[catId] = (expensesPerCategory[catId] || 0) + amount;
+        }
+        renderTopCategories();
+
+        if (incomeExpenseChart) {
+            incomeExpenseChart.data.datasets[0].data = [totalIncome, totalExpenses];
+            incomeExpenseChart.update();
+        } else {
+            renderIncomeExpenseChart();
+        }
+
+        renderExpensesCategoryChart();
+        renderIncomeCategoryChart();
+    }
+    renderBalances();
+};
+
+window.addSingleAccountDashboard = function(acc) {
+    totalBalance += acc.balance;
+    renderBalances();
+};
+
+window.addSingleStandingOrderDashboard = function(sto) {
+    if (sto.billing_day > currentDay) {
+        futureStandingOrders += sto.amount;
+        renderBalances();
+    }
+    renderStandingOrder();
+};
+
+/*
  * HELPER FUNCTIONS
 */
 

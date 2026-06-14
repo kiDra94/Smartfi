@@ -135,6 +135,45 @@ function renderTransactionsLists() {
 }
 
 /*
+ * UPDATE FUNCTIONs
+ */
+
+window.addSingleTransaction = function(trans) {
+    const formattedTx = {
+        ...trans,
+        categoryName: categoriesMap[trans.categoryId] || "Unknown Category",
+        fromAccountName: accountMap[trans.from_account] || "Unknown From Account",
+        toAccountName: accountMap[trans.to_account] || "Unknown To Account"
+    };
+
+    allTransactions.push(formattedTx);
+    populateFilterDropdowns();
+
+    if (currentSortColumn) {
+        const currentDir = currentSortDirection;
+        currentSortDirection = currentDir === "asc" ? "desc" : "asc";
+        let colIndex = 0;
+        switch(currentSortColumn) {
+            case "date": colIndex = 0; break;
+            case "comment": colIndex = 1; break;
+            case "categoryName": colIndex = 2; break;
+            case "toAccountName": colIndex = 3; break;
+            case "fromAccountName": colIndex = 4; break;
+            case "amount": colIndex = 5; break;
+            case "type": colIndex = 6; break;
+        }
+        sortTable(colIndex);
+    } else {
+        renderTransactionsLists();
+    }
+};
+
+window.addSingleAccount = function(acc) {
+    accountMap[acc._id] = acc.name;
+    populateFilterDropdowns();
+};
+
+/*
  * HELPER FUNCTIONS
 */
 

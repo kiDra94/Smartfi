@@ -11,6 +11,7 @@
 
 #include <wx/webview.h>
 #include <wx/wx.h>
+#include <nlohmann/json.hpp>
 
 class Database;
 
@@ -24,6 +25,7 @@ class SmartFIContent : public wxPanel {
     void showDashboard();
     void showTransaction();
     void updateData();
+    void pushNewItem(const std::string& type, const nlohmann::json& itemJson);
 
   private:
     wxWebView* webView_;
