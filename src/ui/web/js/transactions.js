@@ -50,13 +50,54 @@ function renderTransactionsLists() {
         html += `
             <tr>
                 <td>${trans.date}</td>
-                <td>${trans.comment}</td>
+                <td>${trans.comment || "-"}</td>
                 <td>${trans.categoryName}</td>
                 <td>${trans.fromAccountName}</td>
                 <td>${trans.toAccountName}</td>
-                <td>${trans.amount}</td>
-                <td>${trans.type}</td>
-                <td><button>Edit</button> <button>Delete</button></td>
+                <td style="text-align: right; font-variant-numeric: tabular-nums;">
+                    € ${Number(trans.amount).toFixed(2)}
+                </td>
+                <td>
+                    <span style="
+                        display: inline-block;
+                        min-width: 74px;
+                        text-align: center;
+                        padding: 4px 10px;
+                        border-radius: 999px;
+                        font-size: 11px;
+                        font-weight: 600;
+                        letter-spacing: 0.2px;
+                        color: ${trans.type === 'Income' ? '#1f6f43' : '#8f2d38'};
+                        background: ${trans.type === 'Income' ? 'rgba(39, 174, 96, 0.14)' : 'rgba(218, 68, 83, 0.14)'};
+                        border: 1px solid ${trans.type === 'Income' ? 'rgba(39, 174, 96, 0.28)' : 'rgba(218, 68, 83, 0.28)'};
+                    ">
+                        ${trans.type}
+                    </span>
+                </td>
+                <td>
+                    <div style="display: flex; gap: 6px; align-items: center; white-space: nowrap;">
+                        <button style="
+                            padding: 5px 10px;
+                            border: 1px solid rgba(0,0,0,0.14);
+                            border-radius: 6px;
+                            background: #f2f2f2;
+                            color: #222;
+                            font-size: 12px;
+                            font-weight: 500;
+                            cursor: pointer;
+                        ">Edit</button>
+                        <button style="
+                            padding: 5px 10px;
+                            border: 1px solid rgba(218, 68, 83, 0.28);
+                            border-radius: 6px;
+                            background: rgba(218, 68, 83, 0.10);
+                            color: #8f2d38;
+                            font-size: 12px;
+                            font-weight: 500;
+                            cursor: pointer;
+                        ">Delete</button>
+                    </div>
+                </td>
             </tr>
         `;
     }
