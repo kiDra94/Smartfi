@@ -11,6 +11,7 @@
 #include <fstream>
 #include <iostream>
 #include <algorithm>
+#include <wx/datetime.h>
 
 Database::Database(const std::string& filename) : filename_(filename) {}
 
@@ -93,16 +94,16 @@ int Database::getNextId(const std::string& target) const {
 
 // creating standing orders:
 
-void Database::ProcessStandingOrders(Database& db) {
+void Database::ProcessStandingOrders() {
     wxDateTime today = wxDateTime::Today();
     wxDateTime lastRun;
     // look in database for last program start
-    std::string last_run_str = db.getData().last_run_date;
+    std::string last_run_str = data_.last_run_date;
 
     // check if empty and if last_run_date is valid, then setting new last_run_date
     if (last_run_str.empty() || !lastRun.ParseISODate(last_run_str)) {
-        db.getMutableData().last_run_date = today.FormatISODate().ToStdString();
-        db.save();
+        data_.last_run_date = today.FormatISODate().ToStdString();
+        save();
         return;
     }
 
@@ -121,7 +122,7 @@ void Database::ProcessStandingOrders(Database& db) {
         // check day in month: 28,30 or 31
         int daysInMonth = wxDateTime::GetNumberOfDays(checkDate.GetMonth(), checkDate.GetYear());
 
-        for (const auto& order : db.getData().standing_orders) {
+        for (const auto& order : data_.standing_orders) {
             if (!order.active) continue;
 
             int effectiveBillingDay = std::min(order.billing_day, daysInMonth);
@@ -129,7 +130,7 @@ void Database::ProcessStandingOrders(Database& db) {
             if (currentDay == effectiveBillingDay) {
 
                 Transaction t;
-                t._id = db.getNextId("transactions");
+                t._id = getNextId("transactions");
                 t.date = checkDate.FormatISODate().ToStdString();
 
                 t.categoryId = order.categoryId;
@@ -140,7 +141,7 @@ void Database::ProcessStandingOrders(Database& db) {
                 t.type = "Expense"; // hardcoded
                 t.to_account = 0;   // hardcoded
 
-                db.getMutableData().transactions.push_back(t);
+                data_.transactions.push_back(t);
                 transactionsAdded = true;
             }
         }
@@ -148,9 +149,9 @@ void Database::ProcessStandingOrders(Database& db) {
         checkDate.Add(wxDateSpan::Days(1));
     }
 
-    db.getMutableData().last_run_date = today.FormatISODate().ToStdString();
+    data_.last_run_date = today.FormatISODate().ToStdString();
     if (transactionsAdded) {
-        db.save();
+        save();
     }
 }
 

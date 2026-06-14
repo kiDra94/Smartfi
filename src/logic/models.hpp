@@ -83,7 +83,7 @@ struct DB_Data {
     std::vector<CreditCard> credit_cards;
     std::vector<Budget> budgets;
 };
-NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(DB_Data, categories, accounts,
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(DB_Data, last_run_date, categories, accounts,
                                                 transactions, standing_orders,
                                                 credit_cards, budgets)
 

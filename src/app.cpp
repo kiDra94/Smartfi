@@ -15,6 +15,7 @@
 bool App::OnInit() {
     Database* db = new Database("mockdb.json");
     db->load();
+    db->ProcessStandingOrders();
     SmartfiUI* smartfi = new SmartfiUI("Smartfi", db);
     smartfi->SetClientSize(1000, 800);
     smartfi->Center();
