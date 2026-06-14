@@ -37,6 +37,8 @@ window.initTransactions = function(data) {
         mapAccounttName();
         buildAllTransactions();
 
+        applyCurrentSort();
+
         populateFilterDropdowns();
         if (!filterListenersAttached) {
             setupFilterListeners();
@@ -135,7 +137,7 @@ function renderTransactionsLists() {
 }
 
 /*
- * UPDATE FUNCTIONs
+ * UPDATE FUNCTIONS
  */
 
 window.addSingleTransaction = function(trans) {
@@ -148,24 +150,8 @@ window.addSingleTransaction = function(trans) {
 
     allTransactions.push(formattedTx);
     populateFilterDropdowns();
-
-    if (currentSortColumn) {
-        const currentDir = currentSortDirection;
-        currentSortDirection = currentDir === "asc" ? "desc" : "asc";
-        let colIndex = 0;
-        switch(currentSortColumn) {
-            case "date": colIndex = 0; break;
-            case "comment": colIndex = 1; break;
-            case "categoryName": colIndex = 2; break;
-            case "toAccountName": colIndex = 3; break;
-            case "fromAccountName": colIndex = 4; break;
-            case "amount": colIndex = 5; break;
-            case "type": colIndex = 6; break;
-        }
-        sortTable(colIndex);
-    } else {
-        renderTransactionsLists();
-    }
+    applyCurrentSort();
+    renderTransactionsLists();
 };
 
 window.addSingleAccount = function(acc) {
@@ -210,6 +196,27 @@ function buildAllTransactions() {
     }
 }
 
+function applyCurrentSort() {
+    if (!currentSortColumn) {
+        allTransactions.sort((a, b) => b.date.localeCompare(a.date));
+        return;
+    }
+
+    allTransactions.sort((a, b) => {
+        let result = 0;
+
+        if (currentSortColumn === "amount") {
+            result = a.amount - b.amount;
+        } else if (currentSortColumn === "date") {
+            result = a.date.localeCompare(b.date);
+        } else {
+            result = (a[currentSortColumn] || "").localeCompare(b[currentSortColumn] || "");
+        }
+
+        return currentSortDirection === "asc" ? result : -result;
+    });
+}
+
 function sortTable(columnIndex) {
     let field = "";
 
@@ -246,20 +253,7 @@ function sortTable(columnIndex) {
         currentSortDirection = "asc";
     }
 
-    allTransactions.sort((a, b) => {
-        let result = 0;
-
-        if (field === "amount") {
-            result = a.amount - b.amount;
-        } else if (field === "date") {
-            result = a.date.localeCompare(b.date);
-        } else {
-            result = (a[field] || "").localeCompare(b[field] || "");
-        }
-
-        return currentSortDirection === "asc" ? result : -result;
-    });
-
+    applyCurrentSort();
     renderTransactionsLists();
 }
 
