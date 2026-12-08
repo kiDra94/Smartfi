@@ -32,6 +32,48 @@ issue's own checklist:
 7. If the implementation deviates from `docs/` (a new error type, a changed
    rule or field), the matching doc is updated **in the same PR**.
 8. Money is never `double`, and dates are never strings inside the domain.
+9. **UI issues (M7, M8):** the issue links its Figma frame. The PR shows a
+   screenshot of the result next to that frame. Any deviation is either fixed
+   or first changed in Figma and agreed on; Figma stays the reference.
+
+---
+
+## Skills – which one helps where
+
+Claude Code skills that are installed and useful for this plan. Call them by
+name, e.g. `/figma:figma-use`. Skills not listed here (small-business, Shopify,
+SwiftUI, Expo, …) are not relevant for SmartFi.
+
+| Where | Skill | What for |
+|---|---|---|
+| Before M1 (once) | `engineering:testing-strategy` | Agree on the test approach (domain, application, integration) before writing the first tests |
+| Every PR | `code-review` | Review the change for bugs before merging |
+| Every PR (optional) | `simplify` | Clean up the change (reuse, simpler code) |
+| Architecture deviations | `engineering:architecture` | Write down a decision when the implementation has to differ from `docs/` |
+| M5-13, M5-14, M7-2, M8-3 | `security-review` | Password hashing, tokens, login, token storage on the devices |
+| M5-2, M5-20 | `engineering:deploy-checklist` | Checklist for the Proxmox / Docker deployment |
+| M5-2, M5-20 | `engineering:documentation` | Write `docs/deployment.md` |
+| Bugs anywhere | `engineering:debug` | Structured debugging |
+| **M6 (all Figma work)** | `figma:figma-use` | Base skill for every change in the Figma file (required before other Figma skills) |
+| M6-1 | `figma:figma-create-new-file` | Create the SmartFi design file and the FigJam board |
+| M6-2 | `figma:figma-use-figjam`, `figma:figma-generate-diagram` | User flows in FigJam |
+| M6-3, M6-5 | `figma:figma-generate-library`, `design:design-system` | Variables (tokens) and component library |
+| M6-3, M6-7 | `dataviz` | Colour palette and design of charts (income/expense, forecast) |
+| M6-5, M6-6, M6-9 | `design:ux-copy` | Labels, error messages, empty states, wording such as "Kartenschuld" |
+| M6-7, M6-8 | `figma:figma-generate-design` | Build the screens from the component library |
+| M6-8, M8 | `mobile-native` | Phone details: safe areas, 100vh bug, input zoom, tap highlight |
+| M6-9 | `design:accessibility-review`, `design:design-critique` | WCAG AA check and design review |
+| M6-10 | `figma:figma-spec`, `design:design-handoff` | Specs for the developers (spacing, tokens, states, behaviour) |
+| M7-8, M7-9, M7-10 (WebView) | `figma:figma-design-to-code` | Turn the WebView screens into HTML + Tailwind |
+| M7-2, M7-5 – M7-7 (native wx) | `figma:figma-spec` | Native wx dialogs are built by hand from the spec; design-to-code doesn't apply to wxWidgets |
+| M7 | `run` | Start the wx app and check the change in the running app |
+| M8-2 – M8-7 | `figma:figma-design-to-code` | Vue components from the Figma frames |
+| M8-2 | `figma:figma-code-connect` | Link Figma components to the Vue components |
+| M8 (optional) | `animate`, `emil-design-eng` | Small transitions (sync status, saving an entry) |
+| M8 | `claude-in-chrome` | Test the PWA in the browser (offline mode, install prompt) |
+
+The Figma MCP server must be authenticated once before M6
+(`mcp__plugin_figma_figma__authenticate`).
 
 ---
 
@@ -519,111 +561,242 @@ M5-5 and M5-6 until the first deployment (M5-14).
 
 ---
 
-## M6 – Desktop app (wxWidgets)
+## M6 – UI design in Figma (desktop + phone)
 
-### M6-1 Move the wx app to `src/desktop` · `S`
+All screens of both frontends are designed **before** any UI code is written.
+Both apps share one design system. Its tokens become `shared/theme.css`,
+which the wx WebView and the PWA both use. Native wx dialogs follow the GTK
+theme, so they are designed as **wireframes with exact layout, texts and
+states**, not as pixel-perfect mock-ups.
+
+### M6-1 Figma file, structure and screen inventory · `S`
+**Depends on:** –
+**Skills:** `figma:figma-use`, `figma:figma-create-new-file`
+**DoD:**
+- [ ] A Figma design file "SmartFi" with the pages `Cover`, `Foundations`, `Components`, `Desktop – native dialogs`, `Desktop – WebView`, `Phone`, `Handoff`, plus a FigJam board "SmartFi Flows".
+- [ ] The `Cover` page has a screen inventory: every screen of M7 and M8 with a name and an ID (e.g. `D-DASH`, `P-QUICK`).
+- [ ] The UI language (German / English / both) is decided and written in `docs/` (new decision in the decision log).
+- [ ] The links to both files are in `README.md`.
+
+### M6-2 User flows · `S`
+**Depends on:** M6-1
+**Skills:** `figma:figma-use-figjam`, `figma:figma-generate-diagram`
+**DoD:**
+- [ ] One flow each for: first login, booking an expense, transfer between accounts, correcting and reversing an entry, setting up a recurring entry, setting up a credit card, changing the forecast range, offline booking with a rejected item.
+- [ ] Every step in a flow refers to a screen ID from the inventory; screens missing from the inventory are added there.
+
+### M6-3 Foundations: variables / design tokens · `M`
+**Depends on:** M6-1
+**Skills:** `figma:figma-generate-library`, `design:design-system`, `dataviz`
+**DoD:**
+- [ ] Figma variables for colours (light **and** dark), typography, spacing and radius.
+- [ ] Semantic colours exist: `income`, `expense`, `transfer`, `warning`, `negative`, `estimated`, `sync-pending`, `sync-rejected`.
+- [ ] A chart palette is defined and checked with the `dataviz` validator.
+- [ ] All text/background combinations pass WCAG AA contrast.
+- [ ] The variable names match the planned Tailwind `@theme` names (list in the issue).
+
+### M6-4 Export tokens to `shared/theme.css` · `S`
+**Depends on:** M6-3
+**DoD:**
+- [ ] `shared/theme.css` contains every Figma variable as a Tailwind `@theme` variable with the same name, including dark mode.
+- [ ] `README.md` explains how to update the file after a change in Figma.
+
+### M6-5 Component library · `M`
+**Depends on:** M6-3
+**Skills:** `figma:figma-generate-library`, `design:design-system`, `design:ux-copy`
+**DoD:**
+- [ ] Components with all variants and states (default, hover, focus, disabled, error) that **only** use the variables from M6-3:
+  button, amount input (accepts `12,34`, negative display), account picker, date field, balance card,
+  "Available" card, **card debt field**, entry row (normal / reversal / reversed / waiting for sync / rejected),
+  sync status badge, empty state, error banner / toast, chart card.
+- [ ] Each component has a short description of when to use it.
+
+### M6-6 Desktop: native wx dialogs (wireframes) · `M`
+**Depends on:** M6-5, M6-2
+**Skills:** `figma:figma-use`, `design:ux-copy`
+**DoD:**
+- [ ] Frames for: login, transaction (simple modes expense / income / transfer and the advanced mode with the remaining difference), account (credit card fields only for cards), recurring entry, list of rejected sync items.
+- [ ] Each dialog shows its error states and validation messages with the final wording.
+- [ ] Tab order and keyboard shortcuts are annotated.
+
+### M6-7 Desktop: WebView screens · `M`
+**Depends on:** M6-5
+**Skills:** `figma:figma-generate-design`, `dataviz`
+**DoD:**
+- [ ] Frames at 1000 × 800 (current window size) and 1440 × 900, light and dark.
+- [ ] Dashboard: balances, "Available until <date>" per account and in total, range picker, **card debt always visible**, negative state, charts.
+- [ ] Transaction list: filters, reversals and corrections shown as such, actions "Reverse" and "Correct".
+- [ ] Reports: monthly report and budget status.
+- [ ] Empty states (no accounts, no entries) are designed.
+
+### M6-8 Phone screens (PWA) · `M`
+**Depends on:** M6-5, M6-2
+**Skills:** `figma:figma-generate-design`, `mobile-native`
+**DoD:**
+- [ ] Frames at 390 × 844, light and dark: login, dashboard ("Available" + card debt), quick entry, outbox / rejected items, entry list with reverse confirmation, offline banner "as of <time>".
+- [ ] Quick entry needs at most 3 fields + account; the main actions are reachable with the thumb (annotated).
+- [ ] Safe areas and the on-screen keyboard are taken into account (annotated).
+
+### M6-9 Design review · `S`
+**Depends on:** M6-6, M6-7, M6-8
+**Skills:** `design:accessibility-review`, `design:design-critique`, `design:ux-copy`
+**DoD:**
+- [ ] Accessibility review done: contrast AA, touch targets ≥ 44 px on the phone, focus states visible.
+- [ ] Every finding of the critique is either fixed or turned into its own issue.
+- [ ] All UI texts use the terms of the glossary (`backend-architecture.md` §3) consistently.
+
+### M6-10 Handoff specs · `S`
+**Depends on:** M6-9
+**Skills:** `figma:figma-spec`, `design:design-handoff`
+**DoD:**
+- [ ] Every frame on the `Handoff` page has a spec: spacing, tokens, states, behaviour, edge cases.
+- [ ] Every UI issue in M7 and M8 contains the link to its frame(s) in the issue description.
+
+---
+
+## M7 – Desktop app (wxWidgets)
+
+UI issues in this milestone are built from the Figma handoff (M6-10). WebView
+screens are generated with `figma:figma-design-to-code`. Native wx dialogs are
+built by hand following `figma:figma-spec`.
+
+### M7-1 Move the wx app to `src/desktop` · `S`
 **Depends on:** M0-1
 **DoD:**
 - [ ] The app builds and runs exactly as before from `src/desktop`; no behaviour changes.
 
-### M6-2 API client + login dialog · `M`
-**Depends on:** M6-1, M5-14
+### M7-2 API client + login dialog · `M`
+**Depends on:** M7-1, M5-14, M6-10
+**Skills:** `figma:figma-spec`, `security-review`
 **DoD:**
+- [ ] The login dialog matches frame `Desktop – native dialogs / Login`.
 - [ ] On the first start a login dialog appears (server URL, email, password); the token is stored in `~/.config/smartfi/` with file permissions `0600`.
 - [ ] A wrong password shows an error message; no password is stored.
 - [ ] HTTP calls use `wxWebRequest` and don't block the UI.
 
-### M6-3 Local SQLite store · `M`
-**Depends on:** M6-1, M4-1
+### M7-3 Local SQLite store · `M`
+**Depends on:** M7-1, M4-1
 **DoD:**
 - [ ] SQLite implementations of the repository and reporting ports pass the same application tests as the in-memory ones.
 - [ ] The database is stored in `~/.local/share/smartfi/` and written atomically.
 
-### M6-4 Sync client · `M`
-**Depends on:** M6-2, M6-3, M5-18
+### M7-4 Sync client · `M`
+**Depends on:** M7-2, M7-3, M5-18
 **DoD:**
 - [ ] New entries go to an outbox first and are pushed when the server is reachable; pull runs at startup and every 5 minutes.
 - [ ] Rejected items appear in a list in the UI and can be booked again with a new date.
 - [ ] Offline booking works; after reconnecting, laptop and server have the same balances.
 
-### M6-5 Transaction dialog with the new model · `M`
-**Depends on:** M6-3
+### M7-5 Transaction dialog with the new model · `M`
+**Depends on:** M7-3, M6-10
+**Skills:** `figma:figma-spec`, `run`
 **DoD:**
+- [ ] Layout, texts and error messages match the frames from M6-6.
 - [ ] Three simple modes (expense, income, transfer: from account → to account) create balanced 2-line entries.
 - [ ] An "advanced" mode allows several lines and shows the remaining difference; Save is only enabled at 0.
 - [ ] Amounts typed with a comma (`12,34`) are accepted.
 
-### M6-6 Account dialog with subtypes and credit card terms · `S`
-**Depends on:** M6-3
+### M7-6 Account dialog with subtypes and credit card terms · `S`
+**Depends on:** M7-3, M6-10
+**Skills:** `figma:figma-spec`
 **DoD:**
+- [ ] Layout, texts and error messages match the frames from M6-6.
 - [ ] The subtype list only offers subtypes allowed for the chosen type; credit card fields appear only for credit cards.
 - [ ] An opening balance is booked as an opening balance entry.
 
-### M6-7 Recurring entry dialog · `S`
-**Depends on:** M6-3
+### M7-7 Recurring entry dialog · `S`
+**Depends on:** M7-3, M6-10
+**Skills:** `figma:figma-spec`
 **DoD:**
+- [ ] Layout, texts and error messages match the frames from M6-6.
 - [ ] Create, edit and deactivate; `once` is offered as "planned one-time payment".
 
-### M6-8 Tailwind build for the WebView · `S`
-**Depends on:** M6-1
+### M7-8 Tailwind build + theme for the WebView · `S`
+**Depends on:** M7-1, M6-4
 **DoD:**
-- [ ] The Tailwind standalone CLI runs as a CMake step and writes `style.css` into the build folder.
-- [ ] Inline `style="…"` blocks in `transactions.js` are replaced by Tailwind classes; the page looks the same.
+- [ ] The Tailwind standalone CLI runs as a CMake step and writes `style.css` into the build folder; it imports `shared/theme.css`.
+- [ ] Inline `style="…"` blocks in `transactions.js` are replaced by Tailwind classes using the theme tokens.
+- [ ] Light and dark mode follow the system setting.
 
-### M6-9 Dashboard: balances, "Verfügbar", card debt · `M`
-**Depends on:** M6-3, M6-8, M4-14
+### M7-9 Dashboard: balances, "Verfügbar", card debt · `M`
+**Depends on:** M7-3, M7-8, M4-14, M6-10
+**Skills:** `figma:figma-design-to-code`, `dataviz`, `run`
 **DoD:**
+- [ ] Matches the dashboard frames from M6-7 at 1000 × 800 and 1440 × 900.
 - [ ] Balances per account, "Available until <date>" per account and in total, with a date picker for the range.
 - [ ] The **card debt field is always visible** next to "Available" (D21).
 - [ ] A negative available value is highlighted.
 
-### M6-10 Transaction list: reverse and correct instead of edit/delete · `S`
-**Depends on:** M6-5
+### M7-10 Transaction list: reverse and correct instead of edit/delete · `S`
+**Depends on:** M7-5, M7-8, M6-10
+**Skills:** `figma:figma-design-to-code`
 **DoD:**
+- [ ] Matches the transaction list frames from M6-7.
 - [ ] "Delete" is replaced by "Reverse", and "Edit" by "Correct" (opens the dialog with the old values).
 - [ ] Reversed entries and their reversals are shown as such.
 - [ ] The `smartfi://` URL trick is replaced by `AddScriptMessageHandler`.
 
-### M6-11 Remove the old data model · `S`
-**Depends on:** M6-4, M6-9, M6-10
+### M7-11 Remove the old data model · `S`
+**Depends on:** M7-4, M7-9, M7-10
 **DoD:**
 - [ ] `src/logic/models.hpp`, `db.cpp`, `db_test.cpp` and the copying of `mockdb.json` in CMake are gone.
 - [ ] No code uses `Account.balance` or the old `Transaction` struct any more.
 
 ---
 
-## M7 – Phone app (Vue PWA)
+## M8 – Phone app (Vue PWA)
 
-### M7-1 Project setup · `S`
-**Depends on:** M5-20
+All screens are built from the Figma handoff (M6-10) with
+`figma:figma-design-to-code`; phone-specific details follow `mobile-native`.
+
+### M8-1 Project setup · `S`
+**Depends on:** M5-20, M6-4
 **DoD:**
-- [ ] Vite + Vue 3 + Tailwind + DaisyUI in `pwa/`, uses the shared theme file.
+- [ ] Vite + Vue 3 + Tailwind + DaisyUI in `pwa/`, imports `shared/theme.css` (light + dark).
 - [ ] Manifest and service worker are present; the app can be installed on the phone from `https://<host>.ts.net` and opens offline (empty state).
 
-### M7-2 Login · `S`
-**Depends on:** M7-1
+### M8-2 Vue component library from Figma · `M`
+**Depends on:** M8-1, M6-10
+**Skills:** `figma:figma-design-to-code`, `figma:figma-code-connect`
 **DoD:**
+- [ ] Every component from M6-5 that the phone screens use exists as a Vue component with the same variants and states.
+- [ ] Code Connect links each Figma component to its Vue component.
+- [ ] Each component has a unit test (Vitest) for its states.
+
+### M8-3 Login · `S`
+**Depends on:** M8-2
+**Skills:** `security-review`
+**DoD:**
+- [ ] Matches frame `Phone / Login`.
 - [ ] The login form stores the device token in IndexedDB; logout revokes the device on the server.
 
-### M7-3 Dashboard · `S`
-**Depends on:** M7-2
+### M8-4 Dashboard · `S`
+**Depends on:** M8-3
+**Skills:** `figma:figma-design-to-code`, `mobile-native`
 **DoD:**
+- [ ] Matches frame `Phone / Dashboard` (light + dark).
 - [ ] Shows balances, "Available" with a range picker, and the **card debt** (always visible).
 - [ ] Offline, the last loaded data is shown with "as of <time>".
 
-### M7-4 Quick entry + outbox · `M`
-**Depends on:** M7-2
+### M8-5 Quick entry + outbox · `M`
+**Depends on:** M8-3
+**Skills:** `figma:figma-design-to-code`, `mobile-native`
 **DoD:**
-- [ ] Expense, income and transfer can be entered in under 10 seconds (3 fields + account).
+- [ ] Matches frame `Phone / Quick entry`.
+- [ ] Expense, income and transfer can be entered in under 10 seconds (3 fields + account); amounts with a comma (`12,34`) work; the page doesn't zoom when an input is focused.
 - [ ] Offline entries are stored in the IndexedDB outbox and are shown with the number of entries waiting to sync.
 
-### M7-5 Sync · `S`
-**Depends on:** M7-4
+### M8-6 Sync · `S`
+**Depends on:** M8-5
+**Skills:** `claude-in-chrome`
 **DoD:**
+- [ ] Matches frame `Phone / Outbox`.
 - [ ] The outbox is pushed when the app goes online; rejected items are shown and can be fixed.
-- [ ] An entry made offline on the phone appears on the laptop after both have synced.
+- [ ] An entry made offline on the phone appears on the laptop after both have synced (tested once with the browser in offline mode).
 
-### M7-6 Entry list + reverse · `S`
-**Depends on:** M7-5
+### M8-7 Entry list + reverse · `S`
+**Depends on:** M8-6
+**Skills:** `figma:figma-design-to-code`
 **DoD:**
+- [ ] Matches frame `Phone / Entry list`.
 - [ ] The latest entries with search; reversing needs a confirmation.
