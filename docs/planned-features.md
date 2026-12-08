@@ -13,7 +13,7 @@ Status legend: 💡 idea · 📐 designed (ready to implement) · ⏳ waiting fo
 **Why:** Businesses must keep receipts for every booking (Belegpflicht, BAO § 131/132).
 Private users want a photo of the invoice next to the booking.
 
-**Waiting for:** the server on Proxmox (≈ 1 month). Storage location is still open:
+**Waiting for:** the server running on Proxmox. Storage location is still open:
 
 | Option | Notes |
 |---|---|

@@ -16,7 +16,8 @@ clients.
 | [`planned-features.md`](planned-features.md) | Agreed features that are not in v1 (receipts, VAT, contacts, tags, …) |
 | [`major-problems.md`](major-problems.md) | Why the old data model is replaced |
 
-All decisions made so far are listed in the [decision log (§16)](#16-decision-log).
+All decisions made so far are listed in the [decision log (§15)](#15-decision-log).
+The work plan is not part of this document: it is tracked as GitHub issues.
 
 ---
 
@@ -833,7 +834,7 @@ smartfi/
     │   │   │                planning_routes, report_routes, sync_routes (+ *_test.cpp)
     │   │   └── cli/         cli (create-user, migrate, serve) (+ *_test.cpp)
     │   └── main.cpp
-    └── desktop/                              ← the existing wx app (moves here in phase 4)
+    └── desktop/                              ← the existing wx app (moves here once it uses smartfi_core)
 ```
 
 File names are `snake_case`, one class per file, and the file is named after the class.
@@ -898,7 +899,8 @@ target_link_libraries(smartfi_server_tests PRIVATE smartfi_server_lib Catch2::Ca
 catch_discover_tests(smartfi_server_tests)
 ```
 
-The existing wx target stays as it is until phase 4 and then links `smartfi_core`.
+The existing wx target stays as it is until the desktop app is switched to the
+new model; from then on it links `smartfi_core`.
 Set the cpp-httplib tag to its current release when the build is set up.
 
 Debian packages:
@@ -951,22 +953,7 @@ recorded, and someone has to book those by hand.
 
 ---
 
-## 15. Phases
-
-The server is expected to be running on Proxmox in about one month. Phases 1
-and 2 don't need it.
-
-| Phase | Result | Done when |
-|-------|--------|-----------|
-| **1 – Core domain** | `domain/shared`, `domain/ledger`, `domain/planning` (incl. `CashForecast`, `CardStatement`) with tests | All domain tests pass. No wx include remains in `src/core`. |
-| **2 – Application** | All use cases with in-memory ports and tests | Book, reverse, correct, run recurring entries and card settlements, calculate the forecast, all tested in memory |
-| **3 – Server** | PostgreSQL repositories, migration 0001, auth, HTTP routes, daily jobs, Docker setup | `curl` against the Proxmox server can log in, book an entry and read balances and the forecast. Integration tests pass. |
-| **4 – wx client** | wx app links `smartfi_core`, keeps a local SQLite copy and talks to the API | Dialogs create balanced entries. The dashboard shows balances and "Verfügbar". |
-| **5 – Sync and PWA** | `/sync` endpoints in use, outboxes, Vue PWA | Phone and laptop book offline and both end up with the same data |
-
----
-
-## 16. Decision log
+## 15. Decision log
 
 Decided on 2026-12-08.
 
