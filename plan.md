@@ -79,7 +79,7 @@ The Figma MCP server must be authenticated once before M6
 
 ## M0 – Project foundation
 
-### M0-1 Split CMake into `smartfi_core` + tests · `S`
+### M0-1 Split CMake into `smartfi_core` + tests · `S` (#29)
 **Depends on:** –
 **Scope:** add a `smartfi_core` static library (`src/core/**`, sources
 collected automatically, `*_test.cpp` excluded) and a `smartfi_core_tests`
@@ -91,7 +91,7 @@ executable registered with `catch_discover_tests`. The existing wx target
 - [ ] A new `foo.cpp` / `foo_test.cpp` pair in `src/core` is picked up without editing CMake (verified once by hand).
 - [ ] `-Werror` is set on the new targets only; the old wx code is not affected.
 
-### M0-2 Script to check that every file has a test · `S`
+### M0-2 Script to check that every file has a test · `S` (#30)
 **Depends on:** M0-1
 **Scope:** `tools/check_tests.sh` and `tools/test_exempt.txt` as described in `backend-architecture.md` §10.3.
 **DoD:**
@@ -100,7 +100,7 @@ executable registered with `catch_discover_tests`. The existing wx target
 - [ ] A path listed in `test_exempt.txt` is skipped.
 - [ ] `README.md` explains how to run the script.
 
-### M0-3 CI with GitHub Actions · `S`
+### M0-3 CI with GitHub Actions · `S` (#31)
 **Depends on:** M0-2
 **Scope:** a workflow that runs on push and pull requests to `development`
 and `main`, inside a `debian:trixie` container: install the packages, build,
@@ -114,7 +114,7 @@ run `ctest`, run `tools/check_tests.sh`.
 
 ## M1 – Domain: shared value objects
 
-### M1-1 `DomainError` + `Money` · `M`
+### M1-1 `DomainError` + `Money` · `M` (#32)
 **Depends on:** M0-1
 **Scope:** `domain/shared/domain_error.hpp` (base class `DomainError :
 std::runtime_error`) and `domain/shared/money.{hpp,cpp}` as in
@@ -127,7 +127,7 @@ std::runtime_error`) and `domain/shared/money.{hpp,cpp}` as in
 - [ ] Comparisons (`<`, `==`, …) and `is_zero()` are tested.
 - [ ] No `double` or `float` anywhere in the code.
 
-### M1-2 `Uuid` · `S`
+### M1-2 `Uuid` · `S` (#33)
 **Depends on:** M1-1
 **DoD:**
 - [ ] `Uuid::parse` accepts the canonical 36-character form in upper and lower case; `to_string()` always returns lower case.
@@ -135,7 +135,7 @@ std::runtime_error`) and `domain/shared/money.{hpp,cpp}` as in
 - [ ] `==`, `<` and `std::hash<Uuid>` work, tested with `std::unordered_map<Uuid, int>`.
 - [ ] `version()` returns the version nibble (7 for a known UUIDv7 test value).
 
-### M1-3 `Date` · `M`
+### M1-3 `Date` · `M` (#34)
 **Depends on:** M1-1
 **Scope:** a wrapper around `std::chrono::year_month_day`.
 **DoD:**
@@ -146,7 +146,7 @@ std::runtime_error`) and `domain/shared/money.{hpp,cpp}` as in
 - [ ] `days_in_month` is correct for leap years 2024 and 2000 and the non-leap years 2026 and 2100.
 - [ ] Comparisons and `days_until(other)` are tested.
 
-### M1-4 `DayOfMonth` · `S`
+### M1-4 `DayOfMonth` · `S` (#35)
 **Depends on:** M1-3
 **DoD:**
 - [ ] Constructing with 0 or 32 throws `InvalidDayOfMonth`; 1 and 31 work.
@@ -157,7 +157,7 @@ std::runtime_error`) and `domain/shared/money.{hpp,cpp}` as in
 
 ## M2 – Domain: ledger
 
-### M2-1 `AccountType` + `AccountSubtype` · `S`
+### M2-1 `AccountType` + `AccountSubtype` · `S` (#36)
 **Depends on:** M1-1
 **DoD:**
 - [ ] `display_sign` is +1 for `Asset`/`Expense` and −1 for `Liability`/`Equity`/`Income`.
@@ -165,7 +165,7 @@ std::runtime_error`) and `domain/shared/money.{hpp,cpp}` as in
 - [ ] `is_payment_account()` is true only for `Cash` and `Bank`.
 - [ ] `to_string` / `parse` round-trip all values using the database spelling (`"asset"`, `"credit_card"`, …); unknown text throws.
 
-### M2-2 `CreditCardTerms` · `M`
+### M2-2 `CreditCardTerms` · `M` (#37)
 **Depends on:** M1-2, M1-4
 **DoD:**
 - [ ] A limit ≤ 0 throws `InvalidCreditCardTerms`.
@@ -175,7 +175,7 @@ std::runtime_error`) and `domain/shared/money.{hpp,cpp}` as in
 - [ ] Stichtag = Abbuchung (both 15): the payment falls in the **next** month (strictly after the Stichtag).
 - [ ] Stichtag 31 in February: the statement date is `2026-02-28`.
 
-### M2-3 `Account` aggregate · `M`
+### M2-3 `Account` aggregate · `M` (#38)
 **Depends on:** M2-1, M2-2
 **Scope:** `AccountName` (trimmed, 1–80 characters) plus `Account` with
 `open`, `rename`, `move_under`, `change_card_terms`, `set_favorite`, `archive`.
@@ -187,7 +187,7 @@ std::runtime_error`) and `domain/shared/money.{hpp,cpp}` as in
 - [ ] Every change increases `version` by 1; `archive()` on an archived account changes nothing.
 - [ ] `move_under(self)` throws.
 
-### M2-4 `JournalEntry::create` · `M`
+### M2-4 `JournalEntry::create` · `M` (#39)
 **Depends on:** M1-2, M1-3
 **DoD:**
 - [ ] Fewer than 2 postings → `TooFewPostings`; an amount of 0 → `ZeroPosting`; sum ≠ 0 → `UnbalancedEntry`.
@@ -196,28 +196,28 @@ std::runtime_error`) and `domain/shared/money.{hpp,cpp}` as in
 - [ ] `number()` is empty after `create`; `source` defaults to `Manual`.
 - [ ] The class has no setters (checked in review).
 
-### M2-5 Reversal and correction · `S`
+### M2-5 Reversal and correction · `S` (#40)
 **Depends on:** M2-4
 **DoD:**
 - [ ] `make_reversal` negates every amount, keeps the line numbers, sets `reverses = original id` and uses the description `"Storno: <original>"`.
 - [ ] Reversing a reversal → `CannotReverseReversal`.
 - [ ] `make_correction` sets `corrects = original id` and applies the same rules as `create` (tested with an unbalanced correction).
 
-### M2-6 `Book` aggregate · `S`
+### M2-6 `Book` aggregate · `S` (#41)
 **Depends on:** M1-3, M2-3 (reuses `AccountName`)
 **DoD:**
 - [ ] `lock_until(d)` sets the lock date; an earlier date than the current one throws `LockDateMovesBackward`.
 - [ ] `is_locked(d)` is true for `d ≤ locked_until` and false for later dates and when no lock date is set.
 - [ ] `rename` uses the same name rules as `AccountName`.
 
-### M2-7 `PostingPolicy` · `S`
+### M2-7 `PostingPolicy` · `S` (#42)
 **Depends on:** M2-3, M2-4, M2-6
 **DoD:**
 - [ ] Unknown account → `UnknownAccount`; an account from another book → `AccountFromOtherBook`; an archived account → `AccountArchived`.
 - [ ] Entry date ≤ lock date → `PeriodLocked`.
 - [ ] A valid entry passes; tests use a small in-test account lookup (no repository needed).
 
-### M2-8 Repository interfaces (ledger + identity) · `S`
+### M2-8 Repository interfaces (ledger + identity) · `S` (#43)
 **Depends on:** M2-3, M2-4, M2-6
 **Scope:** pure interfaces `BookRepository`, `AccountRepository`,
 `JournalEntryRepository`, `UserRepository`, `DeviceRepository` plus the
@@ -231,7 +231,7 @@ std::runtime_error`) and `domain/shared/money.{hpp,cpp}` as in
 
 ## M3 – Domain: planning
 
-### M3-1 `RecurrenceSchedule` · `M`
+### M3-1 `RecurrenceSchedule` · `M` (#44)
 **Depends on:** M1-4
 **DoD:**
 - [ ] Monthly on day 31 from 2026-01-31: `occurrences(2026-01-01, 2026-04-30)` = Jan 31, Feb 28, Mar 31, Apr 30.
@@ -240,7 +240,7 @@ std::runtime_error`) and `domain/shared/money.{hpp,cpp}` as in
 - [ ] `once`: exactly one occurrence on `start_date`.
 - [ ] `end_date` is respected; nothing before `start_date` is returned.
 
-### M3-2 `RecurringEntry` aggregate · `M`
+### M3-2 `RecurringEntry` aggregate · `M` (#45)
 **Depends on:** M3-1, M2-4
 **DoD:**
 - [ ] Lines follow the posting rules (≥ 2 lines, no 0, sum 0); this reuses the code from M2-4 instead of copying it.
@@ -249,21 +249,21 @@ std::runtime_error`) and `domain/shared/money.{hpp,cpp}` as in
 - [ ] `change_terms` replaces **all** lines and increases `version`.
 - [ ] `remove()` sets the deleted flag; later calls are no-ops.
 
-### M3-3 `Budget` aggregate · `S`
+### M3-3 `Budget` aggregate · `S` (#46)
 **Depends on:** M1-3, M1-1
 **DoD:**
 - [ ] amount ≤ 0 → error; `valid_to < valid_from` → error.
 - [ ] `period_range(date)` returns the month or the year that contains `date`.
 - [ ] `is_valid_on(date)` respects `valid_from` and `valid_to`.
 
-### M3-4 `CardStatement` · `S`
+### M3-4 `CardStatement` · `S` (#47)
 **Depends on:** M2-2, M2-4
 **DoD:**
 - [ ] `amount_due(card_postings, statement_date)` = what is owed at the end of the Stichtag (postings after the Stichtag are ignored).
 - [ ] A card that is overpaid or at 0 → amount due 0.
 - [ ] The example from `database-schema.md` ("Credit card month") results in 111.99.
 
-### M3-5 `CashForecast` part 1: balances and recurring outflows · `M`
+### M3-5 `CashForecast` part 1: balances and recurring outflows · `M` (#48)
 **Depends on:** M3-2, M2-1
 **Scope:** pure function with input and output structs as in `backend-architecture.md` §7.4, still without credit cards.
 **DoD:**
@@ -274,7 +274,7 @@ std::runtime_error`) and `domain/shared/money.{hpp,cpp}` as in
 - [ ] `upcoming` is sorted by date; `available = balance − Σ upcoming`; `warning = "negative"` when it is below 0.
 - [ ] `total_available` contains only `cash` + `bank` accounts (savings appear per account but not in the total).
 
-### M3-6 `CashForecast` part 2: credit cards · `M`
+### M3-6 `CashForecast` part 2: credit cards · `M` (#49)
 **Depends on:** M3-5, M3-4
 **DoD:**
 - [ ] Stichtag already passed → exact amount, `estimated = false`; already settled (settlement exists) → no item.
@@ -284,7 +284,7 @@ std::runtime_error`) and `domain/shared/money.{hpp,cpp}` as in
 - [ ] `total_card_debt`, `remaining_limit` and `next_payment` are filled; a card with 0 owed creates no item.
 - [ ] The example from §7.4 (1,000 € → −222.50 €) is a test.
 
-### M3-7 Repository interfaces (planning) · `S`
+### M3-7 Repository interfaces (planning) · `S` (#50)
 **Depends on:** M3-2, M3-3
 **DoD:**
 - [ ] `RecurringEntryRepository` and `BudgetRepository` are pure interfaces and listed in `tools/test_exempt.txt`.
@@ -293,7 +293,7 @@ std::runtime_error`) and `domain/shared/money.{hpp,cpp}` as in
 
 ## M4 – Application layer (in memory, no database)
 
-### M4-1 Ports and in-memory test doubles · `M`
+### M4-1 Ports and in-memory test doubles · `M` (#51)
 **Depends on:** M2-8, M3-7
 **Scope:** ports from §7.1 and their test implementations in
 `application/testing/`.
@@ -303,27 +303,27 @@ std::runtime_error`) and `domain/shared/money.{hpp,cpp}` as in
 - [ ] `FixedClock`, `SequentialIdGenerator`, `PlainTextPasswordHasher` and `PredictableTokenService` exist.
 - [ ] A helper `require_role(uow, user, book, role)` throws `Forbidden` (tested for viewer/editor/owner).
 
-### M4-2 `CreateUser` + `Login` · `S`
+### M4-2 `CreateUser` + `Login` · `S` (#52)
 **Depends on:** M4-1
 **DoD:**
 - [ ] `CreateUser` stores only the hash, not the password; a duplicate email → `Conflict`.
 - [ ] `Login` with the right password creates a device and returns the token once; only the token hash is stored.
 - [ ] Wrong password or unknown email → `InvalidCredentials` (the same error for both).
 
-### M4-3 `ListDevices` + `RevokeDevice` + token check · `S`
+### M4-3 `ListDevices` + `RevokeDevice` + token check · `S` (#53)
 **Depends on:** M4-2
 **DoD:**
 - [ ] `AuthenticateToken(token)` returns the user for a valid device and throws for an unknown or revoked one.
 - [ ] A user can only list and revoke their own devices (`Forbidden` otherwise).
 
-### M4-4 `CreateBook` + `RenameBook` + `SetLockDate` · `M`
+### M4-4 `CreateBook` + `RenameBook` + `SetLockDate` · `M` (#54)
 **Depends on:** M4-1
 **DoD:**
 - [ ] `CreateBook` creates the owner membership and the `personal` default accounts (list defined in the issue PR, incl. `Equity:Opening Balances`).
 - [ ] `SetLockDate` only moves forward and needs the `owner` or `accountant` role.
 - [ ] Listing books returns only books the user is a member of.
 
-### M4-5 `OpenAccount` + `UpdateAccount` + `ArchiveAccount` · `M`
+### M4-5 `OpenAccount` + `UpdateAccount` + `ArchiveAccount` · `M` (#55)
 **Depends on:** M4-4
 **DoD:**
 - [ ] An opening balance books an entry against `Equity:Opening Balances` with `source = opening_balance`.
@@ -331,7 +331,7 @@ std::runtime_error`) and `domain/shared/money.{hpp,cpp}` as in
 - [ ] The settlement account of a credit card must be an `Asset` of the same book.
 - [ ] A name that is already used by an active account in the book → `Conflict`.
 
-### M4-6 `BookEntry` · `M`
+### M4-6 `BookEntry` · `M` (#56)
 **Depends on:** M4-5
 **DoD:**
 - [ ] A valid entry is stored and gets the next Belegnummer (1, 2, 3 … per book).
@@ -340,68 +340,68 @@ std::runtime_error`) and `domain/shared/money.{hpp,cpp}` as in
 - [ ] `PostingPolicy` errors are passed through unchanged.
 - [ ] A `viewer` gets `Forbidden`.
 
-### M4-7 `ReverseEntry` + `CorrectEntry` + `ReconcilePosting` · `M`
+### M4-7 `ReverseEntry` + `CorrectEntry` + `ReconcilePosting` · `M` (#57)
 **Depends on:** M4-6
 **DoD:**
 - [ ] A second reversal of the same entry → `AlreadyReversed`.
 - [ ] `CorrectEntry` stores the reversal **and** the replacement in one commit; if the replacement is invalid, neither is stored.
 - [ ] `ReconcilePosting` only changes `reconciled_on` and bumps the entry's `sync_seq`.
 
-### M4-8 Recurring entry use cases · `S`
+### M4-8 Recurring entry use cases · `S` (#58)
 **Depends on:** M4-5, M3-2
 **DoD:**
 - [ ] Create, change (replaces all lines), activate, deactivate and remove work; a change with an old `version` → `Conflict`.
 - [ ] All accounts in the lines belong to the book and are not archived.
 
-### M4-9 `RunDueRecurringEntries` · `M`
+### M4-9 `RunDueRecurringEntries` · `M` (#59)
 **Depends on:** M4-8, M4-6
 **DoD:**
 - [ ] With a `FixedClock` three months after `next_due`, all three occurrences are booked (catch-up) with `source = recurring` and `recurring_date` set.
 - [ ] Running it twice books nothing new.
 - [ ] An occurrence in a locked period is not booked; it is returned as a warning, and the other occurrences are still booked.
 
-### M4-10 `RunDueCardSettlements` · `M`
+### M4-10 `RunDueCardSettlements` · `M` (#60)
 **Depends on:** M4-6, M3-4
 **DoD:**
 - [ ] On the payment day it books card `+amount`, settlement account `−amount`, with `source = card_settlement` and `external_ref = card-settlement:{card}:{statement_date}`.
 - [ ] Running it twice books nothing new; amount 0 → no entry.
 - [ ] If the server missed a payment day, it books it on the next run (catch-up).
 
-### M4-11 Budget use cases · `S`
+### M4-11 Budget use cases · `S` (#61)
 **Depends on:** M4-5, M3-3
 **DoD:**
 - [ ] `SetBudget` rejects accounts that are not `Expense` (`BudgetRequiresExpenseAccount`).
 - [ ] Overlapping validity ranges for the same account and period → `Conflict`.
 - [ ] `RemoveBudget` sets the tombstone.
 
-### M4-12 `ReportingQueries` + `GetAccountBalances` + `ListEntries` · `M`
+### M4-12 `ReportingQueries` + `GetAccountBalances` + `ListEntries` · `M` (#62)
 **Depends on:** M4-6
 **DoD:**
 - [ ] Balances use the display sign (salary positive, card debt positive as "owed").
 - [ ] `as_of` ignores later postings.
 - [ ] `ListEntries` filters by date range, account and text, and pages with `limit`/`offset`, newest first.
 
-### M4-13 `MonthlyReport` + `BudgetStatus` · `S`
+### M4-13 `MonthlyReport` + `BudgetStatus` · `S` (#63)
 **Depends on:** M4-12, M4-11
 **DoD:**
 - [ ] The monthly report adds up income and expense per account, and the net result equals income − expense.
 - [ ] A budget on a parent account includes the postings of all child accounts.
 - [ ] Budget status shows limit, spent amount and percentage (integer math, no `double`).
 
-### M4-14 `GetCashForecast` · `S`
+### M4-14 `GetCashForecast` · `S` (#64)
 **Depends on:** M4-12, M3-6
 **DoD:**
 - [ ] `until` ≤ today or more than 366 days ahead → error; default = today + 30 days.
 - [ ] The result for the §7.4 example data matches the domain test from M3-6.
 
-### M4-15 `PushChanges` · `M`
+### M4-15 `PushChanges` · `M` (#65)
 **Depends on:** M4-7, M4-8, M4-11
 **DoD:**
 - [ ] Every item gets its own result: `created`, `duplicate` or `rejected` with an error code.
 - [ ] One rejected item (e.g. `period_locked`) doesn't stop the other items (savepoint per item).
 - [ ] Sending the same batch twice gives `duplicate` for all entries and changes nothing.
 
-### M4-16 `PullChanges` · `S`
+### M4-16 `PullChanges` · `S` (#66)
 **Depends on:** M4-15
 **DoD:**
 - [ ] Returns exactly the rows with `sync_seq > cursor` of that book (accounts, entries with postings, recurring entries with lines, budgets, members, tombstones), plus the new cursor.
@@ -412,14 +412,14 @@ std::runtime_error`) and `domain/shared/money.{hpp,cpp}` as in
 
 ## M5 – Server
 
-### M5-1 Server skeleton: config, CLI, `/health` · `S`
+### M5-1 Server skeleton: config, CLI, `/health` · `S` (#67)
 **Depends on:** M0-1
 **DoD:**
 - [ ] `smartfi_server serve` starts cpp-httplib on `SMARTFI_LISTEN` (default `127.0.0.1:8080`); `GET /health` returns `200 {"status":"ok"}`.
 - [ ] A missing required environment variable ends the program with exit code ≠ 0 and a clear message.
 - [ ] `smartfi_server --help` lists `serve`, `migrate` and `create-user`.
 
-### M5-2 Proxmox: container, PostgreSQL, Tailscale · `M` *(ops, can be done in parallel)*
+### M5-2 Proxmox: container, PostgreSQL, Tailscale · `M` (#68) *(ops, can be done in parallel)*
 **Depends on:** –
 **DoD:**
 - [ ] A Debian 13 LXC with Docker is running on Proxmox.
@@ -427,7 +427,7 @@ std::runtime_error`) and `domain/shared/money.{hpp,cpp}` as in
 - [ ] Tailscale is installed; from the laptop, `pg_isready -h <host>` succeeds over the tailnet and fails without Tailscale.
 - [ ] `docs/deployment.md` describes the setup (no passwords in it).
 
-### M5-3 DB connection, `MigrationRunner`, integration test setup · `M`
+### M5-3 DB connection, `MigrationRunner`, integration test setup · `M` (#69)
 **Depends on:** M5-1
 **DoD:**
 - [ ] `smartfi_server migrate` runs all `db/migrations/NNNN_*.sql` that are not yet in `schema_migrations`, in order and in one transaction each.
@@ -435,7 +435,7 @@ std::runtime_error`) and `domain/shared/money.{hpp,cpp}` as in
 - [ ] Integration tests read `SMARTFI_TEST_DB_URL`, roll back after each test, and are **skipped** (not failed) when the variable is not set.
 - [ ] A local PostgreSQL for tests can be started with one command (documented in README, e.g. `docker run …`).
 
-### M5-4 Migration 0001: identity tables and roles · `S`
+### M5-4 Migration 0001: identity tables and roles · `S` (#70)
 **Depends on:** M5-3
 **Scope:** `users`, `books`, `book_members`, `devices` and the roles
 `smartfi_owner` / `smartfi_app`. `0001_init.sql` may still be extended in
@@ -443,7 +443,7 @@ M5-5 and M5-6 until the first deployment (M5-14).
 **DoD:**
 - [ ] Integration tests: duplicate email fails; a `book_members` row for an unknown book fails.
 
-### M5-5 Migration 0001: ledger tables, triggers, rights · `M`
+### M5-5 Migration 0001: ledger tables, triggers, rights · `M` (#71)
 **Depends on:** M5-4
 **Scope:** `accounts`, `journal_entries`, `postings` with all constraints from `database-schema.md` that concern these tables.
 **DoD (each point is an integration test):**
@@ -454,7 +454,7 @@ M5-5 and M5-6 until the first deployment (M5-14).
 - [ ] A subtype that doesn't fit the type, and credit card fields on a non-card account, fail.
 - [ ] An account placed under a parent of another type fails.
 
-### M5-6 Migration 0001: planning tables · `S`
+### M5-6 Migration 0001: planning tables · `S` (#72)
 **Depends on:** M5-5
 **DoD (integration tests):**
 - [ ] Unbalanced recurring lines fail at `COMMIT`.
@@ -462,7 +462,7 @@ M5-5 and M5-6 until the first deployment (M5-14).
 - [ ] Overlapping budgets for the same account and period fail (`EXCLUDE`).
 - [ ] The same `(recurring_entry_id, recurring_date)` twice fails.
 
-### M5-7 `PgUnitOfWork` · `M`
+### M5-7 `PgUnitOfWork` · `M` (#73)
 **Depends on:** M5-6, M4-1
 **DoD:**
 - [ ] Every write transaction runs `UPDATE books … RETURNING` first and stamps all rows with that `sync_seq`.
@@ -470,36 +470,36 @@ M5-5 and M5-6 until the first deployment (M5-14).
 - [ ] Entry numbers are gapless even after a rollback in between (test: commit, rollback, commit → 1, 2).
 - [ ] The destructor rolls back if `commit()` was not called; savepoints work.
 
-### M5-8 Postgres repositories: book, user, device · `S`
+### M5-8 Postgres repositories: book, user, device · `S` (#74)
 **Depends on:** M5-7
 **DoD:**
 - [ ] Save + load round-trips every field (one integration test per repository).
 - [ ] Only prepared statements are used (checked in review).
 
-### M5-9 Postgres repository: account · `S`
+### M5-9 Postgres repository: account · `S` (#75)
 **Depends on:** M5-7
 **DoD:**
 - [ ] Round-trip including credit card terms; `save` with an old `version` → `Conflict`.
 
-### M5-10 Postgres repository: journal entry · `M`
+### M5-10 Postgres repository: journal entry · `M` (#76)
 **Depends on:** M5-9
 **DoD:**
 - [ ] Round-trip with postings in `line_no` order; `add` assigns the number from the book counter.
 - [ ] `is_reversed` and `exists_external_ref` are tested.
 - [ ] The application tests of M4-6 and M4-7 also pass against PostgreSQL (the same test cases with the Pg unit of work).
 
-### M5-11 Postgres repositories: recurring entry, budget · `S`
+### M5-11 Postgres repositories: recurring entry, budget · `S` (#77)
 **Depends on:** M5-9
 **DoD:**
 - [ ] Round-trip; changing a recurring entry replaces all lines in the database; tombstones are stored.
 
-### M5-12 `PgReportingQueries` · `M`
+### M5-12 `PgReportingQueries` · `M` (#78)
 **Depends on:** M5-10, M5-11
 **DoD:**
 - [ ] Balances, entry list, monthly report, budget status, forecast input data and pull data return the same results as the in-memory version for the same test data.
 - [ ] The balance query uses the index on `postings (book_id, account_id)` (`EXPLAIN` checked once and noted in the PR).
 
-### M5-13 Security: Argon2id, tokens, UUIDv7, clock · `S`
+### M5-13 Security: Argon2id, tokens, UUIDv7, clock · `S` (#79)
 **Depends on:** M5-1
 **DoD:**
 - [ ] `verify(password, hash(password))` is true; a wrong password is false; two hashes of the same password differ (salt).
@@ -507,7 +507,7 @@ M5-5 and M5-6 until the first deployment (M5-14).
 - [ ] Generated UUIDs have version 7 and increase over time.
 - [ ] `SystemClock::today()` uses `SMARTFI_TIMEZONE` (test: 23:30 UTC on 31.12. is already 01.01. in Vienna).
 
-### M5-14 HTTP: router, JSON, errors, auth · `M`
+### M5-14 HTTP: router, JSON, errors, auth · `M` (#80)
 **Depends on:** M5-13, M4-3
 **DoD:**
 - [ ] `POST /api/v1/auth/login`, `/logout`, `GET /auth/devices` and `DELETE /auth/devices/{id}` work as in §8.1.
@@ -516,35 +516,35 @@ M5-5 and M5-6 until the first deployment (M5-14).
 - [ ] Amounts in JSON are strings; a JSON number for an amount → `400`.
 - [ ] After 5 failed logins in a row, further attempts get `429` for a short time.
 
-### M5-15 HTTP: book and account routes · `S`
+### M5-15 HTTP: book and account routes · `S` (#81)
 **Depends on:** M5-14, M4-5
 **DoD:**
 - [ ] All book and account routes from §8.2, with success and error cases tested in-process.
 
-### M5-16 HTTP: entry routes · `S`
+### M5-16 HTTP: entry routes · `S` (#82)
 **Depends on:** M5-14, M4-7
 **DoD:**
 - [ ] `PUT /entries/{id}` returns `201` the first time and `200` with the same number on repeat; `reverse`, `correct` and `reconciled-on` work.
 - [ ] The example request from §8.3 works unchanged.
 
-### M5-17 HTTP: planning and report routes · `M`
+### M5-17 HTTP: planning and report routes · `M` (#83)
 **Depends on:** M5-14, M4-11, M4-13, M4-14
 **DoD:**
 - [ ] Recurring entry and budget routes, monthly and budget reports, and `/reports/forecast?until=` work.
 - [ ] The forecast response has exactly the fields of the example in §7.4 (incl. `total_card_debt`).
 
-### M5-18 HTTP: sync routes · `S`
+### M5-18 HTTP: sync routes · `S` (#84)
 **Depends on:** M5-14, M4-16
 **DoD:**
 - [ ] `POST /sync/push` returns the result list from §8.3; `GET /sync/pull?since=` returns changes and the cursor.
 
-### M5-19 Daily jobs · `S`
+### M5-19 Daily jobs · `S` (#85)
 **Depends on:** M4-9, M4-10, M5-12
 **DoD:**
 - [ ] At startup and every day at 00:05 (`SMARTFI_TIMEZONE`), recurring entries and then card settlements run for every book.
 - [ ] An error in one book is logged and doesn't stop the other books.
 
-### M5-20 Docker + deployment to Proxmox · `M`
+### M5-20 Docker + deployment to Proxmox · `M` (#86)
 **Depends on:** M5-2, M5-18, M5-19
 **DoD:**
 - [ ] A multi-stage `Dockerfile` and a `docker-compose.yml` (server + PostgreSQL) exist; `docker compose up` starts both.
@@ -552,7 +552,7 @@ M5-5 and M5-6 until the first deployment (M5-14).
 - [ ] `migrate` and `create-user` were run, and logging in with `curl` works.
 - [ ] A nightly `pg_dump` runs, and restoring it into an empty database was tested once (steps in `docs/deployment.md`).
 
-### M5-21 Import `mockdb.json` · `M`
+### M5-21 Import `mockdb.json` · `M` (#87)
 **Depends on:** M5-10, M5-11
 **DoD:**
 - [ ] `smartfi_server import-legacy --file mockdb.json --user <email>` creates the book "Private" with accounts, entries, recurring entries, budgets and the credit card as described in §14.
@@ -569,7 +569,7 @@ which the wx WebView and the PWA both use. Native wx dialogs follow the GTK
 theme, so they are designed as **wireframes with exact layout, texts and
 states**, not as pixel-perfect mock-ups.
 
-### M6-1 Figma file, structure and screen inventory · `S`
+### M6-1 Figma file, structure and screen inventory · `S` (#88)
 **Depends on:** –
 **Skills:** `figma:figma-use`, `figma:figma-create-new-file`
 **DoD:**
@@ -578,14 +578,14 @@ states**, not as pixel-perfect mock-ups.
 - [ ] The UI language (German / English / both) is decided and written in `docs/` (new decision in the decision log).
 - [ ] The links to both files are in `README.md`.
 
-### M6-2 User flows · `S`
+### M6-2 User flows · `S` (#89)
 **Depends on:** M6-1
 **Skills:** `figma:figma-use-figjam`, `figma:figma-generate-diagram`
 **DoD:**
 - [ ] One flow each for: first login, booking an expense, transfer between accounts, correcting and reversing an entry, setting up a recurring entry, setting up a credit card, changing the forecast range, offline booking with a rejected item.
 - [ ] Every step in a flow refers to a screen ID from the inventory; screens missing from the inventory are added there.
 
-### M6-3 Foundations: variables / design tokens · `M`
+### M6-3 Foundations: variables / design tokens · `M` (#90)
 **Depends on:** M6-1
 **Skills:** `figma:figma-generate-library`, `design:design-system`, `dataviz`
 **DoD:**
@@ -595,13 +595,13 @@ states**, not as pixel-perfect mock-ups.
 - [ ] All text/background combinations pass WCAG AA contrast.
 - [ ] The variable names match the planned Tailwind `@theme` names (list in the issue).
 
-### M6-4 Export tokens to `shared/theme.css` · `S`
+### M6-4 Export tokens to `shared/theme.css` · `S` (#91)
 **Depends on:** M6-3
 **DoD:**
 - [ ] `shared/theme.css` contains every Figma variable as a Tailwind `@theme` variable with the same name, including dark mode.
 - [ ] `README.md` explains how to update the file after a change in Figma.
 
-### M6-5 Component library · `M`
+### M6-5 Component library · `M` (#92)
 **Depends on:** M6-3
 **Skills:** `figma:figma-generate-library`, `design:design-system`, `design:ux-copy`
 **DoD:**
@@ -611,7 +611,7 @@ states**, not as pixel-perfect mock-ups.
   sync status badge, empty state, error banner / toast, chart card.
 - [ ] Each component has a short description of when to use it.
 
-### M6-6 Desktop: native wx dialogs (wireframes) · `M`
+### M6-6 Desktop: native wx dialogs (wireframes) · `M` (#93)
 **Depends on:** M6-5, M6-2
 **Skills:** `figma:figma-use`, `design:ux-copy`
 **DoD:**
@@ -619,7 +619,7 @@ states**, not as pixel-perfect mock-ups.
 - [ ] Each dialog shows its error states and validation messages with the final wording.
 - [ ] Tab order and keyboard shortcuts are annotated.
 
-### M6-7 Desktop: WebView screens · `M`
+### M6-7 Desktop: WebView screens · `M` (#94)
 **Depends on:** M6-5
 **Skills:** `figma:figma-generate-design`, `dataviz`
 **DoD:**
@@ -629,7 +629,7 @@ states**, not as pixel-perfect mock-ups.
 - [ ] Reports: monthly report and budget status.
 - [ ] Empty states (no accounts, no entries) are designed.
 
-### M6-8 Phone screens (PWA) · `M`
+### M6-8 Phone screens (PWA) · `M` (#95)
 **Depends on:** M6-5, M6-2
 **Skills:** `figma:figma-generate-design`, `mobile-native`
 **DoD:**
@@ -637,7 +637,7 @@ states**, not as pixel-perfect mock-ups.
 - [ ] Quick entry needs at most 3 fields + account; the main actions are reachable with the thumb (annotated).
 - [ ] Safe areas and the on-screen keyboard are taken into account (annotated).
 
-### M6-9 Design review · `S`
+### M6-9 Design review · `S` (#96)
 **Depends on:** M6-6, M6-7, M6-8
 **Skills:** `design:accessibility-review`, `design:design-critique`, `design:ux-copy`
 **DoD:**
@@ -645,7 +645,7 @@ states**, not as pixel-perfect mock-ups.
 - [ ] Every finding of the critique is either fixed or turned into its own issue.
 - [ ] All UI texts use the terms of the glossary (`backend-architecture.md` §3) consistently.
 
-### M6-10 Handoff specs · `S`
+### M6-10 Handoff specs · `S` (#97)
 **Depends on:** M6-9
 **Skills:** `figma:figma-spec`, `design:design-handoff`
 **DoD:**
@@ -660,12 +660,12 @@ UI issues in this milestone are built from the Figma handoff (M6-10). WebView
 screens are generated with `figma:figma-design-to-code`. Native wx dialogs are
 built by hand following `figma:figma-spec`.
 
-### M7-1 Move the wx app to `src/desktop` · `S`
+### M7-1 Move the wx app to `src/desktop` · `S` (#98)
 **Depends on:** M0-1
 **DoD:**
 - [ ] The app builds and runs exactly as before from `src/desktop`; no behaviour changes.
 
-### M7-2 API client + login dialog · `M`
+### M7-2 API client + login dialog · `M` (#99)
 **Depends on:** M7-1, M5-14, M6-10
 **Skills:** `figma:figma-spec`, `security-review`
 **DoD:**
@@ -674,20 +674,20 @@ built by hand following `figma:figma-spec`.
 - [ ] A wrong password shows an error message; no password is stored.
 - [ ] HTTP calls use `wxWebRequest` and don't block the UI.
 
-### M7-3 Local SQLite store · `M`
+### M7-3 Local SQLite store · `M` (#100)
 **Depends on:** M7-1, M4-1
 **DoD:**
 - [ ] SQLite implementations of the repository and reporting ports pass the same application tests as the in-memory ones.
 - [ ] The database is stored in `~/.local/share/smartfi/` and written atomically.
 
-### M7-4 Sync client · `M`
+### M7-4 Sync client · `M` (#101)
 **Depends on:** M7-2, M7-3, M5-18
 **DoD:**
 - [ ] New entries go to an outbox first and are pushed when the server is reachable; pull runs at startup and every 5 minutes.
 - [ ] Rejected items appear in a list in the UI and can be booked again with a new date.
 - [ ] Offline booking works; after reconnecting, laptop and server have the same balances.
 
-### M7-5 Transaction dialog with the new model · `M`
+### M7-5 Transaction dialog with the new model · `M` (#102)
 **Depends on:** M7-3, M6-10
 **Skills:** `figma:figma-spec`, `run`
 **DoD:**
@@ -696,7 +696,7 @@ built by hand following `figma:figma-spec`.
 - [ ] An "advanced" mode allows several lines and shows the remaining difference; Save is only enabled at 0.
 - [ ] Amounts typed with a comma (`12,34`) are accepted.
 
-### M7-6 Account dialog with subtypes and credit card terms · `S`
+### M7-6 Account dialog with subtypes and credit card terms · `S` (#103)
 **Depends on:** M7-3, M6-10
 **Skills:** `figma:figma-spec`
 **DoD:**
@@ -704,21 +704,21 @@ built by hand following `figma:figma-spec`.
 - [ ] The subtype list only offers subtypes allowed for the chosen type; credit card fields appear only for credit cards.
 - [ ] An opening balance is booked as an opening balance entry.
 
-### M7-7 Recurring entry dialog · `S`
+### M7-7 Recurring entry dialog · `S` (#104)
 **Depends on:** M7-3, M6-10
 **Skills:** `figma:figma-spec`
 **DoD:**
 - [ ] Layout, texts and error messages match the frames from M6-6.
 - [ ] Create, edit and deactivate; `once` is offered as "planned one-time payment".
 
-### M7-8 Tailwind build + theme for the WebView · `S`
+### M7-8 Tailwind build + theme for the WebView · `S` (#105)
 **Depends on:** M7-1, M6-4
 **DoD:**
 - [ ] The Tailwind standalone CLI runs as a CMake step and writes `style.css` into the build folder; it imports `shared/theme.css`.
 - [ ] Inline `style="…"` blocks in `transactions.js` are replaced by Tailwind classes using the theme tokens.
 - [ ] Light and dark mode follow the system setting.
 
-### M7-9 Dashboard: balances, "Verfügbar", card debt · `M`
+### M7-9 Dashboard: balances, "Verfügbar", card debt · `M` (#106)
 **Depends on:** M7-3, M7-8, M4-14, M6-10
 **Skills:** `figma:figma-design-to-code`, `dataviz`, `run`
 **DoD:**
@@ -727,7 +727,7 @@ built by hand following `figma:figma-spec`.
 - [ ] The **card debt field is always visible** next to "Available" (D21).
 - [ ] A negative available value is highlighted.
 
-### M7-10 Transaction list: reverse and correct instead of edit/delete · `S`
+### M7-10 Transaction list: reverse and correct instead of edit/delete · `S` (#107)
 **Depends on:** M7-5, M7-8, M6-10
 **Skills:** `figma:figma-design-to-code`
 **DoD:**
@@ -736,7 +736,7 @@ built by hand following `figma:figma-spec`.
 - [ ] Reversed entries and their reversals are shown as such.
 - [ ] The `smartfi://` URL trick is replaced by `AddScriptMessageHandler`.
 
-### M7-11 Remove the old data model · `S`
+### M7-11 Remove the old data model · `S` (#108)
 **Depends on:** M7-4, M7-9, M7-10
 **DoD:**
 - [ ] `src/logic/models.hpp`, `db.cpp`, `db_test.cpp` and the copying of `mockdb.json` in CMake are gone.
@@ -749,13 +749,13 @@ built by hand following `figma:figma-spec`.
 All screens are built from the Figma handoff (M6-10) with
 `figma:figma-design-to-code`; phone-specific details follow `mobile-native`.
 
-### M8-1 Project setup · `S`
+### M8-1 Project setup · `S` (#109)
 **Depends on:** M5-20, M6-4
 **DoD:**
 - [ ] Vite + Vue 3 + Tailwind + DaisyUI in `pwa/`, imports `shared/theme.css` (light + dark).
 - [ ] Manifest and service worker are present; the app can be installed on the phone from `https://<host>.ts.net` and opens offline (empty state).
 
-### M8-2 Vue component library from Figma · `M`
+### M8-2 Vue component library from Figma · `M` (#110)
 **Depends on:** M8-1, M6-10
 **Skills:** `figma:figma-design-to-code`, `figma:figma-code-connect`
 **DoD:**
@@ -763,14 +763,14 @@ All screens are built from the Figma handoff (M6-10) with
 - [ ] Code Connect links each Figma component to its Vue component.
 - [ ] Each component has a unit test (Vitest) for its states.
 
-### M8-3 Login · `S`
+### M8-3 Login · `S` (#111)
 **Depends on:** M8-2
 **Skills:** `security-review`
 **DoD:**
 - [ ] Matches frame `Phone / Login`.
 - [ ] The login form stores the device token in IndexedDB; logout revokes the device on the server.
 
-### M8-4 Dashboard · `S`
+### M8-4 Dashboard · `S` (#112)
 **Depends on:** M8-3
 **Skills:** `figma:figma-design-to-code`, `mobile-native`
 **DoD:**
@@ -778,7 +778,7 @@ All screens are built from the Figma handoff (M6-10) with
 - [ ] Shows balances, "Available" with a range picker, and the **card debt** (always visible).
 - [ ] Offline, the last loaded data is shown with "as of <time>".
 
-### M8-5 Quick entry + outbox · `M`
+### M8-5 Quick entry + outbox · `M` (#113)
 **Depends on:** M8-3
 **Skills:** `figma:figma-design-to-code`, `mobile-native`
 **DoD:**
@@ -786,7 +786,7 @@ All screens are built from the Figma handoff (M6-10) with
 - [ ] Expense, income and transfer can be entered in under 10 seconds (3 fields + account); amounts with a comma (`12,34`) work; the page doesn't zoom when an input is focused.
 - [ ] Offline entries are stored in the IndexedDB outbox and are shown with the number of entries waiting to sync.
 
-### M8-6 Sync · `S`
+### M8-6 Sync · `S` (#114)
 **Depends on:** M8-5
 **Skills:** `claude-in-chrome`
 **DoD:**
@@ -794,7 +794,7 @@ All screens are built from the Figma handoff (M6-10) with
 - [ ] The outbox is pushed when the app goes online; rejected items are shown and can be fixed.
 - [ ] An entry made offline on the phone appears on the laptop after both have synced (tested once with the browser in offline mode).
 
-### M8-7 Entry list + reverse · `S`
+### M8-7 Entry list + reverse · `S` (#115)
 **Depends on:** M8-6
 **Skills:** `figma:figma-design-to-code`
 **DoD:**
