@@ -304,7 +304,7 @@ All errors inherit from `DomainError : std::runtime_error`:
 
 - `UnbalancedEntry`, `TooFewPostings`, `ZeroPosting`
 - `AccountArchived`, `AccountFromOtherBook`, `SubtypeNotAllowedForType`
-- `InvalidCreditCardTerms`, `InvalidMoney`, `MoneyOverflow`, `InvalidDate`,
+- `InvalidCreditCardTerms`, `InvalidMoney`, `MoneyOverflow`, `InvalidUuid`, `InvalidDate`,
   `InvalidDayOfMonth`, `InvalidAccountName`
 - `PeriodLocked`, `AlreadyReversed`, `CannotReverseReversal`,
   `CorrectionRequiresReversal`, `BudgetRequiresExpenseAccount`
