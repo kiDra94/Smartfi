@@ -4,8 +4,9 @@ project(smartfi VERSION 1.0)
 include(CMakeLists.config)
 
 
+# smartfi_logic.cpp is empty: its test has no test cases, and Catch2 v3 fails
+# a run without tests, so it is not built as a test.
 set(TEST_SRCS
-  src/logic/smartfi_logic.cpp
   src/logic/db.cpp
   )
 include(FetchContent)
