@@ -219,8 +219,7 @@ class Money {
 
 - Fields: `id`, `book_id`, `parent_id`, `number`, `name`, `type`, `subtype`,
   `credit_card_terms` (optional), `is_favorite`, `archived`, `version`
-- Behaviour: `open(...)`, `rename(name)`, `move_under(parent)`,
-  `change_card_terms(terms)`, `archive()`
+- Behaviour: `open(...)`, `rename(name)`, `move_under(parent)`, `change_card_terms(terms)`, `set_favorite(bool)`, `archive()`. A call that changes nothing (same name, archiving twice, …) leaves `version` as it is.
 - Invariants:
   - `type` never changes, and `subtype` must fit `type`.
   - `credit_card_terms` is present **only** for subtype `CreditCard`.
@@ -303,7 +302,7 @@ class JournalEntry {
 All errors inherit from `DomainError : std::runtime_error`:
 
 - `UnbalancedEntry`, `TooFewPostings`, `ZeroPosting`
-- `AccountArchived`, `AccountFromOtherBook`, `SubtypeNotAllowedForType`, `UnknownAccountType`, `UnknownAccountSubtype`
+- `AccountArchived`, `AccountFromOtherBook`, `SubtypeNotAllowedForType`, `UnknownAccountType`, `UnknownAccountSubtype`, `AccountCannotBeItsOwnParent`
 - `InvalidCreditCardTerms`, `InvalidMoney`, `MoneyOverflow`, `InvalidUuid`, `InvalidDate`,
   `InvalidDayOfMonth`, `InvalidAccountName`
 - `PeriodLocked`, `AlreadyReversed`, `CannotReverseReversal`,
