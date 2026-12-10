@@ -30,7 +30,7 @@ jobs:
             build-essential cmake git ca-certificates \
             libwxgtk3.2-dev libwxgtk-webview3.2-dev libwebkit2gtk-4.1-dev
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Configure
         run: cmake -B build
