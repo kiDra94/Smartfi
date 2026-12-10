@@ -102,12 +102,21 @@ executable registered with `catch_discover_tests`. The existing wx target
 
 ### M0-3 CI with GitHub Actions · `S` (#31)
 **Depends on:** M0-2
-**Scope:** a workflow that runs on push and pull requests to `development`
-and `main`, inside a `debian:trixie` container: install the packages, build,
-run `ctest`, run `tools/check_tests.sh`.
+**Scope:** a workflow inside a `debian:trixie` container that installs the
+packages, builds, runs `ctest` and runs `tools/check_tests.sh`. Triggers:
+- `pull_request` targeting `development` or `main`: checks every feature
+  branch (`feature/<issue-no>/…`) before it is merged;
+- `push` to `development` or `main`: runs again **after every merge**, on the
+  merged result.
+
+Branch protection on `development` and `main` requires this check to pass
+before a pull request can be merged.
 **DoD:**
-- [ ] The workflow is green on `development`.
-- [ ] A deliberately failing test makes it red (checked on a throw-away branch, which is deleted afterwards).
+- [ ] Opening a PR from a `feature/…` branch into `development` starts the workflow, and the result is shown on the PR.
+- [ ] Merging that PR starts the workflow again on `development`, and it is green.
+- [ ] A merge from `development` into `main` starts the workflow on `main`.
+- [ ] A deliberately failing test makes it red, and the PR cannot be merged (checked on a throw-away branch, which is deleted afterwards).
+- [ ] Branch protection on `development` and `main` requires the CI check.
 - [ ] The CI badge is in `README.md`.
 
 ---
@@ -116,8 +125,7 @@ run `ctest`, run `tools/check_tests.sh`.
 
 ### M1-1 `DomainError` + `Money` · `M` (#32)
 **Depends on:** M0-1
-**Scope:** `domain/shared/domain_error.hpp` (base class `DomainError :
-std::runtime_error`) and `domain/shared/money.{hpp,cpp}` as in
+**Scope:** `domain/shared/domain_error.hpp` (base class `DomainError :std::runtime_error`) and `domain/shared/money.{hpp,cpp}` as in
 `backend-architecture.md` §6.1.
 **DoD:**
 - [ ] `Money::parse` accepts `"12.34"`, `"-5"`, `"0.5"`, `"0"`, `"-0.01"` → 1234, -500, 50, 0, -1 cents.
