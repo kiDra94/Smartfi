@@ -1,0 +1,3 @@
+# Files that need no name_test.cpp: pure interfaces only (headers with nothing
+# but pure virtual functions). One path per line, relative to the repository
+# root, e.g. src/core/application/ports/clock.hpp
