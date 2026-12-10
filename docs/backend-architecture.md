@@ -765,22 +765,13 @@ TEST_CASE("JournalEntry: the same account may appear twice", "[domain]") {
 
 ### 10.3 Making sure no test file is missing
 
-`tools/check_tests.sh` runs locally and in CI. It fails if any source file
-has no matching test file:
+`tools/check_tests.sh` runs locally and in CI. It fails if any source file has no matching test file:
 
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-exempt="tools/test_exempt.txt"   # one path per line, e.g. src/core/application/ports/clock.hpp
-missing=0
-while IFS= read -r f; do
-    grep -qxF "$f" "$exempt" 2>/dev/null && continue
-    base="${f%.*}"
-    [[ -f "${base}_test.cpp" ]] || { echo "missing test: $f"; missing=1; }
-done < <(find src/core src/server \( -name '*.cpp' -o -name '*.hpp' \) \
-           ! -name '*_test.cpp' ! -name 'main.cpp' ! -path '*/testing/*' | sort)
-exit $missing
-```
+- It looks at every `.cpp` and `.hpp` below `src/core` and `src/server` (folders that don't exist yet are skipped).
+- `main.cpp`, `*_test.cpp` and everything below a `testing/` folder are left out.
+- For `name.cpp` or `name.hpp` it expects `name_test.cpp` in the same folder, otherwise it prints `missing test: <path>`.
+- Paths listed in `tools/test_exempt.txt` (one per line, relative to the repository root, `#` starts a comment) are skipped.
+- Exit code 0 when nothing is missing, 1 otherwise. It can be run from any folder inside the repository.
 
 ---
 

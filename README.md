@@ -57,6 +57,12 @@ To run the unit tests (Catch2 Framework):
 ctest
 ```
 
+Every source file in `src/core` and `src/server` needs a test file next to it (`money.cpp` → `money_test.cpp`). To check that none is missing, run this from anywhere inside the repository:
+```bash
+tools/check_tests.sh
+```
+It prints `missing test: <path>` for every file without a test and exits with 1, otherwise it exits with 0. Pure interfaces that need no test are listed in `tools/test_exempt.txt`, one path per line.
+
 
 ## Screenshots
 
