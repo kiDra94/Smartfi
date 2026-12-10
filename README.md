@@ -1,5 +1,7 @@
 # SmartFi
 
+[![CI](https://github.com/kiDra94/Smartfi/actions/workflows/ci.yml/badge.svg?branch=development)](https://github.com/kiDra94/Smartfi/actions/workflows/ci.yml?query=branch%3Adevelopment)
+
 **SmartFi** is a lightweight, cross-platform desktop application for managing your personal finances. Featuring an intuitive user interface based on **wxWidgets**, SmartFi helps you keep track of your income and expenses without ever having to upload your data to the cloud.
 
 ## Download (Linux)
@@ -56,6 +58,12 @@ To run the unit tests (Catch2 Framework):
 ```bash
 ctest
 ```
+
+Every source file in `src/core` and `src/server` needs a test file next to it (`money.cpp` → `money_test.cpp`). To check that none is missing, run this from anywhere inside the repository:
+```bash
+tools/check_tests.sh
+```
+It prints `missing test: <path>` for every file without a test and exits with 1, otherwise it exits with 0. Pure interfaces that need no test are listed in `tools/test_exempt.txt`, one path per line.
 
 
 ## Screenshots

@@ -1,0 +1,470 @@
+// SmartFi – Entity Relationship Diagram (target design, scalable for teams & small businesses)
+// Paste into https://dbdiagram.io
+//
+// Conventions
+//   * Every id is a UUID (UUIDv7) created by client or server (offline-safe).
+//   * Money is stored in integer cents (bigint). Never use float or double.
+//   * Postings: debit = positive, credit = negative. The postings of one entry add up to 0.
+//   * journal_entries and postings are append-only. A correction is a reversal (Storno) + new entry
+//     (the new entry points to the original via corrects_id).
+//     Only exceptions, enforced by column-level GRANTs + trigger:
+//       - postings.reconciled_on (bank reconciliation)
+//       - journal_entries.sync_seq (bumped when reconciled_on changes)
+//   * Sync runs per book: books.current_sync_seq is incremented atomically per write
+//     (UPDATE books ... RETURNING, row lock held until commit → no gaps in commit order).
+//     Clients store one cursor per book_id and pull rows with sync_seq > cursor.
+//   * Deletable records use soft-delete tombstones (deleted_at) so offline clients observe deletions.
+//   * Tenant-scoped foreign keys are composite on (book_id, id) to prevent cross-book references
+//     and enable simple PostgreSQL RLS policies later.
+//   * Rollout: tables marked "[later]" are part of the target design but NOT in migration 0001.
+//     Their referencing columns (e.g. postings.tax_code_id) already exist in v1, nullable, without FK.
+//   * Receipts / attachments are not part of this design yet – see docs/planned-features.md.
+
+Project smartfi {
+  database_type: 'PostgreSQL'
+  Note: '''
+  Double-entry bookkeeping for private persons and small businesses.
+  The "simple" income/expense mode is the same ledger with a simpler UI:
+  a category is an income or expense account, and an expense is a 2-line entry.
+  '''
+}
+
+// ─────────────────────────────── Enums ───────────────────────────────
+
+Enum book_kind {
+  personal
+  business
+}
+
+Enum member_role {
+  owner
+  editor     [note: 'can book entries']
+  accountant [note: 'can book entries and close periods']
+  viewer     [note: 'read only']
+}
+
+Enum account_type {
+  asset
+  liability
+  equity
+  income
+  expense
+}
+
+Enum account_subtype {
+  cash          [note: 'asset – counts as payment account in the cash forecast']
+  bank          [note: 'asset – counts as payment account in the cash forecast']
+  savings       [note: 'asset']
+  credit_card   [note: 'liability – needs statement_day, payment_day, settlement_account_id']
+  receivable    [note: 'asset – money customers owe you (business)']
+  payable       [note: 'liability – money you owe suppliers (business)']
+  tax           [note: 'asset or liability – VAT accounts (Vorsteuer / Umsatzsteuer)']
+  general
+}
+
+Enum entry_source {
+  manual
+  recurring        [note: 'booked by the server from a recurring_entry']
+  card_settlement  [note: 'credit card bill debited from the settlement account, booked by the server']
+  import
+  opening_balance
+  closing
+}
+
+Enum tax_direction {
+  input          [note: 'Vorsteuer – VAT paid on purchases']
+  output         [note: 'Umsatzsteuer – VAT charged on sales']
+  reverse_charge [note: '§ 19 UStG / EU-B2B – books input AND output VAT simultaneously']
+}
+
+Enum contact_kind {
+  customer
+  vendor
+  person
+  other
+}
+
+Enum recurrence_frequency {
+  once     [note: 'planned one-time payment (e.g. car repair next week); start_date = end_date']
+  weekly
+  monthly
+  yearly
+}
+
+Enum budget_period {
+  monthly
+  yearly
+}
+
+Enum fiscal_year_status {
+  open
+  closed
+}
+
+// ─────────────────────────── Identity & tenancy ───────────────────────────
+
+Table users {
+  id            uuid        [pk]
+  email         text        [not null, unique]
+  display_name  text        [not null]
+  password_hash text        [not null, note: 'Argon2id hash; only used to log in and issue a device token']
+  created_at    timestamptz [not null, default: `now()`]
+
+  Note: 'v1: users are created with the server CLI (no public registration).'
+}
+
+Table books {
+  id                      uuid        [pk]
+  name                    text        [not null, note: 'e.g. "Private", "Photography Business"']
+  kind                    book_kind   [not null, default: 'personal']
+  base_currency           char(3)     [not null, default: 'EUR']
+  fiscal_year_start_month smallint    [not null, default: 1, note: '1–12']
+  locked_until            date        [note: 'period lock; effective lock = max(locked_until, latest closed fiscal_year.end_date)']
+  current_sync_seq        bigint      [not null, default: 0, note: 'atomic per-book sequence counter (UPDATE ... RETURNING)']
+  next_entry_number       integer     [not null, default: 1, note: 'gapless Belegnummer counter, incremented in the same UPDATE as current_sync_seq']
+  created_at              timestamptz [not null, default: `now()`]
+  sync_seq                bigint      [not null, note: 'sync_seq of the last change to this book row']
+
+  Note: 'Tenant. Every business table carries book_id.'
+}
+
+Table book_members {
+  book_id    uuid        [not null, ref: > books.id]
+  user_id    uuid        [not null, ref: > users.id]
+  role       member_role [not null]
+  added_at   timestamptz [not null, default: `now()`]
+  deleted_at timestamptz [note: 'tombstone for revoked access in offline sync']
+  sync_seq   bigint      [not null]
+
+  indexes {
+    (book_id, user_id) [pk]
+    (book_id, sync_seq)
+  }
+
+  Note: 'In v1 a single owner row is inserted on book creation; scales directly to teams and accountants later.'
+}
+
+Table devices {
+  id           uuid        [pk]
+  user_id      uuid        [not null, ref: > users.id]
+  name         text        [not null, note: 'e.g. "Laptop", "Phone"']
+  token_hash   text        [not null, unique, note: 'SHA-256 of the random device API token – never the token itself']
+  last_seen_at timestamptz
+  revoked_at   timestamptz
+  created_at   timestamptz [not null, default: `now()`]
+
+  Note: 'Created by POST /auth/login (email + password). Sync cursors are tracked per (device, book_id) on the client.'
+}
+
+// ─────────────────────────────── Ledger ───────────────────────────────
+
+Table accounts {
+  id                    uuid            [pk]
+  book_id               uuid            [not null, ref: > books.id]
+  parent_id             uuid            [note: 'hierarchy, e.g. Expense › Car › Fuel (same book_id & type)']
+  number                text            [note: 'Kontonummer (e.g. EKR "2800"), optional for private books']
+  name                  text            [not null]
+  type                  account_type    [not null, note: 'cannot change after creation']
+  subtype               account_subtype [not null, default: 'general']
+  default_tax_code_id   uuid            [note: 'pre-fills the tax code when booking; FK added with tax_codes [later]']
+  credit_limit_cents    bigint          [note: 'credit_card only']
+  statement_day         smallint        [note: 'credit_card only, 1–31: Stichtag – the statement closes at the end of this day']
+  payment_day           smallint        [note: 'credit_card only, 1–31: Abbuchungstag – the statement amount is debited on this day']
+  settlement_account_id uuid            [note: 'credit_card only: Abrechnungskonto (bank account the bill is debited from)']
+  is_favorite           boolean         [not null, default: false]
+  is_archived           boolean         [not null, default: false, note: 'accounts are never deleted']
+  version               integer         [not null, default: 1, note: 'optimistic locking']
+  created_at            timestamptz     [not null, default: `now()`]
+  updated_at            timestamptz     [not null, default: `now()`]
+  sync_seq              bigint          [not null]
+
+  indexes {
+    (book_id, id)       [unique, note: 'target for tenant-safe composite FKs']
+    (book_id, type, id) [unique, note: 'enforces parent_id having the same account_type']
+    (book_id, number)   [unique, note: 'partial index WHERE number IS NOT NULL in SQL']
+    (book_id, name)     [note: 'partial unique index WHERE NOT is_archived in SQL']
+    (book_id, sync_seq)
+    parent_id
+  }
+
+  Note: '''
+  Day 31 in a shorter month means the last day of that month.
+  The credit card bill is booked automatically by the server on payment_day:
+  amount = outstanding card balance at the end of the latest statement_day.
+  '''
+}
+
+Table journal_entries {
+  id                 uuid         [pk]
+  book_id            uuid         [not null, ref: > books.id]
+  number             integer      [not null, note: 'Belegnummer, gapless per book, assigned by the server when it stores the entry (from books.next_entry_number)']
+  entry_date         date         [not null]
+  description        text         [not null, default: '']
+  contact_id         uuid         [note: 'FK added with contacts [later]']
+  source             entry_source [not null, default: 'manual']
+  reverses_id        uuid         [unique, note: 'set on a Storno; an entry can be reversed only once']
+  corrects_id        uuid         [unique, note: 'set on the corrected replacement entry; points to the original (which must be reversed)']
+  recurring_entry_id uuid
+  recurring_date     date         [note: 'which occurrence of the recurring entry this is']
+  external_ref       text         [note: 'idempotency key for system-made entries: "card-settlement:{account_id}:{statement_date}", later "bank:{bank_tx_id}" for imports']
+  created_by         uuid         [not null, ref: > users.id]
+  created_on_device  uuid         [ref: > devices.id, note: 'null for entries booked by the server']
+  created_at         timestamptz  [not null, default: `now()`]
+  sync_seq           bigint       [not null, note: 'also bumped by trigger when postings.reconciled_on changes']
+
+  indexes {
+    (book_id, id)                        [unique, note: 'target for tenant-safe composite FKs']
+    (book_id, entry_date)
+    (book_id, number)                    [unique]
+    (recurring_entry_id, recurring_date) [unique, note: 'a recurring entry can never be booked twice for the same date']
+    (book_id, external_ref)              [unique]
+    (book_id, sync_seq)
+  }
+
+  Note: 'Append-only. Postings must sum to 0 (deferred constraint trigger). Entry date must be after the effective lock date.'
+}
+
+Table postings {
+  entry_id      uuid     [not null]
+  book_id       uuid     [not null, ref: > books.id, note: 'redundant for composite FKs and RLS']
+  line_no       smallint [not null]
+  account_id    uuid     [not null]
+  amount_cents  bigint   [not null, note: 'debit +, credit −, never 0']
+  tax_code_id   uuid     [note: 'marks the net amount that VAT applies to; FK added with tax_codes [later]']
+  memo          text
+  reconciled_on date     [note: 'bank reconciliation date (Abstimmung); the only updatable column; UPDATE bumps journal_entries.sync_seq']
+
+  indexes {
+    (entry_id, line_no)          [pk]
+    (book_id, entry_id, line_no) [unique, note: 'target for posting_tags composite FK']
+    (book_id, account_id)
+  }
+
+  Note: 'The same account may appear several times in one entry (e.g. lines with different VAT rates).'
+}
+
+Table tax_codes {
+  id                    uuid          [pk]
+  book_id               uuid          [not null, ref: > books.id]
+  code                  text          [not null, note: 'e.g. "V20", "V10", "U20", "RC20"']
+  name                  text          [not null, note: 'e.g. "Vorsteuer 20 %", "Reverse Charge 20 %"']
+  rate_bp               integer       [not null, note: 'rate in basis points: 2000 = 20 %']
+  direction             tax_direction [not null]
+  valid_from            date          [not null, note: 'the rate applies to entries dated on/after this day']
+  valid_to              date          [note: 'null = still valid; versions of one code must not overlap (EXCLUDE constraint)']
+  tax_account_id        uuid          [not null, note: 'primary VAT account (Vorsteuer or Umsatzsteuer)']
+  contra_tax_account_id uuid          [note: 'required iff direction = reverse_charge (Umsatzsteuer counter-account)']
+  is_archived           boolean       [not null, default: false]
+  sync_seq              bigint        [not null]
+
+  indexes {
+    (book_id, id)               [unique, note: 'target for tenant-safe composite FKs']
+    (book_id, code, valid_from) [unique]
+    (book_id, sync_seq)
+  }
+
+  Note: '[later] Business books only. A rate change = new row with the same code and a new valid_from; the client picks the version valid on the entry date.'
+}
+
+Table fiscal_years {
+  id         uuid               [pk]
+  book_id    uuid               [not null, ref: > books.id]
+  start_date date               [not null]
+  end_date   date               [not null]
+  status     fiscal_year_status [not null, default: 'open']
+  closed_at  timestamptz
+  closed_by  uuid               [ref: > users.id]
+  sync_seq   bigint             [not null]
+
+  indexes {
+    (book_id, start_date) [unique]
+    (book_id, sync_seq)
+  }
+
+  Note: '[later] Until then, books.locked_until is the only period lock.'
+}
+
+// ──────────────────────── Context (who / labels) ────────────────────────
+
+Table contacts {
+  id          uuid         [pk]
+  book_id     uuid         [not null, ref: > books.id]
+  name        text         [not null]
+  kind        contact_kind [not null, default: 'other']
+  vat_id      text         [note: 'UID-Nummer']
+  email       text
+  iban        text
+  is_archived boolean      [not null, default: false]
+  version     integer      [not null, default: 1]
+  sync_seq    bigint       [not null]
+
+  indexes {
+    (book_id, id)       [unique, note: 'target for tenant-safe composite FKs']
+    (book_id, name)
+    (book_id, sync_seq)
+  }
+
+  Note: '[later]'
+}
+
+Table tags {
+  id          uuid    [pk]
+  book_id     uuid    [not null, ref: > books.id]
+  name        text    [not null, note: 'e.g. "Vacation 2026", or a cost centre like "Project A"']
+  color       text
+  is_archived boolean [not null, default: false]
+  sync_seq    bigint  [not null]
+
+  indexes {
+    (book_id, id)       [unique, note: 'target for tenant-safe composite FKs']
+    (book_id, name)     [unique]
+    (book_id, sync_seq)
+  }
+
+  Note: '[later]'
+}
+
+Table posting_tags {
+  book_id    uuid        [not null, ref: > books.id, note: 'redundant for composite FKs and RLS']
+  entry_id   uuid        [not null]
+  line_no    smallint    [not null]
+  tag_id     uuid        [not null]
+  created_at timestamptz [not null, default: `now()`]
+  deleted_at timestamptz [note: 'tombstone: removing a tag sets deleted_at, re-adding clears it']
+  sync_seq   bigint      [not null]
+
+  indexes {
+    (entry_id, line_no, tag_id) [pk]
+    (book_id, tag_id)
+    (book_id, sync_seq)
+  }
+
+  Note: '[later] Tags are metadata, NOT part of the immutable entry: they can be added/removed after booking and sync on their own.'
+}
+
+// ─────────────────────────────── Planning ───────────────────────────────
+
+Table recurring_entries {
+  id           uuid                 [pk]
+  book_id      uuid                 [not null, ref: > books.id]
+  description  text                 [not null]
+  contact_id   uuid                 [note: 'FK added with contacts [later]']
+  frequency    recurrence_frequency [not null, default: 'monthly']
+  repeat_every smallint             [not null, default: 1, note: 'every N weeks/months/years (ignored for once)']
+  day_of_month smallint             [note: '1–31 for monthly/yearly; 31 = last day of month']
+  start_date   date                 [not null]
+  end_date     date                 [note: 'for once: = start_date']
+  next_due     date                 [not null]
+  is_active    boolean              [not null, default: true]
+  deleted_at   timestamptz          [note: 'tombstone for offline sync']
+  version      integer              [not null, default: 1]
+  sync_seq     bigint               [not null]
+
+  indexes {
+    (book_id, id)       [unique, note: 'target for tenant-safe composite FKs']
+    (book_id, sync_seq)
+  }
+
+  Note: '''
+  Dauerauftrag with a FIXED amount (e.g. Austrian Teilbeträge for electricity).
+  Booked automatically by the server on the due date. Covers expenses AND income.
+  Bills with a varying amount are not recurring entries – they are booked manually.
+  '''
+}
+
+Table recurring_entry_lines {
+  book_id            uuid     [not null, ref: > books.id, note: 'redundant for composite FKs and RLS']
+  recurring_entry_id uuid     [not null]
+  line_no            smallint [not null]
+  account_id         uuid     [not null]
+  amount_cents       bigint   [not null, note: 'same sign rules as postings; lines add up to 0']
+  tax_code_id        uuid     [note: 'FK added with tax_codes [later]']
+
+  indexes {
+    (recurring_entry_id, line_no) [pk]
+  }
+
+  Note: 'No own sync_seq: lines are always replaced as a whole, and every change bumps recurring_entries.sync_seq and version.'
+}
+
+Table budgets {
+  id           uuid          [pk]
+  book_id      uuid          [not null, ref: > books.id]
+  account_id   uuid          [not null, note: 'expense account (or a parent account = budget for the whole group)']
+  period       budget_period [not null, default: 'monthly']
+  amount_cents bigint        [not null, note: 'must be positive']
+  valid_from   date          [not null]
+  valid_to     date
+  deleted_at   timestamptz   [note: 'tombstone for offline sync']
+  version      integer       [not null, default: 1]
+  sync_seq     bigint        [not null]
+
+  indexes {
+    (book_id, account_id, period, valid_from) [unique, note: 'partial unique index WHERE deleted_at IS NULL in SQL']
+    (book_id, sync_seq)
+  }
+}
+
+// ──────────────────── Tenant-safe Composite Foreign Keys ────────────────────
+
+// accounts
+Ref: accounts.(book_id, type, parent_id) > accounts.(book_id, type, id)
+Ref: accounts.(book_id, settlement_account_id) > accounts.(book_id, id)
+Ref: accounts.(book_id, default_tax_code_id) > tax_codes.(book_id, id)              // [later]
+
+// journal_entries
+Ref: journal_entries.(book_id, reverses_id) - journal_entries.(book_id, id)
+Ref: journal_entries.(book_id, corrects_id) - journal_entries.(book_id, id)
+Ref: journal_entries.(book_id, recurring_entry_id) > recurring_entries.(book_id, id)
+Ref: journal_entries.(book_id, contact_id) > contacts.(book_id, id)                 // [later]
+
+// postings
+Ref: postings.(book_id, entry_id) > journal_entries.(book_id, id)
+Ref: postings.(book_id, account_id) > accounts.(book_id, id)
+Ref: postings.(book_id, tax_code_id) > tax_codes.(book_id, id)                      // [later]
+
+// tax_codes [later]
+Ref: tax_codes.(book_id, tax_account_id) > accounts.(book_id, id)
+Ref: tax_codes.(book_id, contra_tax_account_id) > accounts.(book_id, id)
+
+// posting_tags [later]
+Ref: posting_tags.(book_id, entry_id, line_no) > postings.(book_id, entry_id, line_no)
+Ref: posting_tags.(book_id, tag_id) > tags.(book_id, id)
+
+// recurring_entries & lines
+Ref: recurring_entry_lines.(book_id, recurring_entry_id) > recurring_entries.(book_id, id)
+Ref: recurring_entry_lines.(book_id, account_id) > accounts.(book_id, id)
+Ref: recurring_entries.(book_id, contact_id) > contacts.(book_id, id)                // [later]
+Ref: recurring_entry_lines.(book_id, tax_code_id) > tax_codes.(book_id, id)         // [later]
+
+// budgets
+Ref: budgets.(book_id, account_id) > accounts.(book_id, id)
+
+// ─────────────────────────────── Groups ───────────────────────────────
+
+TableGroup identity {
+  users
+  books
+  book_members
+  devices
+}
+
+TableGroup ledger {
+  accounts
+  journal_entries
+  postings
+  tax_codes
+  fiscal_years
+}
+
+TableGroup context {
+  contacts
+  tags
+  posting_tags
+}
+
+TableGroup planning {
+  recurring_entries
+  recurring_entry_lines
+  budgets
+}

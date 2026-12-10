@@ -15,16 +15,17 @@ class SmartfiToolBar : public wxToolBar {
   public:
     SmartfiToolBar(wxFrame* parent);
 
-  private:
-    void onNewTransaction(wxCommandEvent& event);
-    void onNewStandingOrder(wxCommandEvent& event);
-    void onNewAccount(wxCommandEvent& event);
     void openAccountDialog(int accountId);
     void openTransactionDialog(int transactionId);
     void openStandingOrderDialog(int standingOrderId);
     bool deleteAccount(int accountId);
     bool deleteTransaction(int transactionId);
     bool deleteStandingOrder(int standingOrderId);
+
+  private:
+    void onNewTransaction(wxCommandEvent& event);
+    void onNewStandingOrder(wxCommandEvent& event);
+    void onNewAccount(wxCommandEvent& event);
 };
 
 #endif

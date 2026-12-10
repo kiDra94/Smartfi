@@ -234,10 +234,62 @@
                     window.initDashboard(data);
                 }
             } else if (currentActivePage === "transactions") {
-                if(typeof window.initDashboard === "function") {
+                if(typeof window.initTransactions === "function") {
                     window.initTransactions(data);
                 }
             }
         }
+
+        window.addNewItem = (type, item) => {
+            if (!data) return;
+
+            if (type === 'transaction') {
+                if (!data.transactions) data.transactions = [];
+                data.transactions.push(item);
+
+                if (typeof window.addSingleTransaction === "function") {
+                    window.addSingleTransaction(item);
+                }
+                if (typeof window.addSingleTransactionDashboard === "function") {
+                    window.addSingleTransactionDashboard(item);
+                }
+            }
+            else if (type === 'account') {
+                if (!data.accounts) data.accounts = [];
+                data.accounts.push(item);
+
+                if (typeof window.addSingleAccount === "function") {
+                    window.addSingleAccount(item);
+                }
+                if (typeof window.addSingleAccountDashboard === "function") {
+                    window.addSingleAccountDashboard(item);
+                }
+            }
+            else if (type === 'standing_order') {
+                if (!data.standing_orders) data.standing_orders = [];
+                data.standing_orders.push(item);
+
+                if (typeof window.addSingleStandingOrderDashboard === "function") {
+                    window.addSingleStandingOrderDashboard(item);
+                }
+            }
+        }
+
+        window.updateItem = (type, item) => {
+            if (!data) return;
+            if (type === 'transaction') {
+                const index = data.transactions.findIndex(t => t._id === item._id);
+                if (index !== -1) data.transactions[index] = item;
+                if (typeof window.updateSingleTransaction === "function") window.updateSingleTransaction(item);
+            }
+        };
+
+        window.deleteItem = (type, id) => {
+            if (!data) return;
+            if (type === 'transaction') {
+                data.transactions = data.transactions.filter(t => t._id !== id);
+                if (typeof window.removeSingleTransaction === "function") window.removeSingleTransaction(id);
+            }
+        };
     </script>
 </html>

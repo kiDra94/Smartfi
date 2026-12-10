@@ -37,6 +37,8 @@ window.initTransactions = function(data) {
         mapAccounttName();
         buildAllTransactions();
 
+        applyCurrentSort();
+
         populateFilterDropdowns();
         if (!filterListenersAttached) {
             setupFilterListeners();
@@ -135,6 +137,71 @@ function renderTransactionsLists() {
 }
 
 /*
+ * UPDATE FUNCTIONS
+ */
+
+window.addSingleTransaction = function(trans) {
+    const formattedTx = {
+        ...trans,
+        categoryName: categoriesMap[trans.categoryId] || "Unknown Category",
+        fromAccountName: accountMap[trans.from_account] || "Unknown From Account",
+        toAccountName: accountMap[trans.to_account] || "Unknown To Account"
+    };
+
+    allTransactions.push(formattedTx);
+    populateFilterDropdowns();
+    applyCurrentSort();
+    renderTransactionsLists();
+};
+
+window.addSingleAccount = function(acc) {
+    accountMap[acc._id] = acc.name;
+    populateFilterDropdowns();
+};
+
+/*
+ * COMMUNICATION TO C++ (SENDING)
+ */
+
+function editTransaction(btn) {
+    const id = parseInt(btn.getAttribute('data-id'), 10);
+    // Tell the browser to "navigate" to our custom scheme
+    window.location.href = `smartfi://edit_transaction/${id}`;
+}
+
+function deleteTransaction(btn) {
+    const id = parseInt(btn.getAttribute('data-id'), 10);
+    if (confirm("Are you sure you want to delete this transaction?")) {
+        window.location.href = `smartfi://delete_transaction/${id}`;
+    }
+}
+
+/*
+ * COMMUNICATION TO C++ (SENDING)
+ */
+
+window.updateSingleTransaction = function(updatedTx) {
+    const formattedTx = {
+        ...updatedTx,
+        categoryName: categoriesMap[updatedTx.categoryId] || "Unknown Category",
+        fromAccountName: accountMap[updatedTx.from_account] || "Unknown From Account",
+        toAccountName: accountMap[updatedTx.to_account] || "Unknown To Account"
+    };
+
+    const index = allTransactions.findIndex(t => t._id === updatedTx._id);
+    if (index !== -1) {
+        allTransactions[index] = formattedTx; // Overwrite old data
+        applyCurrentSort();
+        renderTransactionsLists();
+    }
+};
+
+window.removeSingleTransaction = function(id) {
+    allTransactions = allTransactions.filter(t => t._id !== id); // Remove from array
+    renderTransactionsLists();
+};
+
+/*
  * HELPER FUNCTIONS
 */
 
@@ -169,6 +236,27 @@ function buildAllTransactions() {
             };
         });
     }
+}
+
+function applyCurrentSort() {
+    if (!currentSortColumn) {
+        allTransactions.sort((a, b) => b.date.localeCompare(a.date));
+        return;
+    }
+
+    allTransactions.sort((a, b) => {
+        let result = 0;
+
+        if (currentSortColumn === "amount") {
+            result = a.amount - b.amount;
+        } else if (currentSortColumn === "date") {
+            result = a.date.localeCompare(b.date);
+        } else {
+            result = (a[currentSortColumn] || "").localeCompare(b[currentSortColumn] || "");
+        }
+
+        return currentSortDirection === "asc" ? result : -result;
+    });
 }
 
 function sortTable(columnIndex) {
@@ -207,20 +295,7 @@ function sortTable(columnIndex) {
         currentSortDirection = "asc";
     }
 
-    allTransactions.sort((a, b) => {
-        let result = 0;
-
-        if (field === "amount") {
-            result = a.amount - b.amount;
-        } else if (field === "date") {
-            result = a.date.localeCompare(b.date);
-        } else {
-            result = (a[field] || "").localeCompare(b[field] || "");
-        }
-
-        return currentSortDirection === "asc" ? result : -result;
-    });
-
+    applyCurrentSort();
     renderTransactionsLists();
 }
 

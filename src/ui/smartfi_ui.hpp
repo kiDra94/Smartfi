@@ -7,6 +7,7 @@
  */
 #ifndef SMARTFI_UI_HPP_INCLUDED
 #define SMARTFI_UI_HPP_INCLUDED
+class SmartFIContent;
 
 #include <wx/dcbuffer.h>
 #include <wx/wx.h>
@@ -18,8 +19,10 @@ class SmartfiUI : public wxFrame {
     SmartfiUI(const wxString& title, Database* db);
     ~SmartfiUI();
     Database& getData() {return *data_;};
+    SmartFIContent* getContentPanel() const { return contentPanel_; }
   private:
     Database* data_;
+    SmartFIContent* contentPanel_ = nullptr;
 };
 
 #endif  // SMARTFI_UI_HPP_INCLUDED
