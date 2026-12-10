@@ -1,5 +1,7 @@
 # SmartFi
 
+[![CI](https://github.com/kiDra94/Smartfi/actions/workflows/ci.yml/badge.svg?branch=development)](https://github.com/kiDra94/Smartfi/actions/workflows/ci.yml?query=branch%3Adevelopment)
+
 **SmartFi** is a lightweight, cross-platform desktop application for managing your personal finances. Featuring an intuitive user interface based on **wxWidgets**, SmartFi helps you keep track of your income and expenses without ever having to upload your data to the cloud.
 
 ## Download (Linux)

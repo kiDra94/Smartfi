@@ -1,0 +1,45 @@
+# @file    ci.yml
+# @brief   Builds SmartFi and runs the tests on Debian trixie
+# @author  Drazen Plavsic
+# @date    2026-12-11
+#
+# Runs on every pull request into development or main, and again after every
+# merge (push) into development or main.
+name: CI
+
+on:
+  pull_request:
+    branches: [development, main]
+  push:
+    branches: [development, main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: build and test
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    steps:
+      - name: Install packages
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            build-essential cmake git ca-certificates \
+            libwxgtk3.2-dev libwxgtk-webview3.2-dev libwebkit2gtk-4.1-dev
+
+      - uses: actions/checkout@v7
+
+      - name: Configure
+        run: cmake -B build
+
+      - name: Build
+        run: cmake --build build -j"$(nproc)"
+
+      - name: Run tests
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Check that every file has a test
+        run: tools/check_tests.sh
