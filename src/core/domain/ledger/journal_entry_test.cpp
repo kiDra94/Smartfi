@@ -12,6 +12,7 @@
 #include <string>
 #include <vector>
 
+using smartfi::domain::CannotReverseReversal;
 using smartfi::domain::Date;
 using smartfi::domain::DomainError;
 using smartfi::domain::EntrySource;
@@ -155,4 +156,106 @@ TEST_CASE("JournalEntry: all errors are domain errors", "[domain]") {
     REQUIRE_THROWS_AS(
         entry({{1, kGroceries, m("1"), ""}, {2, kWallet, m("1"), ""}}),
         DomainError);
+}
+
+TEST_CASE("JournalEntry: a new entry reverses and corrects nothing",
+          "[domain]") {
+    const JournalEntry e =
+        entry({{1, kGroceries, m("5"), ""}, {2, kWallet, m("-5"), ""}});
+    REQUIRE_FALSE(e.reverses());
+    REQUIRE_FALSE(e.corrects());
+}
+
+TEST_CASE("JournalEntry: make_reversal negates every amount", "[domain]") {
+    const JournalEntry original =
+        entry({{1, kGroceries, m("10.00"), "10 % VAT items"},
+               {2, kGroceries, m("5.00"), "20 % VAT items"},
+               {3, kBank, m("-15.00"), ""}});
+    const JournalEntry reversal =
+        original.make_reversal(test_uuid(11), Date::parse("2026-12-09"));
+
+    REQUIRE(reversal.id() == test_uuid(11));
+    REQUIRE(reversal.book_id() == kBook);
+    REQUIRE(reversal.date() == Date::parse("2026-12-09"));
+    REQUIRE(reversal.description() == "Storno: Billa");
+    REQUIRE(reversal.reverses() == original.id());
+    REQUIRE_FALSE(reversal.corrects());
+    REQUIRE_FALSE(reversal.number());
+    REQUIRE(reversal.postings() ==
+            std::vector<Posting>{{1, kGroceries, m("-10.00"), "10 % VAT items"},
+                                 {2, kGroceries, m("-5.00"), "20 % VAT items"},
+                                 {3, kBank, m("15.00"), ""}});
+}
+
+TEST_CASE("JournalEntry: original and reversal add up to 0 per account",
+          "[domain]") {
+    const JournalEntry original = entry({{1, kGroceries, m("30"), ""},
+                                         {2, kWallet, m("-10"), ""},
+                                         {3, kBank, m("-20"), ""}});
+    const JournalEntry reversal =
+        original.make_reversal(test_uuid(11), Date::parse("2026-12-09"));
+    for (std::size_t i = 0; i < original.postings().size(); ++i) {
+        REQUIRE(original.postings()[i].line_no ==
+                reversal.postings()[i].line_no);
+        REQUIRE((original.postings()[i].amount + reversal.postings()[i].amount)
+                    .is_zero());
+    }
+}
+
+TEST_CASE("JournalEntry: reversing a reversal throws CannotReverseReversal",
+          "[domain]") {
+    const JournalEntry reversal =
+        entry({{1, kGroceries, m("5"), ""}, {2, kWallet, m("-5"), ""}})
+            .make_reversal(test_uuid(11), Date::parse("2026-12-09"));
+    REQUIRE_THROWS_AS(
+        reversal.make_reversal(test_uuid(12), Date::parse("2026-12-10")),
+        CannotReverseReversal);
+    REQUIRE_THROWS_AS(
+        reversal.make_reversal(test_uuid(12), Date::parse("2026-12-10")),
+        DomainError);
+}
+
+TEST_CASE("JournalEntry: a correction can be reversed", "[domain]") {
+    const JournalEntry correction =
+        entry({{1, kGroceries, m("5"), ""}, {2, kWallet, m("-5"), ""}})
+            .make_correction(
+                test_uuid(12), Date::parse("2026-12-08"), "Billa",
+                {{1, kGroceries, m("6"), ""}, {2, kWallet, m("-6"), ""}});
+    REQUIRE_NOTHROW(
+        correction.make_reversal(test_uuid(13), Date::parse("2026-12-10")));
+}
+
+TEST_CASE("JournalEntry: make_correction sets corrects", "[domain]") {
+    const JournalEntry original =
+        entry({{1, kGroceries, m("23.40"), ""}, {2, kWallet, m("-23.40"), ""}});
+    const JournalEntry correction = original.make_correction(
+        test_uuid(12), Date::parse("2026-12-08"), "Billa (corrected)",
+        {{1, kGroceries, m("32.40"), ""}, {2, kWallet, m("-32.40"), ""}});
+
+    REQUIRE(correction.id() == test_uuid(12));
+    REQUIRE(correction.book_id() == kBook);
+    REQUIRE(correction.description() == "Billa (corrected)");
+    REQUIRE(correction.corrects() == original.id());
+    REQUIRE_FALSE(correction.reverses());
+    REQUIRE(correction.postings()[0].amount == m("32.40"));
+    REQUIRE(correction.source() == EntrySource::Manual);
+}
+
+TEST_CASE("JournalEntry: make_correction follows the rules of create",
+          "[domain]") {
+    const JournalEntry original =
+        entry({{1, kGroceries, m("5"), ""}, {2, kWallet, m("-5"), ""}});
+    const Date date = Date::parse("2026-12-08");
+    REQUIRE_THROWS_AS(original.make_correction(test_uuid(12), date, "Billa",
+                                               {{1, kGroceries, m("6"), ""},
+                                                {2, kWallet, m("-5"), ""}}),
+                      UnbalancedEntry);
+    REQUIRE_THROWS_AS(original.make_correction(test_uuid(12), date, "Billa",
+                                               {{1, kGroceries, m("6"), ""}}),
+                      TooFewPostings);
+    REQUIRE_THROWS_AS(original.make_correction(test_uuid(12), date, "Billa",
+                                               {{1, kGroceries, m("6"), ""},
+                                                {2, kWallet, m("-6"), ""},
+                                                {3, kBank, m("0"), ""}}),
+                      ZeroPosting);
 }

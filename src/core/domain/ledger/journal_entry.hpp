@@ -43,6 +43,13 @@ class InvalidLineNumber : public DomainError {
     using DomainError::DomainError;
 };
 
+/// A reversal (Storno) cannot be reversed again; book the original again
+/// instead.
+class CannotReverseReversal : public DomainError {
+  public:
+    using DomainError::DomainError;
+};
+
 /// Who created an entry. Spelled like the database enum entry_source.
 enum class EntrySource {
     Manual,
@@ -79,6 +86,18 @@ class JournalEntry {
                                std::vector<Posting> postings,
                                EntrySource source = EntrySource::Manual);
 
+    /// The Storno of this entry: every amount negated, same line numbers and
+    /// memos, description "Storno: <description>", reverses() = id().
+    /// Throws CannotReverseReversal if this entry is a reversal itself.
+    JournalEntry make_reversal(Uuid new_id, Date date) const;
+
+    /// The replacement for this entry, with corrects() = id(). The postings
+    /// follow the same rules as create(). The use case books it together with
+    /// the reversal of this entry.
+    JournalEntry make_correction(Uuid new_id, Date date,
+                                 std::string description,
+                                 std::vector<Posting> postings) const;
+
     Uuid id() const noexcept;
     Uuid book_id() const noexcept;
 
@@ -89,6 +108,12 @@ class JournalEntry {
     const std::string& description() const noexcept;
     const std::vector<Posting>& postings() const noexcept;
     EntrySource source() const noexcept;
+
+    /// The entry this one reverses, if it is a Storno.
+    const std::optional<Uuid>& reverses() const noexcept;
+
+    /// The entry this one replaces, if it is a correction.
+    const std::optional<Uuid>& corrects() const noexcept;
 
   private:
     JournalEntry(Uuid id, Uuid book_id, Date date, std::string description,
@@ -101,6 +126,8 @@ class JournalEntry {
     std::string description_;
     std::vector<Posting> postings_;
     EntrySource source_;
+    std::optional<Uuid> reverses_;
+    std::optional<Uuid> corrects_;
 };
 
 }  // namespace smartfi::domain
