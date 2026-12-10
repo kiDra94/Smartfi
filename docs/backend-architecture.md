@@ -301,7 +301,7 @@ class JournalEntry {
 
 All errors inherit from `DomainError : std::runtime_error`:
 
-- `UnbalancedEntry`, `TooFewPostings`, `ZeroPosting`
+- `UnbalancedEntry`, `TooFewPostings`, `ZeroPosting`, `InvalidLineNumber`
 - `AccountArchived`, `AccountFromOtherBook`, `SubtypeNotAllowedForType`, `UnknownAccountType`, `UnknownAccountSubtype`, `AccountCannotBeItsOwnParent`
 - `InvalidCreditCardTerms`, `InvalidMoney`, `MoneyOverflow`, `InvalidUuid`, `InvalidDate`,
   `InvalidDayOfMonth`, `InvalidAccountName`
