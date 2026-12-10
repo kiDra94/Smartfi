@@ -68,3 +68,29 @@ target_link_libraries(${PROJECT_NAME} ${wxWidgets_LIBRARIES})
 target_include_directories(${PROJECT_NAME} PRIVATE src src/ui src/logic)
 file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/src/ui/web DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
 file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/src/mockdb.json DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
+
+# smartfi_core: domain + application, no wx, no database, no HTTP.
+# Every *.cpp below src/core is picked up automatically, *_test.cpp files go
+# into smartfi_core_tests. CONFIGURE_DEPENDS repeats the search on every
+# build, so new files need no change here.
+
+list(APPEND CMAKE_MODULE_PATH ${catch2_SOURCE_DIR}/extras)
+include(Catch)
+
+set(SMARTFI_STRICT_WARNINGS -Wall -Wextra -Wconversion -Werror)
+
+file(GLOB_RECURSE CORE_ALL CONFIGURE_DEPENDS src/core/*.cpp)
+set(CORE_SRCS ${CORE_ALL})
+set(CORE_TESTS ${CORE_ALL})
+list(FILTER CORE_SRCS EXCLUDE REGEX "_test\\.cpp$")
+list(FILTER CORE_TESTS INCLUDE REGEX "_test\\.cpp$")
+
+add_library(smartfi_core STATIC ${CORE_SRCS})
+target_include_directories(smartfi_core PUBLIC src/core)
+target_compile_definitions(smartfi_core PUBLIC SMARTFI_VERSION="${PROJECT_VERSION}")
+target_compile_options(smartfi_core PRIVATE ${SMARTFI_STRICT_WARNINGS})
+
+add_executable(smartfi_core_tests ${CORE_TESTS})
+target_link_libraries(smartfi_core_tests PRIVATE smartfi_core Catch2::Catch2WithMain)
+target_compile_options(smartfi_core_tests PRIVATE ${SMARTFI_STRICT_WARNINGS})
+catch_discover_tests(smartfi_core_tests)
