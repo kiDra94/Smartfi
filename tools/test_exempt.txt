@@ -6,3 +6,5 @@ src/core/domain/identity/device_repository.hpp
 src/core/domain/identity/user_repository.hpp
 src/core/domain/ledger/account_repository.hpp
 src/core/domain/ledger/journal_entry_repository.hpp
+src/core/domain/planning/budget_repository.hpp
+src/core/domain/planning/recurring_entry_repository.hpp

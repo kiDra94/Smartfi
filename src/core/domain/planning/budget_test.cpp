@@ -7,13 +7,17 @@
 
 #include "domain/planning/budget.hpp"
 
+#include "domain/planning/budget_repository.hpp"
+
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 #include <optional>
 #include <string>
+#include <type_traits>
 
 using smartfi::domain::Budget;
 using smartfi::domain::BudgetPeriod;
+using smartfi::domain::BudgetRepository;
 using smartfi::domain::Date;
 using smartfi::domain::DateRange;
 using smartfi::domain::DomainError;
@@ -22,6 +26,16 @@ using smartfi::domain::Money;
 using smartfi::domain::Uuid;
 
 namespace {
+
+class FakeBudgetRepository : public BudgetRepository {
+  public:
+    std::optional<Budget> find(const Uuid&, const Uuid&) override {
+        return std::nullopt;
+    }
+    std::vector<Budget> list(const Uuid&) override { return {}; }
+    void add(const Budget&) override {}
+    bool save(const Budget&, std::int32_t) override { return true; }
+};
 
 const Uuid kBudget = Uuid::parse("00000000-0000-7000-8000-000000000001");
 const Uuid kBook = Uuid::parse("00000000-0000-7000-8000-000000000002");
@@ -126,4 +140,12 @@ TEST_CASE("Budget: remove once", "[domain]") {
     REQUIRE(b.version() == 2);
     b.remove();
     REQUIRE(b.version() == 2);
+}
+
+TEST_CASE("BudgetRepository: is an interface that can be implemented",
+          "[domain]") {
+    STATIC_REQUIRE(std::is_abstract_v<BudgetRepository>);
+    STATIC_REQUIRE_FALSE(std::is_abstract_v<FakeBudgetRepository>);
+    FakeBudgetRepository repository;
+    REQUIRE(repository.list(kBook).empty());
 }

@@ -326,7 +326,8 @@ Pure interfaces: only pure virtual functions, listed in `tools/test_exempt.txt`.
 | `JournalEntryRepository` | `find(book_id, id)`, `is_reversed(book_id, id)`, `exists_external_ref(book_id, ref)`, `add(entry) → number` (append only, returns the Belegnummer) |
 | `UserRepository` | `find(id)`, `find_by_email(email)`, `add(user)` |
 | `DeviceRepository` | `find(id)`, `find_by_token_hash(hash)`, `list_for_user(user_id)`, `add(device)`, `save(device)` |
-| `RecurringEntryRepository`, `BudgetRepository` | follow with the planning domain |
+| `RecurringEntryRepository` | `find(book_id, id)`, `list(book_id)` (not deleted), `add(entry)`, `save(entry, expected_version) → bool` (replaces all lines) |
+| `BudgetRepository` | `find(book_id, id)`, `list(book_id)` (not deleted), `add(budget)`, `save(budget, expected_version) → bool` |
 
 ```cpp
 // domain/ledger/journal_entry_repository.hpp
