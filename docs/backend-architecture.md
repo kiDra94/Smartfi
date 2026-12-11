@@ -279,6 +279,8 @@ class JournalEntry {
   `deactivate()`, `remove()` (tombstone), `due_dates_until(date)`,
   `mark_executed(date)` (moves `next_due` forward; with `Once` it deactivates)
 - The amount is always **fixed**. Bills whose amount changes are booked manually.
+- The lines use `Posting` and `check_postings` from the ledger, the same rules as journal entries.
+- `change_terms` keeps the position: `next_due` becomes the first due date of the new schedule that is not before the old `next_due`, so no date is booked twice. Every real change (also `mark_executed`) increases `version`.
 
 **`Budget`** (aggregate root, Planning)
 
