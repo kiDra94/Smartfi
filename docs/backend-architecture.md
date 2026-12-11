@@ -426,7 +426,7 @@ Account rules that need other accounts (`application/ledger/account_support`):
 
 | Use case | Effect |
 |----------|--------|
-| `CreateRecurringEntry`, `ChangeRecurringEntry`, `ActivateRecurringEntry`, `DeactivateRecurringEntry`, `RemoveRecurringEntry` | Manage the order (a change replaces all lines) |
+| `CreateRecurringEntry`, `ChangeRecurringEntry`, `ActivateRecurringEntry`, `DeactivateRecurringEntry`, `RemoveRecurringEntry` | Manage the order (a change replaces all lines). Need the role `editor`. All accounts of the lines must be active accounts of the book (`UnknownAccount`, `AccountArchived`), also when an order is activated again. Every change except create needs the `version` the client has seen (old version → `Conflict`). A removed order is `NotFound` for every later call; its tombstone stays for sync. |
 | `RunDueRecurringEntries` | Takes `Clock::today()` and the schedule, books one entry per due date (`source = recurring`) and calls `mark_executed`. If the server was down, it catches up on the missed dates. The unique key (`recurring_entry_id`, `recurring_date`) makes a second run harmless. **Server only.** |
 | `RunDueCardSettlements` | For each credit card whose payment date has been reached: amount due = what was owed at the end of the Stichtag. If it's > 0, it books card `+amount`, settlement account `−amount` (`source = card_settlement`, `external_ref = card-settlement:{card}:{statement_date}`). Idempotent through `external_ref`. **Server only.** |
 | `SetBudget`, `RemoveBudget` | – |
