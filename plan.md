@@ -577,7 +577,7 @@ Both apps share one design system. Its tokens (`design/tokens.css`) become `shar
 ### M6-2 User flows · `S` (#89)
 **Depends on:** M6-1
 **DoD:**
-- [ ] `docs/ui-flows.md` has one Mermaid flow each for: first login, booking an expense, transfer between accounts, correcting and reversing an entry, setting up a recurring entry, setting up a credit card, changing the forecast range, offline booking with a rejected item.
+- [ ] `docs/ui-flows.md` has one Mermaid flow each for: first login, booking an expense, transfer between accounts, correcting and reversing an entry, setting up a recurring entry, setting up a credit card, changing the forecast range, offline booking with a rejected item, setting a budget, reconciling an account with the bank statement, switching and creating a book, revoking a lost device.
 - [ ] Every step in a flow refers to a screen ID from the inventory; screens missing from the inventory are added there.
 
 ### M6-3 Foundations: design tokens · `M` (#90)
@@ -612,7 +612,7 @@ Both apps share one design system. Its tokens (`design/tokens.css`) become `shar
 **Depends on:** M6-5, M6-2
 **Skills:** `design:ux-copy`
 **DoD:**
-- [ ] Wireframes in `design/mockups/` for: login, transaction (simple modes expense / income / transfer and the advanced mode with the remaining difference), account (credit card fields only for cards), recurring entry, list of rejected sync items. They are pushed into Figma.
+- [ ] Wireframes in `design/mockups/` for: login, transaction (simple modes expense / income / transfer and the advanced mode with the remaining difference), account (credit card fields only for cards), recurring entry, budget, book (new book with its template, rename, lock date), settings (language, devices with "revoke", log out), list of rejected sync items. They are pushed into Figma.
 - [ ] Each dialog shows its error states and validation messages with the final wording.
 - [ ] Tab order and keyboard shortcuts are annotated.
 
@@ -621,16 +621,17 @@ Both apps share one design system. Its tokens (`design/tokens.css`) become `shar
 **Skills:** `dataviz`
 **DoD:**
 - [ ] Mockups at 1000 × 800 (current window size) and 1440 × 900, light and dark, pushed into Figma.
-- [ ] Dashboard: balances, "Available until <date>" per account and in total, range picker, **card debt always visible**, negative state, charts.
-- [ ] Transaction list: filters, reversals and corrections shown as such, actions "Reverse" and "Correct".
-- [ ] Reports: monthly report and budget status.
+- [ ] Dashboard: balances, "Available until <date>" per account and in total, range picker, **card debt always visible**, negative state, charts, warnings of the server jobs (skipped automatic bookings).
+- [ ] Transaction list: filters, reversals and corrections shown as such, actions "Reverse" and "Correct", reconciling postings of one account ("abgestimmt").
+- [ ] Accounts: the chart of accounts as a tree with balances, favourites, archived accounts hidden by default, actions "Edit" and "Archive".
+- [ ] Reports: monthly report (month picker) and budget status, with the way to set, change and remove budgets.
 - [ ] Empty states (no accounts, no entries) are designed.
 
 ### M6-8 Phone screens (PWA) · `M` (#95)
 **Depends on:** M6-5, M6-2
 **Skills:** `mobile-native`
 **DoD:**
-- [ ] Mockups at 390 × 844, light and dark, pushed into Figma: login, dashboard ("Available" + card debt), quick entry, outbox / rejected items, entry list with reverse confirmation, offline banner "as of <time>".
+- [ ] Mockups at 390 × 844, light and dark, pushed into Figma: login, dashboard ("Available" + card debt), quick entry, outbox / rejected items, entry list with reverse confirmation, settings (language, log out), offline banner "as of <time>".
 - [ ] Quick entry needs at most 3 fields + account; the main actions are reachable with the thumb (annotated).
 - [ ] Safe areas and the on-screen keyboard are taken into account (annotated).
 
@@ -720,6 +721,7 @@ UI issues in this milestone are built from the approved mockups and the handoff 
 - [ ] Balances per account, "Available until <date>" per account and in total, with a date picker for the range.
 - [ ] The **card debt field is always visible** next to "Available" (D21).
 - [ ] A negative available value is highlighted.
+- [ ] Warnings of the server jobs (e.g. a skipped recurring entry) are shown until they are dismissed.
 
 ### M7-10 Transaction list: reverse and correct instead of edit/delete · `S` (#107)
 **Depends on:** M7-5, M7-8, M6-10
@@ -734,6 +736,48 @@ UI issues in this milestone are built from the approved mockups and the handoff 
 **DoD:**
 - [ ] `src/logic/models.hpp`, `db.cpp`, `db_test.cpp` and the copying of `mockdb.json` in CMake are gone.
 - [ ] No code uses `Account.balance` or the old `Transaction` struct any more.
+
+### M7-12 Accounts page · `S` (#162)
+**Depends on:** M7-6, M7-8
+**Skills:** `run`
+**DoD:**
+- [ ] Matches the approved screen `D-ACCOUNTS`.
+- [ ] The chart of accounts is shown as a tree with balances; archived accounts are hidden unless "Archivierte anzeigen" is on.
+- [ ] Favourites can be set; "Bearbeiten" opens `D-ACCOUNT`, "Archivieren" asks for a confirmation.
+
+### M7-13 Reports page: monthly report and budget status · `S` (#163)
+**Depends on:** M7-3, M7-8, M4-13
+**Skills:** `dataviz`, `run`
+**DoD:**
+- [ ] Matches the approved screen `D-REPORTS`.
+- [ ] Monthly report with a month picker: income and expense per account, totals and net result.
+- [ ] Budget status for the chosen month: limit, spent, remaining and percentage; exceeded budgets are highlighted.
+
+### M7-14 Budget dialog · `S` (#164)
+**Depends on:** M7-13
+**DoD:**
+- [ ] Layout, texts and error messages match the approved wireframe `D-BUDGET`.
+- [ ] A budget can be set, changed and removed from the reports page; only expense accounts are offered.
+
+### M7-15 Books: switch, create, rename, lock date · `S` (#165)
+**Depends on:** M7-4
+**DoD:**
+- [ ] Layout, texts and error messages match the approved wireframe `D-BOOK` and the book switcher in `D-SHELL`.
+- [ ] The book switcher lists all books of the user; a new book is created with the template "Privat" or "Unternehmen".
+- [ ] The owner can rename the book; owner and accountant can set the lock date (Sperrdatum).
+
+### M7-16 Settings: language, devices, log out · `S` (#166)
+**Depends on:** M7-2
+**DoD:**
+- [ ] Layout and texts match the approved wireframe `D-SETTINGS`.
+- [ ] The language can be switched between German and English; it applies after a restart at the latest.
+- [ ] The user's devices are listed; another device can be revoked, and "Abmelden" revokes this one and shows the login again.
+
+### M7-17 Reconcile postings · `S` (#167)
+**Depends on:** M7-10
+**DoD:**
+- [ ] Matches the reconcile mode of the approved screen `D-ENTRIES`.
+- [ ] With one account chosen, each posting can be marked as reconciled with a date and unmarked again; the reconciled balance is shown.
 
 ---
 
@@ -759,6 +803,7 @@ All screens are built from the approved mockups and the handoff specs (M6-10); p
 **DoD:**
 - [ ] Matches the approved screen `P-LOGIN`.
 - [ ] The login form stores the device token in IndexedDB; logout revokes the device on the server.
+- [ ] The settings screen (`P-SETTINGS`) switches the language and logs out.
 
 ### M8-4 Dashboard · `S` (#112)
 **Depends on:** M8-3
