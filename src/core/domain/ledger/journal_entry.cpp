@@ -54,6 +54,12 @@ JournalEntry JournalEntry::make_correction(
     return correction;
 }
 
+JournalEntry JournalEntry::numbered(std::int64_t number) const {
+    JournalEntry copy = *this;
+    copy.number_ = number;
+    return copy;
+}
+
 Uuid JournalEntry::id() const noexcept {
     return id_;
 }
@@ -80,6 +86,27 @@ const std::optional<Uuid>& JournalEntry::reverses() const noexcept {
 }
 const std::optional<Uuid>& JournalEntry::corrects() const noexcept {
     return corrects_;
+}
+
+const std::optional<RecurringRef>& JournalEntry::recurring_ref()
+    const noexcept {
+    return recurring_ref_;
+}
+
+const std::optional<std::string>& JournalEntry::external_ref() const noexcept {
+    return external_ref_;
+}
+
+JournalEntry JournalEntry::with_recurring_ref(RecurringRef ref) const {
+    JournalEntry copy = *this;
+    copy.recurring_ref_ = ref;
+    return copy;
+}
+
+JournalEntry JournalEntry::with_external_ref(std::string ref) const {
+    JournalEntry copy = *this;
+    copy.external_ref_ = std::move(ref);
+    return copy;
 }
 
 }  // namespace smartfi::domain
