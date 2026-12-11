@@ -282,3 +282,30 @@ TEST_CASE("JournalEntryRepository: is an interface that can be implemented",
     FakeJournalEntryRepository repository;
     REQUIRE_FALSE(repository.is_reversed(test_uuid(0), test_uuid(1)));
 }
+
+TEST_CASE("JournalEntry: numbered returns a copy with the Belegnummer",
+          "[domain]") {
+    const JournalEntry e =
+        entry({{1, kGroceries, m("5"), ""}, {2, kWallet, m("-5"), ""}});
+    const JournalEntry stored = e.numbered(812);
+    REQUIRE(stored.number() == 812);
+    REQUIRE_FALSE(e.number());
+    REQUIRE(stored.id() == e.id());
+    REQUIRE(stored.postings() == e.postings());
+}
+
+TEST_CASE("JournalEntry: references for automatic bookings", "[domain]") {
+    const JournalEntry e =
+        entry({{1, kGroceries, m("5"), ""}, {2, kWallet, m("-5"), ""}});
+    REQUIRE_FALSE(e.recurring_ref());
+    REQUIRE_FALSE(e.external_ref());
+
+    const smartfi::domain::RecurringRef ref{kGroceries, e.date()};
+    const JournalEntry recurring = e.with_recurring_ref(ref);
+    REQUIRE(recurring.recurring_ref() == ref);
+    REQUIRE_FALSE(e.recurring_ref());
+
+    const JournalEntry settled = e.with_external_ref("card-settlement:x:y");
+    REQUIRE(settled.external_ref() == "card-settlement:x:y");
+    REQUIRE(settled.postings() == e.postings());
+}

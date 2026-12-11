@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "domain/identity/book.hpp"
+#include "domain/identity/member_role.hpp"
 #include "domain/shared/uuid.hpp"
 
 namespace smartfi::domain {
@@ -29,6 +30,10 @@ class BookRepository {
 
     /// Stores a change such as rename() or lock_until().
     virtual void save(const Book& book) = 0;
+
+    /// The role of the user in the book, or empty if they are no member.
+    virtual std::optional<MemberRole> role_of(const Uuid& book_id,
+                                              const Uuid& user_id) = 0;
 };
 
 }  // namespace smartfi::domain
