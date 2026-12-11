@@ -453,6 +453,8 @@ is still to come has been debited?"*
 
 **Example**
 
+Today is 22.12. The Visa Stichtag (20.12.) has passed, so its bill is known exactly.
+
 ```
   Bank today                                  1,000.00 €
 − Electricity (recurring, in 4 days)            −80.00 €
@@ -502,9 +504,13 @@ is still to come has been debited?"*
 5. `available = balance − Σ(items from 2–4)`. If the result is below 0, a
    `warning: "negative"` is added.
 
-Credit card accounts are also returned with `owed`, `remaining_limit` and
-`next_payment {date, amount, estimated}`. `total_card_debt` is the sum of
-`owed` over all cards.
+Credit card accounts are also returned with `owed`, `remaining_limit` and `next_payment {date, amount, estimated}`. `total_card_debt` is the sum of `owed` over all cards.
+
+- `owed` = minus the sum of all **booked** card postings up to `until`, so purchases booked with a future date are included even when they are paid after the range.
+- `remaining_limit` = limit − `owed`.
+- `next_payment` = the first settlement after today with an amount above 0, even if it is after `until`.
+- Which statements are settled already comes in as `ForecastCard::settled_statements` (the Stichtage of booked entries with `external_ref = card-settlement:{card}:{date}`).
+- Recurring entries with a line on the card (e.g. Netflix) count in the estimate with all their card lines.
 
 **UI requirement (wx app and PWA):** wherever "Available" is shown, a field
 **"Card debt" (Kartenschuld)** with `total_card_debt` must always be visible
@@ -524,8 +530,8 @@ Card debt (open)             842.50 €   ← always visible
     {
       "account_id": "…", "name": "Bank", "balance": "1000.00",
       "upcoming": [
-        { "date": "2026-12-12", "kind": "recurring",       "description": "Electricity", "amount": "-80.00" },
-        { "date": "2026-12-12", "kind": "recurring",       "description": "Rent",        "amount": "-800.00" },
+        { "date": "2026-12-26", "kind": "recurring",       "description": "Electricity", "amount": "-80.00" },
+        { "date": "2026-12-26", "kind": "recurring",       "description": "Rent",        "amount": "-800.00" },
         { "date": "2026-12-28", "kind": "card_settlement", "description": "Visa",        "amount": "-342.50", "estimated": false }
       ],
       "available": "-222.50",
