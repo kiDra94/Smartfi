@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>SmartFi – Übersicht</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" id="variant-css" href="a.css">
+<script>
+  const q = new URLSearchParams(location.search);
+  const v = q.get("v") || "a", t = q.get("theme") || "light";
+  document.documentElement.dataset.theme = t;
+  document.documentElement.dataset.variant = v;
+  document.getElementById("variant-css").href = v + ".css";
+  document.title = (v === "a" ? "A – Breeze modernisiert" : "B – libadwaita-Stil") + " – " + (t === "light" ? "hell" : "dunkel");
+</script>
+</head>
+<body>
+<div class="window">
+  <!-- native wx part (always follows the system theme, Breeze) -->
+  <div class="native">
+    <div class="titlebar"><span class="app-icon"></span>SmartFi — Privat<span class="win-btns"><i></i><i></i><i></i></span></div>
+    <div class="menubar"><span>Datei</span><span>Buchen</span><span>Ansicht</span><span>Hilfe</span></div>
+    <div class="toolbar">
+      <button class="tb"><b>＋</b>Neue Buchung</button>
+      <button class="tb"><b>⇄</b>Umbuchung</button>
+      <span class="tb-sep"></span>
+      <button class="tb"><b>▤</b>Konto</button>
+      <button class="tb"><b>↻</b>Dauerauftrag</button>
+      <span class="tb-fill"></span>
+      <span class="tb-sync"><span class="dot"></span>Synchronisiert · 18:42</span>
+    </div>
+  </div>
+
+  <!-- WebView -->
+  <div class="webview">
+    <nav class="nav">
+      <div class="book">Privat<span class="chev">▾</span></div>
+      <a class="active"><span class="ni">◉</span>Übersicht</a>
+      <a><span class="ni">≡</span>Buchungen</a>
+      <a><span class="ni">▦</span>Berichte</a>
+      <a><span class="ni">◷</span>Planung</a>
+      <a><span class="ni">▤</span>Konten</a>
+      <div class="nav-fill"></div>
+      <a class="small"><span class="ni">⚙</span>Einstellungen</a>
+    </nav>
+
+    <main class="main">
+      <header class="page-head">
+        <div>
+          <h1>Übersicht</h1>
+          <p class="sub">Dienstag, 22. Dezember 2026</p>
+        </div>
+        <div class="range">
+          <span class="range-label">Verfügbar bis</span>
+          <div class="seg"><span>Monatsende</span><span class="on">28.12.</span><span>30 Tage</span></div>
+        </div>
+      </header>
+
+      <section class="kpis">
+        <div class="card kpi">
+          <div class="kpi-label">Verfügbar gesamt</div>
+          <div class="kpi-value">3.362,90 €</div>
+          <div class="kpi-note">bis Mo, 28.12. · nach 3 anstehenden Zahlungen</div>
+        </div>
+        <div class="card kpi kpi-debt">
+          <div class="kpi-label">Kartenschuld</div>
+          <div class="kpi-value warn">342,50 €</div>
+          <div class="kpi-note">Visa · Abbuchung 28.12. vom Girokonto</div>
+        </div>
+        <div class="card kpi">
+          <div class="kpi-label">Dezember netto</div>
+          <div class="kpi-value pos">+909,50 €</div>
+          <div class="kpi-note"><span class="pos">2.150,00 € Einnahmen</span> · <span class="neg">1.240,50 € Ausgaben</span></div>
+        </div>
+      </section>
+
+      <section class="grid2">
+        <div class="card">
+          <div class="card-head"><h2>Konten</h2><a class="link">Alle Konten</a></div>
+          <table class="accounts">
+            <thead><tr><th>Konto</th><th class="r">Saldo</th><th class="r">Verfügbar bis 28.12.</th></tr></thead>
+            <tbody>
+              <tr class="neg-row"><td><div class="acc"><span class="acc-ic bank">B</span><span>Girokonto<span class="badge warn">wird negativ am 28.12.</span></span></div></td><td class="r num">1.000,00 €</td><td class="r num neg strong">−222,50 €</td></tr>
+              <tr><td><div class="acc"><span class="acc-ic cash">€</span><span>Bargeld</span></div></td><td class="r num">85,40 €</td><td class="r num">85,40 €</td></tr>
+              <tr><td><div class="acc"><span class="acc-ic save">S</span><span>Sparkonto</span></div></td><td class="r num">3.500,00 €</td><td class="r num">3.500,00 €</td></tr>
+              <tr class="card-row"><td><div class="acc"><span class="acc-ic cc">V</span><span>Visa<span class="muted"> · Kreditkarte</span></span></div></td><td class="r num warn">342,50 € offen</td><td class="r num muted">2.657,50 € frei</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Anstehend bis 28.12.</h2><a class="link">Planung</a></div>
+          <ul class="upcoming">
+            <li><span class="date">Sa<br><b>26.</b></span><div><div class="t">Strom</div><div class="s">Dauerauftrag · Girokonto</div></div><span class="num neg">−80,00 €</span></li>
+            <li><span class="date">Sa<br><b>26.</b></span><div><div class="t">Miete</div><div class="s">Dauerauftrag · Girokonto</div></div><span class="num neg">−800,00 €</span></li>
+            <li class="est"><span class="date">Mo<br><b>28.</b></span><div><div class="t">Visa Abrechnung</div><div class="s">Stichtag 20.12. · Girokonto</div></div><span class="num neg">−342,50 €</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="grid2">
+        <div class="card">
+          <div class="card-head"><h2>Einnahmen und Ausgaben</h2><span class="legend"><i class="li-in"></i>Einnahmen <i class="li-out"></i>Ausgaben</span></div>
+          <div class="chart">
+            <div class="col"><div class="bars"><i class="in" style="height:78%"></i><i class="out" style="height:61%"></i></div><span>Jul</span></div>
+            <div class="col"><div class="bars"><i class="in" style="height:78%"></i><i class="out" style="height:70%"></i></div><span>Aug</span></div>
+            <div class="col"><div class="bars"><i class="in" style="height:80%"></i><i class="out" style="height:52%"></i></div><span>Sep</span></div>
+            <div class="col"><div class="bars"><i class="in" style="height:78%"></i><i class="out" style="height:66%"></i></div><span>Okt</span></div>
+            <div class="col"><div class="bars"><i class="in" style="height:79%"></i><i class="out" style="height:58%"></i></div><span>Nov</span></div>
+            <div class="col now"><div class="bars"><i class="in" style="height:84%"></i><i class="out" style="height:48%"></i></div><span>Dez</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Budgets Dezember</h2><a class="link">Alle Budgets</a></div>
+          <div class="budget">
+            <div class="b-row"><span>Lebensmittel</span><span class="num">225,50 / 300,00 €</span></div>
+            <div class="bar"><i style="width:75%"></i></div>
+            <div class="b-note">75 % · 74,50 € übrig</div>
+          </div>
+          <div class="budget">
+            <div class="b-row"><span>Freizeit <span class="muted">· Jahr</span></span><span class="num">390,00 / 1.200,00 €</span></div>
+            <div class="bar"><i style="width:32%"></i></div>
+            <div class="b-note">32 % · 810,00 € übrig</div>
+          </div>
+          <div class="budget over">
+            <div class="b-row"><span>Restaurant</span><span class="num">150,00 / 100,00 €</span></div>
+            <div class="bar"><i style="width:100%"></i></div>
+            <div class="b-note neg">150 % · 50,00 € überschritten</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>

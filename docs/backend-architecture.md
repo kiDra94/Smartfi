@@ -1040,5 +1040,8 @@ Decided on 2026-12-08.
 | D19 | Documentation language | **English** (code is English as well) |
 | D20 | Changing tax rates | **`valid_from` / `valid_to` on `tax_codes`** |
 | D21 | Card debt in the forecast | **Combination:** only card settlements whose payment date lies in the range are subtracted; the **total open card debt is always shown** next to "Available" in every client |
+| D22 | UI design workflow | **Mockups in the repo, Figma only for review.** The designs are HTML/CSS mockups in `design/`; they are pushed into the Figma file "SmartFi" with `generate_figma_design`, approved there, and the apps are built from the mockups and the approved screenshots. Figma is never read (the Starter plan allows only about 20 reads a month and no editing through the MCP server). See `design/README.md`. |
+| D23 | UI style | **Variant B, "libadwaita style"** (chosen on 2026-12-11 from two variants in `design/explorations/2026-12-style/`): Inter, cards with soft shadows instead of borders, rounded corners, generous spacing, large amounts. The native wx dialogs keep the system theme. |
+| D24 | UI language | **German by default, English as the second language.** All UI texts go through translation files from the start; the German terms of the glossary (§3) are the reference wording. |
 
 Still open (not blocking v1): where receipts are stored (see `planned-features.md`).
