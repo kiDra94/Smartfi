@@ -47,6 +47,7 @@ struct InMemoryState {
     std::map<domain::Uuid, Row<domain::Budget>> budgets;
     std::map<domain::Uuid, domain::User> users;
     std::map<domain::Uuid, domain::Device> devices;
+    std::map<domain::Uuid, Row<JobWarning>> warnings;
 };
 
 /// The data that survives between transactions.
@@ -75,11 +76,20 @@ class InMemoryUnitOfWork : public UnitOfWork {
     domain::BudgetRepository& budgets() override;
     domain::UserRepository& users() override;
     domain::DeviceRepository& devices() override;
+    JobWarningRepository& warnings() override;
 
     void commit() override;
 
     /// What a write touched: (table, id or member key, book).
-    enum class Table { Book, Member, Account, Entry, RecurringEntry, Budget };
+    enum class Table {
+        Book,
+        Member,
+        Account,
+        Entry,
+        RecurringEntry,
+        Budget,
+        Warning
+    };
     struct Change {
         Table table;
         domain::Uuid id;

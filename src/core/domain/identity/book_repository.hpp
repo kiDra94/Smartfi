@@ -31,6 +31,9 @@ class BookRepository {
     /// Stores a change such as rename() or lock_until().
     virtual void save(const Book& book) = 0;
 
+    /// Every book; for the server jobs that run for all books.
+    virtual std::vector<Book> list_all() = 0;
+
     /// The role of the user in the book, or empty if they are no member.
     virtual std::optional<MemberRole> role_of(const Uuid& book_id,
                                               const Uuid& user_id) = 0;

@@ -13,3 +13,4 @@ src/core/application/ports/id_generator.hpp
 src/core/application/ports/password_hasher.hpp
 src/core/application/ports/token_service.hpp
 src/core/application/ports/unit_of_work.hpp
+src/core/application/ports/job_warnings.hpp
