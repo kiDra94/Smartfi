@@ -374,7 +374,7 @@ used for logging and, later, notifications ("Miete wurde gebucht").
 
 **Roles.** `MemberRole` is `viewer < editor < accountant < owner`; each role may do everything the roles before it may do. Every use case on a book starts with `require_role(uow, user, book_id, role)`, which throws `Forbidden` if the user is not a member or the role is too low. A book that does not exist is `Forbidden` too, so nobody learns which book ids exist.
 
-**Errors of the application layer** (`application/errors.hpp`, all derived from `ApplicationError`): `NotFound` (404), `Conflict` (409, an old `version` or an id / name that is taken), `Forbidden` (403), `InvalidCredentials` (401, the same for a wrong email, password or token). Domain rule violations stay `DomainError`.
+**Errors of the application layer** (`application/errors.hpp`, all derived from `ApplicationError`): `NotFound` (404), `Conflict` (409, an old `version` or an id / name that is taken), `Forbidden` (403), `InvalidCredentials` (401, the same for a wrong email, password or token). Domain rule violations stay `DomainError`. `error_code(e)` (`application/error_codes`) turns every error into a stable snake_case code (`PeriodLocked` → `period_locked`, `Conflict` → `conflict`, other domain errors → `invalid`, anything else → `internal_error`); sync results and HTTP answers use these codes.
 
 **Test doubles** (`application/testing/`):
 
@@ -451,7 +451,7 @@ If an automatic booking cannot be booked, e.g. because it falls into a locked pe
 
 | Use case | Effect |
 |----------|--------|
-| `PushChanges` | A batch from a client (new entries, reversals, corrections, account, recurring and budget changes, reconciliations). **Each item is applied on its own** (savepoint per item). The result lists every item as `created`, `duplicate` or `rejected` with a reason (e.g. `period_locked`). |
+| `PushChanges` | A batch from a client (new entries, reversals, corrections, account, recurring and budget changes, reconciliations). Needs the role `editor` for the whole batch; every item belongs to the book of the batch. **Each item is applied on its own** (its own transaction, i.e. the savepoint per item) through the matching use case, in order. The result lists every item as `created` (applied now), `duplicate` (applied before, nothing changed) or `rejected` with an `error_code` (e.g. `period_locked`). New rows with a client id that exists with the same content are `duplicate`, so the same batch sent twice changes nothing; a versioned change sent again has an old version and is a `conflict`. |
 | `PullChanges(book, cursor)` | Everything in the book with `sync_seq > cursor`, the new cursor, and warnings (e.g. skipped automatic bookings) |
 
 ### 7.3 Example use case
