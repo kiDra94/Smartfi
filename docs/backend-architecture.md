@@ -279,6 +279,8 @@ class JournalEntry {
   `deactivate()`, `remove()` (tombstone), `due_dates_until(date)`,
   `mark_executed(date)` (moves `next_due` forward; with `Once` it deactivates)
 - The amount is always **fixed**. Bills whose amount changes are booked manually.
+- The lines use `Posting` and `check_postings` from the ledger, the same rules as journal entries.
+- `change_terms` keeps the position: `next_due` becomes the first due date of the new schedule that is not before the old `next_due`, so no date is booked twice. Every real change (also `mark_executed`) increases `version`.
 
 **`Budget`** (aggregate root, Planning)
 
@@ -286,6 +288,7 @@ class JournalEntry {
   `amount` (> 0), `valid_from`, `valid_to`
 - Invariant: the account must be of type `Expense`. The application layer
   checks this, because it involves another aggregate.
+- Behaviour: `period_range(date)` (the month or year that contains the date), `is_valid_on(date)`, `change(amount, valid_from, valid_to)`, `remove()` (tombstone). An amount ≤ 0 or `valid_to < valid_from` throws `InvalidBudget`.
 
 ### 6.3 Domain services (pure functions, no I/O)
 
@@ -293,7 +296,7 @@ class JournalEntry {
 |---------|---------|
 | `PostingPolicy` | Checks an entry before it is booked: every account exists, belongs to the same book and isn't archived, and the date is after the book's lock date. |
 | `RecurrenceSchedule` | Works out the occurrence dates of a schedule between two dates (handles the "31st = last day" rule and `repeat_every`). |
-| `CardStatement` | For a card and a date: the statement date, the payment date, and the **amount due** from the card's postings up to the statement date. |
+| `CardStatement` | For a card and a date: the statement date, the payment date, and the **amount due** from the card's postings up to the statement date (`latest`). `owed_at_end_of(postings, date)` = minus the sum of the card postings up to and including the date; `amount_due` is that value at the Stichtag, but never below 0. |
 | `CashForecast` | The "Verfügbar" calculation (§7.4). Takes balances, recurring entries, card data and future-dated entries as plain input data, and returns per-account and total results. |
 
 ### 6.4 Domain errors
@@ -307,6 +310,7 @@ All errors inherit from `DomainError : std::runtime_error`:
 - `PeriodLocked`, `LockDateMovesBackward`, `AlreadyReversed`, `CannotReverseReversal`,
   `CorrectionRequiresReversal`, `BudgetRequiresExpenseAccount`
 - `InvalidEmail`, `InvalidDisplayName`, `InvalidDeviceName`
+- `InvalidRecurrence`, `InvalidBudget`, `InvalidForecastRange`
 
 The application layer adds `NotFound`, `Conflict`, `Forbidden` and
 `InvalidCredentials`. The HTTP layer turns these into status codes (§8.4).
@@ -322,7 +326,8 @@ Pure interfaces: only pure virtual functions, listed in `tools/test_exempt.txt`.
 | `JournalEntryRepository` | `find(book_id, id)`, `is_reversed(book_id, id)`, `exists_external_ref(book_id, ref)`, `add(entry) → number` (append only, returns the Belegnummer) |
 | `UserRepository` | `find(id)`, `find_by_email(email)`, `add(user)` |
 | `DeviceRepository` | `find(id)`, `find_by_token_hash(hash)`, `list_for_user(user_id)`, `add(device)`, `save(device)` |
-| `RecurringEntryRepository`, `BudgetRepository` | follow with the planning domain |
+| `RecurringEntryRepository` | `find(book_id, id)`, `list(book_id)` (not deleted), `add(entry)`, `save(entry, expected_version) → bool` (replaces all lines) |
+| `BudgetRepository` | `find(book_id, id)`, `list(book_id)` (not deleted), `add(budget)`, `save(budget, expected_version) → bool` |
 
 ```cpp
 // domain/ledger/journal_entry_repository.hpp
@@ -449,6 +454,8 @@ is still to come has been debited?"*
 
 **Example**
 
+Today is 22.12. The Visa Stichtag (20.12.) has passed, so its bill is known exactly.
+
 ```
   Bank today                                  1,000.00 €
 − Electricity (recurring, in 4 days)            −80.00 €
@@ -498,9 +505,13 @@ is still to come has been debited?"*
 5. `available = balance − Σ(items from 2–4)`. If the result is below 0, a
    `warning: "negative"` is added.
 
-Credit card accounts are also returned with `owed`, `remaining_limit` and
-`next_payment {date, amount, estimated}`. `total_card_debt` is the sum of
-`owed` over all cards.
+Credit card accounts are also returned with `owed`, `remaining_limit` and `next_payment {date, amount, estimated}`. `total_card_debt` is the sum of `owed` over all cards.
+
+- `owed` = minus the sum of all **booked** card postings up to `until`, so purchases booked with a future date are included even when they are paid after the range.
+- `remaining_limit` = limit − `owed`.
+- `next_payment` = the first settlement after today with an amount above 0, even if it is after `until`.
+- Which statements are settled already comes in as `ForecastCard::settled_statements` (the Stichtage of booked entries with `external_ref = card-settlement:{card}:{date}`).
+- Recurring entries with a line on the card (e.g. Netflix) count in the estimate with all their card lines.
 
 **UI requirement (wx app and PWA):** wherever "Available" is shown, a field
 **"Card debt" (Kartenschuld)** with `total_card_debt` must always be visible
@@ -520,8 +531,8 @@ Card debt (open)             842.50 €   ← always visible
     {
       "account_id": "…", "name": "Bank", "balance": "1000.00",
       "upcoming": [
-        { "date": "2026-12-12", "kind": "recurring",       "description": "Electricity", "amount": "-80.00" },
-        { "date": "2026-12-12", "kind": "recurring",       "description": "Rent",        "amount": "-800.00" },
+        { "date": "2026-12-26", "kind": "recurring",       "description": "Electricity", "amount": "-80.00" },
+        { "date": "2026-12-26", "kind": "recurring",       "description": "Rent",        "amount": "-800.00" },
         { "date": "2026-12-28", "kind": "card_settlement", "description": "Visa",        "amount": "-342.50", "estimated": false }
       ],
       "available": "-222.50",
@@ -536,6 +547,8 @@ Card debt (open)             842.50 €   ← always visible
   ]
 }
 ```
+
+**Domain types** (`domain/planning/cash_forecast.hpp`): `ForecastInput` (`today`, `until`, accounts, postings, recurring entries) goes into `CashForecast::calculate`, which returns `ForecastResult` (`until`, one `AccountForecast` per cash/bank/savings account, `total_available`). Upcoming amounts are negative, as in the JSON above, so `available = balance + Σ upcoming`. The flag `negative` becomes `"warning": "negative"` in the response. A recurring entry counts from `max(next_due, today + 1)`, so dates the server has already booked are not counted twice. `until` before today or more than 366 days ahead throws `InvalidForecastRange`.
 
 The calculation itself is the pure domain service `CashForecast`. That means
 it is tested with simple input data and no database. The query
