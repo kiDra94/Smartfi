@@ -148,7 +148,7 @@ and Income accounts are shown with the sign flipped, so a salary appears as
 ## 5. Layers and the dependency rule
 
 ```
-   interface (HTTP, CLI)  ──►  application  ──►  domain
+   api (HTTP, CLI)        ──►  application  ──►  domain
    infrastructure         ──►  application  ──►  domain
 ```
 
@@ -157,7 +157,7 @@ and Income accounts are shown with the sign flipped, so a salary appears as
 | **domain** | Entities, value objects, aggregates, domain services, repository *interfaces*, domain errors | C++ standard library only | wxWidgets, libpqxx, HTTP, nlohmann/json |
 | **application** | Use cases (commands and queries), ports (`UnitOfWork`, `Clock`, `IdGenerator`, `PasswordHasher`, …), DTOs | domain | wxWidgets, libpqxx, HTTP |
 | **infrastructure** | PostgreSQL repositories, migrations, clock, UUID and token generation, Argon2, config, jobs | application, domain, libpqxx, libargon2, OpenSSL | HTTP layer |
-| **interface** | HTTP routes, JSON mapping, auth middleware, error mapping, CLI commands | application | domain internals (it only uses DTOs) |
+| **api** | HTTP routes, JSON mapping, auth middleware, error mapping, CLI commands | application | domain internals (it only uses DTOs) |
 | **composition root** | `main.cpp`: builds the objects and connects them | everything | – |
 
 **Consequence:** `domain` and `application` together form `smartfi_core`. The
@@ -584,7 +584,7 @@ it is tested with simple input data and no database. The query
 
 ---
 
-## 8. Interface layer (HTTP and CLI)
+## 8. API layer (HTTP and CLI)
 
 **Library:** [cpp-httplib](https://github.com/yhirose/cpp-httplib), a single
 header, fetched with CMake `FetchContent`. JSON is handled with
@@ -881,7 +881,7 @@ smartfi/
     │   │   │                migration_runner (+ *_test.cpp)
     │   │   ├── security/    argon2id_password_hasher, openssl_token_service (+ *_test.cpp)
     │   │   └── system/      system_clock, uuid_v7_generator, config, daily_jobs (+ *_test.cpp)
-    │   ├── interface/
+    │   ├── api/
     │   │   ├── http/        router, auth_middleware, error_mapper, json_mapping,
     │   │   │                auth_routes, book_routes, account_routes, entry_routes,
     │   │   │                planning_routes, report_routes, sync_routes (+ *_test.cpp)
