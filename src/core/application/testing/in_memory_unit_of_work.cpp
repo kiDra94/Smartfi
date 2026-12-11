@@ -186,6 +186,21 @@ class Entries : public domain::JournalEntryRepository {
         return number;
     }
 
+    void save_reconciliation(const JournalEntry& entry) override {
+        auto& entries = uow_.working().entries;
+        const auto it = entries.find(entry.id());
+        if (it == entries.end() ||
+            it->second.value.postings().size() != entry.postings().size()) {
+            throw std::logic_error{"reconciliation of an unknown entry"};
+        }
+        JournalEntry stored = it->second.value;
+        for (const auto& posting : entry.postings()) {
+            stored = stored.reconciled(posting.line_no, posting.reconciled_on);
+        }
+        it->second.value = stored;
+        uow_.touched({Table::Entry, entry.id(), entry.id(), entry.book_id()});
+    }
+
   private:
     InMemoryUnitOfWork& uow_;
 };

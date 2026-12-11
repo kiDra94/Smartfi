@@ -14,11 +14,30 @@
 
 namespace smartfi::application {
 
+namespace {
+
+bool same_lines(const std::vector<domain::Posting>& a,
+                const std::vector<domain::Posting>& b) {
+    if (a.size() != b.size()) {
+        return false;
+    }
+    for (std::size_t i = 0; i < a.size(); ++i) {
+        if (a[i].line_no != b[i].line_no ||
+            a[i].account_id != b[i].account_id || a[i].amount != b[i].amount ||
+            a[i].memo != b[i].memo) {
+            return false;
+        }
+    }
+    return true;
+}
+
+}  // namespace
+
 bool same_content(const domain::JournalEntry& a,
                   const domain::JournalEntry& b) {
     return a.id() == b.id() && a.book_id() == b.book_id() &&
            a.date() == b.date() && a.description() == b.description() &&
-           a.source() == b.source() && a.postings() == b.postings() &&
+           a.source() == b.source() && same_lines(a.postings(), b.postings()) &&
            a.reverses() == b.reverses() && a.corrects() == b.corrects() &&
            a.recurring_ref() == b.recurring_ref() &&
            a.external_ref() == b.external_ref();

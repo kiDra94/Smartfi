@@ -27,6 +27,13 @@ class CannotReverseReversal : public DomainError {
     using DomainError::DomainError;
 };
 
+/// The entry has been reversed already; a second Storno is not allowed.
+/// Checked by the application layer, which knows the other entries.
+class AlreadyReversed : public DomainError {
+  public:
+    using DomainError::DomainError;
+};
+
 /// Who created an entry. Spelled like the database enum entry_source.
 enum class EntrySource {
     Manual,
@@ -108,6 +115,10 @@ class JournalEntry {
 
     /// A copy with the external reference set.
     JournalEntry with_external_ref(std::string ref) const;
+
+    /// A copy with reconciled_on of one line set or cleared. Throws
+    /// InvalidLineNumber if the entry has no such line.
+    JournalEntry reconciled(int line_no, std::optional<Date> date) const;
 
   private:
     JournalEntry(Uuid id, Uuid book_id, Date date, std::string description,

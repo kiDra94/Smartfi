@@ -248,14 +248,16 @@ class Money {
   The **same account may appear more than once**, for example lines with
   different VAT rates.
 - **Immutable** once created. No setters. `with_recurring_ref(ref)`, `with_external_ref(ref)` and `numbered(n)` return changed copies for the server jobs and the repository.
-- `make_reversal(new_id, date)` returns an entry with negated postings (same line numbers and memos), the description `"Storno: <original description>"`, source `Manual` and `reverses = id`. A reversal cannot be reversed again (`CannotReverseReversal`).
+- `make_reversal(new_id, date)` returns an entry with negated postings (same line numbers and memos), the description `"Storno: <original description>"`, source `Manual` and `reverses = id`. A reversal cannot be reversed again (`CannotReverseReversal`). A second reversal of the same entry is `AlreadyReversed`; the application layer checks it, because it needs the other entries.
+- `reconciled(line_no, date)` returns a copy with `reconciled_on` of one line set or cleared (`InvalidLineNumber` for an unknown line). This is the only change a stored entry allows.
 - `make_correction(new_id, date, description, postings)` returns the
   replacement entry with `corrects = id`. The use case books it together with
   the reversal.
 
 ```cpp
 // domain/ledger/journal_entry.hpp (sketch)
-struct Posting { int line_no; Uuid account_id; Money amount; std::string memo; };
+struct Posting { int line_no; Uuid account_id; Money amount; std::string memo;
+                 std::optional<Date> reconciled_on; };
 
 class JournalEntry {
   public:
@@ -323,7 +325,7 @@ Pure interfaces: only pure virtual functions, listed in `tools/test_exempt.txt`.
 |---|---|
 | `BookRepository` | `find(id)`, `list_for_user(user_id)`, `add(book, owner_id)` (also the owner membership), `save(book)`, `role_of(book_id, user_id) → optional MemberRole` |
 | `AccountRepository` | `find(book_id, id)`, `list(book_id)`, `add(account)`, `save(account, expected_version) → bool` (false if the stored version changed: optimistic locking) |
-| `JournalEntryRepository` | `find(book_id, id)`, `is_reversed(book_id, id)`, `exists_external_ref(book_id, ref)`, `add(entry) → number` (append only, returns the Belegnummer) |
+| `JournalEntryRepository` | `find(book_id, id)`, `is_reversed(book_id, id)`, `exists_external_ref(book_id, ref)`, `add(entry) → number` (append only, returns the Belegnummer), `save_reconciliation(entry)` (only `reconciled_on`, bumps the entry's `sync_seq`) |
 | `UserRepository` | `find(id)`, `find_by_email(email)`, `add(user)` |
 | `DeviceRepository` | `find(id)`, `find_by_token_hash(hash)`, `list_for_user(user_id)`, `add(device)`, `save(device)` |
 | `RecurringEntryRepository` | `find(book_id, id)`, `list(book_id)` (not deleted), `add(entry)`, `save(entry, expected_version) → bool` (replaces all lines) |
@@ -416,9 +418,9 @@ Account rules that need other accounts (`application/ledger/account_support`):
 - The parent is an active account of the same book and type, and not the account itself or one of its children (`InvalidParentAccount`).
 - The settlement account of a credit card is an active `Asset` of the same book (`InvalidCreditCardTerms`).
 | `BookEntry` | id (client UUID), date, description, postings | Checks with `PostingPolicy` and stores the entry; the server assigns the Belegnummer. **Idempotent:** if the same id already exists with identical content (date, description, source, references and postings incl. memos), it returns the stored Belegnummer with `created = false`; with different content it raises `Conflict`. Needs the role `editor`; a failed entry uses no Belegnummer. |
-| `ReverseEntry` | entry id, new id, date | Storno |
-| `CorrectEntry` | entry id, new ids, new entry data | Reversal + replacement (`corrects_id`) in **one** transaction |
-| `ReconcilePosting` | entry id, line no, date or null | Sets `reconciled_on`, the only allowed change to a stored entry |
+| `ReverseEntry` | entry id, new id, date | Storno. A second reversal of the same entry is `AlreadyReversed`; the same reversal sent again returns it with `created = false`. |
+| `CorrectEntry` | entry id, reversal id, correction id, date, description, postings | Reversal + replacement (`corrects_id`) in **one** transaction: if one of them is invalid, neither is stored. An entry that is reversed already is `AlreadyReversed`. |
+| `ReconcilePosting` | entry id, line no, date or null | Sets `reconciled_on`, the only allowed change to a stored entry. Allowed in a locked period too, since no amount changes. The same date again changes nothing. |
 
 **Planning**
 
