@@ -310,7 +310,7 @@ All errors inherit from `DomainError : std::runtime_error`:
 - `PeriodLocked`, `LockDateMovesBackward`, `AlreadyReversed`, `CannotReverseReversal`,
   `CorrectionRequiresReversal`, `BudgetRequiresExpenseAccount`
 - `InvalidEmail`, `InvalidDisplayName`, `InvalidDeviceName`
-- `InvalidRecurrence`, `InvalidBudget`
+- `InvalidRecurrence`, `InvalidBudget`, `InvalidForecastRange`
 
 The application layer adds `NotFound`, `Conflict`, `Forbidden` and
 `InvalidCredentials`. The HTTP layer turns these into status codes (§8.4).
@@ -540,6 +540,8 @@ Card debt (open)             842.50 €   ← always visible
   ]
 }
 ```
+
+**Domain types** (`domain/planning/cash_forecast.hpp`): `ForecastInput` (`today`, `until`, accounts, postings, recurring entries) goes into `CashForecast::calculate`, which returns `ForecastResult` (`until`, one `AccountForecast` per cash/bank/savings account, `total_available`). Upcoming amounts are negative, as in the JSON above, so `available = balance + Σ upcoming`. The flag `negative` becomes `"warning": "negative"` in the response. A recurring entry counts from `max(next_due, today + 1)`, so dates the server has already booked are not counted twice. `until` before today or more than 366 days ahead throws `InvalidForecastRange`.
 
 The calculation itself is the pure domain service `CashForecast`. That means
 it is tested with simple input data and no database. The query
