@@ -71,6 +71,14 @@ class Books : public domain::BookRepository {
         uow_.touched({Table::Book, book.id(), book.id(), book.id()});
     }
 
+    std::vector<Book> list_all() override {
+        std::vector<Book> result;
+        for (const auto& [id, row] : uow_.working().books) {
+            result.push_back(row.book);
+        }
+        return result;
+    }
+
     std::optional<MemberRole> role_of(const Uuid& book_id,
                                       const Uuid& user_id) override {
         const auto& members = uow_.working().members;
@@ -301,6 +309,33 @@ class Budgets : public domain::BudgetRepository {
     Versioned<Budget, Table::Budget> rows_;
 };
 
+class Warnings : public JobWarningRepository {
+  public:
+    explicit Warnings(InMemoryUnitOfWork& uow) : uow_{uow} {}
+
+    void add(const JobWarning& warning) override {
+        if (!uow_.working()
+                 .warnings.emplace(warning.id, Row<JobWarning>{warning})
+                 .second) {
+            throw std::logic_error{"duplicate warning id"};
+        }
+        uow_.touched({Table::Warning, warning.id, warning.id, warning.book_id});
+    }
+
+    std::vector<JobWarning> list(const Uuid& book_id) override {
+        std::vector<JobWarning> result;
+        for (const auto& [id, row] : uow_.working().warnings) {
+            if (row.value.book_id == book_id) {
+                result.push_back(row.value);
+            }
+        }
+        return result;
+    }
+
+  private:
+    InMemoryUnitOfWork& uow_;
+};
+
 class Users : public domain::UserRepository {
   public:
     explicit Users(InMemoryUnitOfWork& uow) : uow_{uow} {}
@@ -392,7 +427,8 @@ struct InMemoryUnitOfWork::Repositories {
           recurring_entries{uow},
           budgets{uow},
           users{uow},
-          devices{uow} {}
+          devices{uow},
+          warnings{uow} {}
 
     Books books;
     Accounts accounts;
@@ -401,6 +437,7 @@ struct InMemoryUnitOfWork::Repositories {
     Budgets budgets;
     Users users;
     Devices devices;
+    Warnings warnings;
 };
 
 InMemoryUnitOfWork::InMemoryUnitOfWork(InMemoryDatabase& database)
@@ -430,6 +467,9 @@ domain::UserRepository& InMemoryUnitOfWork::users() {
 }
 domain::DeviceRepository& InMemoryUnitOfWork::devices() {
     return repositories_->devices;
+}
+JobWarningRepository& InMemoryUnitOfWork::warnings() {
+    return repositories_->warnings;
 }
 
 void InMemoryUnitOfWork::commit() {
@@ -468,6 +508,9 @@ void InMemoryUnitOfWork::commit() {
                 break;
             case Table::Budget:
                 working_.budgets.at(change.id).sync_seq = seq;
+                break;
+            case Table::Warning:
+                working_.warnings.at(change.id).sync_seq = seq;
                 break;
         }
     }

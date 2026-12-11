@@ -442,6 +442,23 @@ Ref: budgets.(book_id, account_id) > accounts.(book_id, id)
 
 // ─────────────────────────────── Groups ───────────────────────────────
 
+Table job_warnings {
+  id         uuid        [pk]
+  book_id    uuid        [not null, ref: > books.id]
+  code       text        [not null, note: 'recurring_entry_skipped | card_settlement_skipped']
+  subject_id uuid        [not null, note: 'the recurring entry or the credit card account']
+  date       date        [not null, note: 'the due date or payment date that was not booked']
+  message    text        [not null, note: 'the reason, e.g. the period is locked']
+  created_at timestamptz [not null, default: `now()`]
+  sync_seq   bigint      [not null]
+
+  indexes {
+    (book_id, sync_seq)
+  }
+
+  Note: 'Written only by the server jobs; sent to the clients with PullChanges.'
+}
+
 TableGroup identity {
   users
   books
@@ -467,4 +484,5 @@ TableGroup planning {
   recurring_entries
   recurring_entry_lines
   budgets
+  job_warnings
 }

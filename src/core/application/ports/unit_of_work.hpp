@@ -9,6 +9,7 @@
 
 #include <memory>
 
+#include "application/ports/job_warnings.hpp"
 #include "domain/identity/book_repository.hpp"
 #include "domain/identity/device_repository.hpp"
 #include "domain/identity/user_repository.hpp"
@@ -33,6 +34,7 @@ class UnitOfWork {
     virtual domain::BudgetRepository& budgets() = 0;
     virtual domain::UserRepository& users() = 0;
     virtual domain::DeviceRepository& devices() = 0;
+    virtual JobWarningRepository& warnings() = 0;
 
     virtual void commit() = 0;
 };
