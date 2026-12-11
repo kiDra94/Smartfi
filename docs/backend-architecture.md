@@ -230,6 +230,7 @@ class Money {
 - `statement_day: DayOfMonth`, `payment_day: DayOfMonth`,
   `settlement_account: Uuid` (must be an `Asset`), `limit: Money` (> 0)
 - `statement_date_on_or_before(date)` returns the latest Stichtag.
+- `statement_date_after(statement_date, months = 1)` returns the Stichtag one (or more) months later; the day is clamped in short months, so a Stichtag on the 31st stays on the 31st where the month has one.
 - `payment_date_for(statement_date)` returns the first `payment_day` strictly
   after the statement date. This also works when the payment is in the
   following month, e.g. Stichtag on the 28th and Abbuchung on the 5th.
@@ -325,7 +326,7 @@ Pure interfaces: only pure virtual functions, listed in `tools/test_exempt.txt`.
 |---|---|
 | `BookRepository` | `find(id)`, `list_for_user(user_id)`, `list_all()` (for the server jobs), `add(book, owner_id)` (also the owner membership), `save(book)`, `role_of(book_id, user_id) → optional MemberRole` |
 | `AccountRepository` | `find(book_id, id)`, `list(book_id)`, `add(account)`, `save(account, expected_version) → bool` (false if the stored version changed: optimistic locking) |
-| `JournalEntryRepository` | `find(book_id, id)`, `is_reversed(book_id, id)`, `exists_external_ref(book_id, ref)`, `add(entry) → number` (append only, returns the Belegnummer), `save_reconciliation(entry)` (only `reconciled_on`, bumps the entry's `sync_seq`) |
+| `JournalEntryRepository` | `find(book_id, id)`, `is_reversed(book_id, id)`, `exists_external_ref(book_id, ref)`, `add(entry) → number` (append only, returns the Belegnummer), `save_reconciliation(entry)` (only `reconciled_on`, bumps the entry's `sync_seq`), `list_for_account(book_id, account_id)` (entries with a posting on the account, oldest first) |
 | `UserRepository` | `find(id)`, `find_by_email(email)`, `add(user)` |
 | `DeviceRepository` | `find(id)`, `find_by_token_hash(hash)`, `list_for_user(user_id)`, `add(device)`, `save(device)` |
 | `RecurringEntryRepository` | `find(book_id, id)`, `list(book_id)` (not deleted), `add(entry)`, `save(entry, expected_version) → bool` (replaces all lines) |
@@ -429,7 +430,7 @@ Account rules that need other accounts (`application/ledger/account_support`):
 |----------|--------|
 | `CreateRecurringEntry`, `ChangeRecurringEntry`, `ActivateRecurringEntry`, `DeactivateRecurringEntry`, `RemoveRecurringEntry` | Manage the order (a change replaces all lines). Need the role `editor`. All accounts of the lines must be active accounts of the book (`UnknownAccount`, `AccountArchived`), also when an order is activated again. Every change except create needs the `version` the client has seen (old version → `Conflict`). A removed order is `NotFound` for every later call; its tombstone stays for sync. |
 | `RunDueRecurringEntries` | Takes `Clock::today()` and the schedule, books one entry per due date (`source = recurring`) and calls `mark_executed`. If the server was down, it catches up on the missed dates. The unique key (`recurring_entry_id`, `recurring_date`) makes a second run harmless. **Server only.** |
-| `RunDueCardSettlements` | For each credit card whose payment date has been reached: amount due = what was owed at the end of the Stichtag. If it's > 0, it books card `+amount`, settlement account `−amount` (`source = card_settlement`, `external_ref = card-settlement:{card}:{statement_date}`). Idempotent through `external_ref`. **Server only.** |
+| `RunDueCardSettlements` | For each credit card whose payment date has been reached: amount due = what was owed at the end of the Stichtag. If it's > 0, it books card `+amount`, settlement account `−amount` (`source = card_settlement`, `external_ref = card-settlement:{card}:{statement_date}`). Idempotent through `external_ref`. **Server only.** The entry is dated on the payment day, described as `<card> statement <Stichtag>`. Missed payment days are caught up, at most one year back, oldest first, so each later bill already counts the earlier settlement. A settlement that cannot be booked becomes a `JobWarning` (`card_settlement_skipped`) once. |
 | `SetBudget`, `RemoveBudget` | Need the role `editor`. `SetBudget` creates the budget for a new client id and changes it for a known one (then with `version`; account and period cannot change). The account must be an active `Expense` account of the book (`BudgetRequiresExpenseAccount`). Overlapping validity of two budgets with the same account and period is a `Conflict`. `RemoveBudget` sets the tombstone. |
 
 If an automatic booking cannot be booked, e.g. because it falls into a locked period (the server was down for a long time) or an account was archived, it is not booked. Instead the job stores a `JobWarning` (`id`, `book_id`, `code` such as `recurring_entry_skipped`, `subject_id` of the order or card, the `date` that was skipped, `message`) in the table `job_warnings`. It gets a `sync_seq` like every other row, so `PullChanges` reports it to the clients. The order still moves on to its next date, so the other dates are booked and the warning is not repeated.
