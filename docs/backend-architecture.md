@@ -148,7 +148,7 @@ and Income accounts are shown with the sign flipped, so a salary appears as
 ## 5. Layers and the dependency rule
 
 ```
-   interface (HTTP, CLI)  ──►  application  ──►  domain
+   api (HTTP, CLI)        ──►  application  ──►  domain
    infrastructure         ──►  application  ──►  domain
 ```
 
@@ -157,7 +157,7 @@ and Income accounts are shown with the sign flipped, so a salary appears as
 | **domain** | Entities, value objects, aggregates, domain services, repository *interfaces*, domain errors | C++ standard library only | wxWidgets, libpqxx, HTTP, nlohmann/json |
 | **application** | Use cases (commands and queries), ports (`UnitOfWork`, `Clock`, `IdGenerator`, `PasswordHasher`, …), DTOs | domain | wxWidgets, libpqxx, HTTP |
 | **infrastructure** | PostgreSQL repositories, migrations, clock, UUID and token generation, Argon2, config, jobs | application, domain, libpqxx, libargon2, OpenSSL | HTTP layer |
-| **interface** | HTTP routes, JSON mapping, auth middleware, error mapping, CLI commands | application | domain internals (it only uses DTOs) |
+| **api** | HTTP routes, JSON mapping, auth middleware, error mapping, CLI commands | application | domain internals (it only uses DTOs) |
 | **composition root** | `main.cpp`: builds the objects and connects them | everything | – |
 
 **Consequence:** `domain` and `application` together form `smartfi_core`. The
@@ -584,7 +584,7 @@ it is tested with simple input data and no database. The query
 
 ---
 
-## 8. Interface layer (HTTP and CLI)
+## 8. API layer (HTTP and CLI)
 
 **Library:** [cpp-httplib](https://github.com/yhirose/cpp-httplib), a single
 header, fetched with CMake `FetchContent`. JSON is handled with
@@ -845,36 +845,43 @@ smartfi/
 └── src/
     ├── core/                                 ← library smartfi_core (no wx, no pqxx, no http)
     │   ├── domain/
-    │   │   ├── shared/      money, uuid, date, day_of_month, domain_error (+ *_test.cpp)
+    │   │   ├── shared/      money, uuid, date, day_of_month, account_name,
+    │   │   │                domain_error (+ *_test.cpp)
     │   │   ├── identity/    book, user, device, member_role,
     │   │   │                book_repository, user_repository, device_repository (+ *_test.cpp)
     │   │   ├── ledger/      account, account_type, account_subtype, credit_card_terms,
-    │   │   │                journal_entry, posting_policy,
+    │   │   │                posting, journal_entry, posting_policy,
     │   │   │                account_repository, journal_entry_repository (+ *_test.cpp)
     │   │   └── planning/    recurring_entry, recurrence_schedule, card_statement,
     │   │                    cash_forecast, budget,
     │   │                    recurring_entry_repository, budget_repository (+ *_test.cpp)
     │   └── application/
+    │       ├── errors, authorization (+ *_test.cpp)
     │       ├── ports/       unit_of_work, clock, id_generator, password_hasher,
     │       │                token_service, reporting_queries
-    │       ├── identity/    create_user, login, list_devices, revoke_device,
-    │       │                create_book, rename_book, set_lock_date (+ *_test.cpp)
+    │       ├── identity/    create_user, login, authenticate_token,
+    │       │                list_devices, revoke_device (+ *_test.cpp)
+    │       ├── books/       create_book, list_books, rename_book, set_lock_date,
+    │       │                chart_template, book_lookup (+ *_test.cpp)
     │       ├── ledger/      open_account, update_account, archive_account, book_entry,
-    │       │                reverse_entry, correct_entry, reconcile_posting (+ *_test.cpp)
+    │       │                reverse_entry, correct_entry, reconcile_posting,
+    │       │                account_support, entry_lookup (+ *_test.cpp)
     │       ├── planning/    create_recurring_entry, change_recurring_entry, …,
     │       │                run_due_recurring_entries, run_due_card_settlements,
     │       │                set_budget, remove_budget (+ *_test.cpp)
     │       ├── reporting/   get_account_balances, list_entries, monthly_report,
     │       │                budget_status, get_cash_forecast (+ *_test.cpp)
     │       ├── sync/        push_changes, pull_changes (+ *_test.cpp)
-    │       └── testing/     in_memory_unit_of_work, fixed_clock, sequential_id_generator, …
+    │       └── testing/     in_memory_unit_of_work, fixed_clock, sequential_id_generator,
+    │                        plain_text_password_hasher, predictable_token_service,
+    │                        test_context, test_book, test_entries (fixtures for the tests)
     ├── server/                               ← executable smartfi_server
     │   ├── infrastructure/
     │   │   ├── postgres/    pg_unit_of_work, pg_*_repository, pg_reporting_queries,
     │   │   │                migration_runner (+ *_test.cpp)
     │   │   ├── security/    argon2id_password_hasher, openssl_token_service (+ *_test.cpp)
     │   │   └── system/      system_clock, uuid_v7_generator, config, daily_jobs (+ *_test.cpp)
-    │   ├── interface/
+    │   ├── api/
     │   │   ├── http/        router, auth_middleware, error_mapper, json_mapping,
     │   │   │                auth_routes, book_routes, account_routes, entry_routes,
     │   │   │                planning_routes, report_routes, sync_routes (+ *_test.cpp)
