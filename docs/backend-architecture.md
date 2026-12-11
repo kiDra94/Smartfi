@@ -387,7 +387,8 @@ Each use case is one class with one `execute()` method, in one file with one tes
 |----------|--------|
 | `CreateUser` | Only from the server CLI. Hashes the password with Argon2id. An email that is already used (in any upper / lower case) is a `Conflict`. |
 | `Login` | Checks email and password, creates a `Device` and returns the token **once**. The server only stores the hash. A wrong password and an unknown email give the same `InvalidCredentials`. |
-| `ListDevices`, `RevokeDevice` | Shows devices and revokes them. A revoked token is rejected at once. |
+| `AuthenticateToken` | Runs before every request: finds the device by the hash of the token and returns user and device. An unknown or revoked token is `InvalidCredentials`. |
+| `ListDevices`, `RevokeDevice` | Shows the user's own devices and revokes one of them; a device of another user is `Forbidden`, an unknown one `NotFound`. A revoked token is rejected at once. |
 | `CreateBook` | Creates the book, the owner membership and a default chart of accounts for the `personal` template (Bank, Wallet, `Equity:Opening Balances`, common expense and income accounts). |
 | `RenameBook`, `SetLockDate` | `SetLockDate` only moves forward. |
 
