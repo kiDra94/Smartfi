@@ -304,7 +304,7 @@ All errors inherit from `DomainError : std::runtime_error`:
 - `AccountArchived`, `AccountFromOtherBook`, `SubtypeNotAllowedForType`, `UnknownAccountType`, `UnknownAccountSubtype`, `AccountCannotBeItsOwnParent`
 - `InvalidCreditCardTerms`, `InvalidMoney`, `MoneyOverflow`, `InvalidUuid`, `InvalidDate`,
   `InvalidDayOfMonth`, `InvalidAccountName`
-- `PeriodLocked`, `AlreadyReversed`, `CannotReverseReversal`,
+- `PeriodLocked`, `LockDateMovesBackward`, `AlreadyReversed`, `CannotReverseReversal`,
   `CorrectionRequiresReversal`, `BudgetRequiresExpenseAccount`
 
 The application layer adds `NotFound`, `Conflict`, `Forbidden` and
