@@ -41,6 +41,10 @@ class FakeJournalEntryRepository : public JournalEntryRepository {
     }
     std::int64_t add(const JournalEntry&) override { return 1; }
     void save_reconciliation(const JournalEntry&) override {}
+    std::vector<JournalEntry> list_for_account(const Uuid&,
+                                               const Uuid&) override {
+        return {};
+    }
 };
 
 Uuid test_uuid(int n) {

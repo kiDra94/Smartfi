@@ -7,6 +7,7 @@
 
 #include "application/testing/in_memory_unit_of_work.hpp"
 
+#include <algorithm>
 #include <stdexcept>
 #include <string>
 
@@ -192,6 +193,27 @@ class Entries : public domain::JournalEntryRepository {
         ++book->second.next_entry_number;
         uow_.touched({Table::Entry, entry.id(), entry.id(), entry.book_id()});
         return number;
+    }
+
+    std::vector<JournalEntry> list_for_account(
+        const Uuid& book_id, const Uuid& account_id) override {
+        std::vector<JournalEntry> result;
+        for (const auto& [id, row] : uow_.working().entries) {
+            const auto& postings = row.value.postings();
+            if (row.value.book_id() == book_id &&
+                std::any_of(postings.begin(), postings.end(),
+                            [&](const domain::Posting& posting) {
+                                return posting.account_id == account_id;
+                            })) {
+                result.push_back(row.value);
+            }
+        }
+        std::sort(result.begin(), result.end(),
+                  [](const JournalEntry& a, const JournalEntry& b) {
+                      return a.date() != b.date() ? a.date() < b.date()
+                                                  : a.number() < b.number();
+                  });
+        return result;
     }
 
     void save_reconciliation(const JournalEntry& entry) override {

@@ -70,4 +70,10 @@ Date CreditCardTerms::payment_date_for(Date statement_date) const {
     return payment_day_.in(next.year(), next.month());
 }
 
+Date CreditCardTerms::statement_date_after(Date statement_date,
+                                           int months) const {
+    const Date month = first_of_month(statement_date, months);
+    return statement_day_.in(month.year(), month.month());
+}
+
 }  // namespace smartfi::domain

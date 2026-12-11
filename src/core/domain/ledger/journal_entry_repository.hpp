@@ -10,6 +10,7 @@
 #include <cstdint>
 #include <optional>
 #include <string_view>
+#include <vector>
 
 #include "domain/ledger/journal_entry.hpp"
 #include "domain/shared/uuid.hpp"
@@ -34,6 +35,11 @@ class JournalEntryRepository {
 
     /// Stores the entry and returns the Belegnummer it got (gapless per book).
     virtual std::int64_t add(const JournalEntry& entry) = 0;
+
+    /// Every entry of the book with at least one posting on the account,
+    /// oldest first.
+    virtual std::vector<JournalEntry> list_for_account(
+        const Uuid& book_id, const Uuid& account_id) = 0;
 
     /// Stores reconciled_on of all lines of a stored entry; nothing else of
     /// an entry can change. Bumps the entry's sync_seq.

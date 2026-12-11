@@ -268,3 +268,25 @@ TEST_CASE("InMemoryUnitOfWork: users and devices", "[application]") {
     uow.devices().save(phone);
     REQUIRE(uow.devices().find(id(40))->is_revoked());
 }
+
+TEST_CASE("InMemoryUnitOfWork: entries of one account, oldest first",
+          "[application]") {
+    InMemoryDatabase database = two_books();
+    InMemoryUnitOfWork uow{database};
+    uow.entries().add(
+        JournalEntry::create(id(101), kBook, Date::parse("2026-12-09"), "Later",
+                             {{1, kFood, Money::parse("1"), ""},
+                              {2, kBank, Money::parse("-1"), ""}}));
+    uow.entries().add(groceries(id(100)));
+    uow.entries().add(JournalEntry::create(
+        id(102), kBook, Date::parse("2026-12-01"), "Only bank",
+        {{1, kBank, Money::parse("1"), ""},
+         {2, kBank, Money::parse("-1"), ""}}));
+
+    const auto food = uow.entries().list_for_account(kBook, kFood);
+    REQUIRE(food.size() == 2);
+    REQUIRE(food[0].id() == id(100));
+    REQUIRE(food[1].id() == id(101));
+    REQUIRE(uow.entries().list_for_account(kBook, kBank).size() == 3);
+    REQUIRE(uow.entries().list_for_account(kOtherBook, kFood).empty());
+}
