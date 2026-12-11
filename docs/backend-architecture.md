@@ -370,7 +370,7 @@ used for logging and, later, notifications ("Miete wurde gebucht").
 | `IdGenerator` | `next()` → `Uuid` | `UuidV7Generator` | `SequentialIdGenerator` |
 | `PasswordHasher` | `hash(password)`, `verify(password, hash)` | `Argon2idPasswordHasher` (libargon2) | `PlainTextPasswordHasher` |
 | `TokenService` | `new_token()` → random 32 bytes (base64url), `hash(token)` → SHA-256 | `OpenSslTokenService` | `PredictableTokenService` |
-| `ReportingQueries` | Read models, outside a `UnitOfWork`: `sums(book, from, to)` (raw sum per account), `list_entries(book, filter)` (page + total); more read models follow with the reports | `PgReportingQueries` (SQL) | `InMemoryReportingQueries` |
+| `ReportingQueries` | Read models, outside a `UnitOfWork`: `sums(book, from, to)` (raw sum per account), `list_entries(book, filter)` (page + total), `postings_of(book, accounts)` (postings with date, description and `external_ref`, also future-dated ones) | `PgReportingQueries` (SQL) | `InMemoryReportingQueries` |
 
 **Roles.** `MemberRole` is `viewer < editor < accountant < owner`; each role may do everything the roles before it may do. Every use case on a book starts with `require_role(uow, user, book_id, role)`, which throws `Forbidden` if the user is not a member or the role is too low. A book that does not exist is `Forbidden` too, so nobody learns which book ids exist.
 
@@ -445,7 +445,7 @@ If an automatic booking cannot be booked, e.g. because it falls into a locked pe
 | `ListEntries(filter)` | Entries filtered by date range, account and text (description or memo, case ignored), newest first (date, then Belegnummer). `limit` 1–200 (default 50), `offset`, and the `total` without paging. Role `viewer`. |
 | `MonthlyReport(year, month)` | Income and expense per account (with the display sign, sorted by name), their totals, net result = income − expense, and the change per asset account. Role `viewer`. |
 | `BudgetStatus(year, month)` | For each budget whose validity overlaps the month: limit, amount spent in its month (or year for a yearly budget) on the account **and all accounts below it**, remaining, and the percentage in integer math (`spent × 100 / limit`, rounded toward 0, can be above 100). Highest limit first. Role `viewer`. |
-| `GetCashForecast(until)` | The "Verfügbar" values (§7.4) |
+| `GetCashForecast(until)` | The "Verfügbar" values (§7.4). `until` defaults to today + 30 days, must be after today and at most 366 days ahead (`InvalidForecastRange`). Collects the active cash, bank and savings accounts, the credit cards, their postings, the recurring entries, and the Stichtage already settled (from `external_ref`). Role `viewer`. |
 
 **Sync**
 

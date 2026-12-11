@@ -47,10 +47,13 @@ bool warned_before(UnitOfWork& uow, const domain::Uuid& book_id,
 
 }  // namespace
 
+std::string card_settlement_prefix(const domain::Uuid& card_id) {
+    return "card-settlement:" + card_id.to_string() + ":";
+}
+
 std::string card_settlement_ref(const domain::Uuid& card_id,
                                 domain::Date statement_date) {
-    return "card-settlement:" + card_id.to_string() + ":" +
-           statement_date.to_string();
+    return card_settlement_prefix(card_id) + statement_date.to_string();
 }
 
 RunDueCardSettlementsResult RunDueCardSettlements::execute() {

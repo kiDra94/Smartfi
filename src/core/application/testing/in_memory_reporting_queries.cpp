@@ -104,4 +104,28 @@ EntryPage InMemoryReportingQueries::list_entries(const domain::Uuid& book_id,
     return page;
 }
 
+std::vector<PostingRow> InMemoryReportingQueries::postings_of(
+    const domain::Uuid& book_id, const std::vector<domain::Uuid>& account_ids) {
+    std::vector<PostingRow> result;
+    for (const auto& [id, row] : database_.state().entries) {
+        const domain::JournalEntry& entry = row.value;
+        if (entry.book_id() != book_id) {
+            continue;
+        }
+        for (const auto& posting : entry.postings()) {
+            if (std::find(account_ids.begin(), account_ids.end(),
+                          posting.account_id) != account_ids.end()) {
+                result.push_back({entry.id(), posting.account_id, entry.date(),
+                                  posting.amount, entry.description(),
+                                  entry.external_ref()});
+            }
+        }
+    }
+    std::stable_sort(result.begin(), result.end(),
+                     [](const PostingRow& a, const PostingRow& b) {
+                         return a.date < b.date;
+                     });
+    return result;
+}
+
 }  // namespace smartfi::application::testing
