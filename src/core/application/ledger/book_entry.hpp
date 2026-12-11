@@ -34,7 +34,7 @@ struct BookEntryResult {
 };
 
 /// Whether two entries have the same date, description, source, references
-/// and postings; the Belegnummer is ignored.
+/// and postings; the Belegnummer and reconciled_on are ignored.
 bool same_content(const domain::JournalEntry& a, const domain::JournalEntry& b);
 
 /// Needs the role editor. Checks the entry with PostingPolicy and stores it;

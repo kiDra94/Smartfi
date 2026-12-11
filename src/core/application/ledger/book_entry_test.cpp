@@ -145,6 +145,7 @@ TEST_CASE("same_content: ignores only the Belegnummer", "[application]") {
         JournalEntry::create(command.id, command.book_id, command.date,
                              command.description, command.postings);
     REQUIRE(same_content(entry, entry.numbered(5)));
+    REQUIRE(same_content(entry, entry.reconciled(1, command.date)));
     REQUIRE_FALSE(same_content(entry, entry.with_external_ref("x")));
     REQUIRE_FALSE(
         same_content(entry, entry.make_reversal(command.id, command.date)));
