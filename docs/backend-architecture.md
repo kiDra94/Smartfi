@@ -307,6 +307,7 @@ All errors inherit from `DomainError : std::runtime_error`:
 - `PeriodLocked`, `LockDateMovesBackward`, `AlreadyReversed`, `CannotReverseReversal`,
   `CorrectionRequiresReversal`, `BudgetRequiresExpenseAccount`
 - `InvalidEmail`, `InvalidDisplayName`, `InvalidDeviceName`
+- `InvalidRecurrence`
 
 The application layer adds `NotFound`, `Conflict`, `Forbidden` and
 `InvalidCredentials`. The HTTP layer turns these into status codes (§8.4).
