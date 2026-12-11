@@ -429,7 +429,7 @@ Account rules that need other accounts (`application/ledger/account_support`):
 | `CreateRecurringEntry`, `ChangeRecurringEntry`, `ActivateRecurringEntry`, `DeactivateRecurringEntry`, `RemoveRecurringEntry` | Manage the order (a change replaces all lines) |
 | `RunDueRecurringEntries` | Takes `Clock::today()` and the schedule, books one entry per due date (`source = recurring`) and calls `mark_executed`. If the server was down, it catches up on the missed dates. The unique key (`recurring_entry_id`, `recurring_date`) makes a second run harmless. **Server only.** |
 | `RunDueCardSettlements` | For each credit card whose payment date has been reached: amount due = what was owed at the end of the Stichtag. If it's > 0, it books card `+amount`, settlement account `−amount` (`source = card_settlement`, `external_ref = card-settlement:{card}:{statement_date}`). Idempotent through `external_ref`. **Server only.** |
-| `SetBudget`, `RemoveBudget` | – |
+| `SetBudget`, `RemoveBudget` | Need the role `editor`. `SetBudget` creates the budget for a new client id and changes it for a known one (then with `version`; account and period cannot change). The account must be an active `Expense` account of the book (`BudgetRequiresExpenseAccount`). Overlapping validity of two budgets with the same account and period is a `Conflict`. `RemoveBudget` sets the tombstone. |
 
 If an automatic booking falls into a locked period (e.g. the server was down
 for a long time), it is not booked. Instead it is logged and reported to the
