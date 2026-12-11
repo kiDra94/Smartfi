@@ -65,6 +65,29 @@ JournalEntry::JournalEntry(Uuid id, Uuid book_id, Date date,
       postings_{std::move(postings)},
       source_{source} {}
 
+JournalEntry JournalEntry::make_reversal(Uuid new_id, Date date) const {
+    if (reverses_) {
+        throw CannotReverseReversal{"a reversal cannot be reversed again"};
+    }
+    std::vector<Posting> negated = postings_;
+    for (Posting& posting : negated) {
+        posting.amount = -posting.amount;
+    }
+    JournalEntry reversal = create(
+        new_id, book_id_, date, "Storno: " + description_, std::move(negated));
+    reversal.reverses_ = id_;
+    return reversal;
+}
+
+JournalEntry JournalEntry::make_correction(
+    Uuid new_id, Date date, std::string description,
+    std::vector<Posting> postings) const {
+    JournalEntry correction = create(
+        new_id, book_id_, date, std::move(description), std::move(postings));
+    correction.corrects_ = id_;
+    return correction;
+}
+
 Uuid JournalEntry::id() const noexcept {
     return id_;
 }
@@ -85,6 +108,12 @@ const std::vector<Posting>& JournalEntry::postings() const noexcept {
 }
 EntrySource JournalEntry::source() const noexcept {
     return source_;
+}
+const std::optional<Uuid>& JournalEntry::reverses() const noexcept {
+    return reverses_;
+}
+const std::optional<Uuid>& JournalEntry::corrects() const noexcept {
+    return corrects_;
 }
 
 }  // namespace smartfi::domain

@@ -248,8 +248,7 @@ class Money {
   The **same account may appear more than once**, for example lines with
   different VAT rates.
 - **Immutable** once created. No setters.
-- `make_reversal(new_id, date)` returns an entry with negated postings and
-  `reverses = id`.
+- `make_reversal(new_id, date)` returns an entry with negated postings (same line numbers and memos), the description `"Storno: <original description>"`, source `Manual` and `reverses = id`. A reversal cannot be reversed again (`CannotReverseReversal`).
 - `make_correction(new_id, date, description, postings)` returns the
   replacement entry with `corrects = id`. The use case books it together with
   the reversal.
