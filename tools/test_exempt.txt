@@ -1,3 +1,8 @@
 # Files that need no name_test.cpp: pure interfaces only (headers with nothing
 # but pure virtual functions). One path per line, relative to the repository
-# root, e.g. src/core/application/ports/clock.hpp
+# root. Each interface is compiled by a fake in the test of its entity.
+src/core/domain/identity/book_repository.hpp
+src/core/domain/identity/device_repository.hpp
+src/core/domain/identity/user_repository.hpp
+src/core/domain/ledger/account_repository.hpp
+src/core/domain/ledger/journal_entry_repository.hpp

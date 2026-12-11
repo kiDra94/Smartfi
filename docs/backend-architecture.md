@@ -306,24 +306,40 @@ All errors inherit from `DomainError : std::runtime_error`:
   `InvalidDayOfMonth`, `InvalidAccountName`
 - `PeriodLocked`, `LockDateMovesBackward`, `AlreadyReversed`, `CannotReverseReversal`,
   `CorrectionRequiresReversal`, `BudgetRequiresExpenseAccount`
+- `InvalidEmail`, `InvalidDisplayName`, `InvalidDeviceName`
 
 The application layer adds `NotFound`, `Conflict`, `Forbidden` and
 `InvalidCredentials`. The HTTP layer turns these into status codes (§8.4).
 
 ### 6.5 Repository interfaces (in the domain layer)
 
+Pure interfaces: only pure virtual functions, listed in `tools/test_exempt.txt`. The test of each entity holds a small fake that implements the interface, so every header is compiled.
+
+| Interface | Functions |
+|---|---|
+| `BookRepository` | `find(id)`, `list_for_user(user_id)`, `add(book, owner_id)`, `save(book)` |
+| `AccountRepository` | `find(book_id, id)`, `list(book_id)`, `add(account)`, `save(account, expected_version) → bool` (false if the stored version changed: optimistic locking) |
+| `JournalEntryRepository` | `find(book_id, id)`, `is_reversed(book_id, id)`, `exists_external_ref(book_id, ref)`, `add(entry) → number` (append only, returns the Belegnummer) |
+| `UserRepository` | `find(id)`, `find_by_email(email)`, `add(user)` |
+| `DeviceRepository` | `find(id)`, `find_by_token_hash(hash)`, `list_for_user(user_id)`, `add(device)`, `save(device)` |
+| `RecurringEntryRepository`, `BudgetRepository` | follow with the planning domain |
+
 ```cpp
+// domain/ledger/journal_entry_repository.hpp
 class JournalEntryRepository {
   public:
     virtual ~JournalEntryRepository() = default;
-    virtual std::optional<JournalEntry> find(const Uuid& book, const Uuid& id) = 0;
-    virtual bool is_reversed(const Uuid& book, const Uuid& id) = 0;
-    virtual bool exists_external_ref(const Uuid& book, std::string_view ref) = 0;
-    virtual void add(JournalEntry& entry) = 0;   // append only; assigns entry.number
+    virtual std::optional<JournalEntry> find(const Uuid& book_id, const Uuid& id) = 0;
+    virtual bool is_reversed(const Uuid& book_id, const Uuid& id) = 0;
+    virtual bool exists_external_ref(const Uuid& book_id, std::string_view external_ref) = 0;
+    virtual std::int64_t add(const JournalEntry& entry) = 0;   // returns the Belegnummer
 };
-// BookRepository, AccountRepository, RecurringEntryRepository, BudgetRepository,
-// UserRepository, DeviceRepository analogous (find / save with optimistic lock on version)
 ```
+
+**Entities behind the identity repositories**
+
+- `User`: `id`, `email` (trimmed and lower-cased, must contain `@` with text on both sides, no spaces), `display_name` (trimmed, not empty), `password_hash`. Errors `InvalidEmail`, `InvalidDisplayName`.
+- `Device`: `id`, `user_id`, `name` (trimmed, not empty), `token_hash`, `revoke()`, `is_revoked()`. Error `InvalidDeviceName`.
 
 ### 6.6 Domain events
 

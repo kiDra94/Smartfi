@@ -6,15 +6,18 @@
  */
 
 #include "domain/ledger/account.hpp"
+#include "domain/ledger/account_repository.hpp"
 
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 #include <optional>
 #include <string>
+#include <type_traits>
 
 using smartfi::domain::Account;
 using smartfi::domain::AccountCannotBeItsOwnParent;
 using smartfi::domain::AccountName;
+using smartfi::domain::AccountRepository;
 using smartfi::domain::AccountSubtype;
 using smartfi::domain::AccountType;
 using smartfi::domain::CreditCardTerms;
@@ -26,6 +29,16 @@ using smartfi::domain::SubtypeNotAllowedForType;
 using smartfi::domain::Uuid;
 
 namespace {
+
+class FakeAccountRepository : public AccountRepository {
+  public:
+    std::optional<Account> find(const Uuid&, const Uuid&) override {
+        return std::nullopt;
+    }
+    std::vector<Account> list(const Uuid&) override { return {}; }
+    void add(const Account&) override {}
+    bool save(const Account&, std::int32_t) override { return true; }
+};
 
 Uuid id(int n) {
     std::string text = "00000000-0000-7000-8000-000000000000";
@@ -210,4 +223,12 @@ TEST_CASE("Account: every change increases the version by 1", "[domain]") {
     card.archive();
     REQUIRE(card.version() == 6);
     REQUIRE(card.type() == AccountType::Liability);  // never changes
+}
+
+TEST_CASE("AccountRepository: is an interface that can be implemented",
+          "[domain]") {
+    STATIC_REQUIRE(std::is_abstract_v<AccountRepository>);
+    STATIC_REQUIRE_FALSE(std::is_abstract_v<FakeAccountRepository>);
+    FakeAccountRepository repository;
+    REQUIRE(repository.list(kBook).empty());
 }

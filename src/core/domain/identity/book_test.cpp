@@ -6,13 +6,16 @@
  */
 
 #include "domain/identity/book.hpp"
+#include "domain/identity/book_repository.hpp"
 
 #include <catch2/catch_test_macros.hpp>
 #include <string>
+#include <type_traits>
 
 using smartfi::domain::AccountName;
 using smartfi::domain::Book;
 using smartfi::domain::BookKind;
+using smartfi::domain::BookRepository;
 using smartfi::domain::Date;
 using smartfi::domain::DomainError;
 using smartfi::domain::InvalidAccountName;
@@ -20,6 +23,14 @@ using smartfi::domain::LockDateMovesBackward;
 using smartfi::domain::Uuid;
 
 namespace {
+
+class FakeBookRepository : public BookRepository {
+  public:
+    std::optional<Book> find(const Uuid&) override { return std::nullopt; }
+    std::vector<Book> list_for_user(const Uuid&) override { return {}; }
+    void add(const Book&, const Uuid&) override {}
+    void save(const Book&) override {}
+};
 
 const Uuid kBook = Uuid::parse("00000000-0000-7000-8000-000000000001");
 
@@ -85,4 +96,12 @@ TEST_CASE("Book: is_locked", "[domain]") {
     REQUIRE(book.is_locked(d("2020-01-01")));
     REQUIRE_FALSE(book.is_locked(d("2026-07-01")));
     REQUIRE_FALSE(book.is_locked(d("2026-12-31")));
+}
+
+TEST_CASE("BookRepository: is an interface that can be implemented",
+          "[domain]") {
+    STATIC_REQUIRE(std::is_abstract_v<BookRepository>);
+    STATIC_REQUIRE_FALSE(std::is_abstract_v<FakeBookRepository>);
+    FakeBookRepository repository;
+    REQUIRE_FALSE(repository.find(kBook));
 }
