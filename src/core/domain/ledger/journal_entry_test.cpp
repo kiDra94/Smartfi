@@ -6,10 +6,12 @@
  */
 
 #include "domain/ledger/journal_entry.hpp"
+#include "domain/ledger/journal_entry_repository.hpp"
 
 #include <catch2/catch_test_macros.hpp>
 #include <limits>
 #include <string>
+#include <type_traits>
 #include <vector>
 
 using smartfi::domain::CannotReverseReversal;
@@ -18,6 +20,7 @@ using smartfi::domain::DomainError;
 using smartfi::domain::EntrySource;
 using smartfi::domain::InvalidLineNumber;
 using smartfi::domain::JournalEntry;
+using smartfi::domain::JournalEntryRepository;
 using smartfi::domain::Money;
 using smartfi::domain::Posting;
 using smartfi::domain::TooFewPostings;
@@ -26,6 +29,18 @@ using smartfi::domain::Uuid;
 using smartfi::domain::ZeroPosting;
 
 namespace {
+
+class FakeJournalEntryRepository : public JournalEntryRepository {
+  public:
+    std::optional<JournalEntry> find(const Uuid&, const Uuid&) override {
+        return std::nullopt;
+    }
+    bool is_reversed(const Uuid&, const Uuid&) override { return false; }
+    bool exists_external_ref(const Uuid&, std::string_view) override {
+        return false;
+    }
+    std::int64_t add(const JournalEntry&) override { return 1; }
+};
 
 Uuid test_uuid(int n) {
     std::string text = "00000000-0000-7000-8000-000000000000";
@@ -258,4 +273,12 @@ TEST_CASE("JournalEntry: make_correction follows the rules of create",
                                                 {2, kWallet, m("-6"), ""},
                                                 {3, kBank, m("0"), ""}}),
                       ZeroPosting);
+}
+
+TEST_CASE("JournalEntryRepository: is an interface that can be implemented",
+          "[domain]") {
+    STATIC_REQUIRE(std::is_abstract_v<JournalEntryRepository>);
+    STATIC_REQUIRE_FALSE(std::is_abstract_v<FakeJournalEntryRepository>);
+    FakeJournalEntryRepository repository;
+    REQUIRE_FALSE(repository.is_reversed(test_uuid(0), test_uuid(1)));
 }
