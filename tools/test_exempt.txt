@@ -15,3 +15,4 @@ src/core/application/ports/token_service.hpp
 src/core/application/ports/unit_of_work.hpp
 src/core/application/ports/job_warnings.hpp
 src/core/application/ports/reporting_queries.hpp
+src/core/application/ports/sync_queries.hpp
