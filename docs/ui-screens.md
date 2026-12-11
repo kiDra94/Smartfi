@@ -12,15 +12,19 @@ How the designs are made and approved is described in [`design/README.md`](../de
 
 | ID | Screen (UI text) | Kind | Content | Built in |
 |----|------------------|------|---------|----------|
-| `D-SHELL` | Hauptfenster | Native + WebView | Menu bar, toolbar (Neue Buchung, Umbuchung, Konto, Dauerauftrag), sync status, the WebView with its navigation (Übersicht, Buchungen, Berichte) | M7-1, M7-8 |
+| `D-SHELL` | Hauptfenster | Native + WebView | Menu bar, toolbar (Neue Buchung, Umbuchung, Konto, Dauerauftrag), sync status, book switcher, the WebView with its navigation (Übersicht, Buchungen, Konten, Berichte) | M7-1, M7-8, M7-15 |
 | `D-LOGIN` | Anmeldung | Native | Server URL, email, password; wrong password, server not reachable | M7-2 |
 | `D-ENTRY` | Buchung | Native | Simple modes Ausgabe / Einnahme / Umbuchung, advanced mode with several lines and the remaining difference; also opened for "Korrigieren" with the old values | M7-5, M7-10 |
 | `D-ACCOUNT` | Konto | Native | Name, Kontenart, Kontounterart, parent account, opening balance; credit card fields (Stichtag, Abbuchungstag, Abrechnungskonto, limit) only for credit cards | M7-6 |
 | `D-RECUR` | Daueraufträge | Native | List of the recurring entries; create, edit, deactivate; "geplante Einmalzahlung" (`once`) | M7-7 |
+| `D-BUDGET` | Budget | Native | Expense account, monthly or yearly, amount, valid from / to; remove | M7-14 |
+| `D-BOOK` | Buch | Native | New book with its template (Privat / Unternehmen), rename, Sperrdatum | M7-15 |
+| `D-SETTINGS` | Einstellungen | Native | Language (Deutsch / English), devices with "Abmelden" for each, log out | M7-16 |
 | `D-REJECTED` | Abgelehnte Buchungen | Native | Items the server rejected during sync, with the reason; book again with a new date | M7-4 |
-| `D-DASH` | Übersicht | WebView | Balances, "Verfügbar bis <Datum>" per account and in total, range picker, card debt (always visible), negative state, upcoming payments, charts, budgets; empty state without accounts | M7-9 |
-| `D-ENTRIES` | Buchungen | WebView | Entry list with filters; reversals and corrections shown as such; actions "Stornieren" (with confirmation) and "Korrigieren"; empty state without entries | M7-10 |
-| `D-REPORTS` | Berichte | WebView | Monthly report (income and expense per account, net result) and budget status | – (see below) |
+| `D-DASH` | Übersicht | WebView | Balances, "Verfügbar bis <Datum>" per account and in total, range picker, card debt (always visible), negative state, upcoming payments, charts, budgets, warnings of the server jobs; empty state without accounts | M7-9 |
+| `D-ENTRIES` | Buchungen | WebView | Entry list with filters; reversals and corrections shown as such; actions "Stornieren" (with confirmation) and "Korrigieren"; reconcile mode for one account ("abgestimmt"); empty state without entries | M7-10, M7-17 |
+| `D-ACCOUNTS` | Konten | WebView | Chart of accounts as a tree with balances, favourites, archived accounts on request; "Bearbeiten", "Archivieren" | M7-12 |
+| `D-REPORTS` | Berichte | WebView | Monthly report with month picker (income and expense per account, net result) and budget status with "Budget festlegen" | M7-13, M7-14 |
 
 ## Phone (Vue PWA)
 
@@ -31,13 +35,9 @@ How the designs are made and approved is described in [`design/README.md`](../de
 | `P-QUICK` | Schnellbuchung | Ausgabe / Einnahme / Umbuchung with at most 3 fields + account, reachable with the thumb | M8-5 |
 | `P-OUTBOX` | Warteschlange | Entries waiting to sync, rejected items with the reason and a way to fix them | M8-6 |
 | `P-ENTRIES` | Buchungen | Latest entries with search; "Stornieren" with a confirmation | M8-7 |
+| `P-SETTINGS` | Einstellungen | Language, log out, last sync | M8-3 |
 
-## Gaps
-
-These screens are designed in M6 but no M7 / M8 issue builds them yet:
-
-- `D-REPORTS` (monthly report and budget status). The use cases exist (`MonthlyReport`, `BudgetStatus`).
-- Setting and removing budgets (`SetBudget`, `RemoveBudget`) has no screen at all yet.
+Every use case of the application layer that a user triggers has a screen. Not in the UI on purpose: `CreateUser` (server CLI only) and the server jobs (`RunDueRecurringEntries`, `RunDueCardSettlements`), whose warnings appear on `D-DASH`.
 
 ## Figma frames
 
@@ -45,6 +45,6 @@ File: [SmartFi](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye). Each pushe
 
 | Frame | Node | Source |
 |-------|------|--------|
-| Cover (screen inventory) | [5-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=5-2) | `design/mockups/cover.html` |
+| Cover (screen inventory) | [9-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=9-2) (the first version 5-2 can be deleted) | `design/mockups/cover.html` |
 | Style variant A, light / dark | [1-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=1-2), [3-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=3-2) | `design/explorations/2026-12-style/` |
 | Style variant B (chosen), light / dark | [4-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=4-2), [2-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=2-2) | `design/explorations/2026-12-style/` |

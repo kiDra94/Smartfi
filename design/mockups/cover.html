@@ -27,7 +27,6 @@
   .native { background: #ebebed; color: #3d3d44; }
   .web { background: #dcebfd; color: #1a4f99; }
   .status { font-size: 12px; color: #5e5e66; white-space: nowrap; }
-  .gap { color: #9c5b00; }
   .note { color: #5e5e66; font-size: 13.5px; margin-top: 12px; line-height: 1.5; }
 </style>
 </head>
@@ -48,15 +47,19 @@
       <h2>Desktop</h2>
       <table>
         <tr><th>ID</th><th>Bildschirm</th><th>Art</th><th>Inhalt</th><th>Status</th></tr>
-        <tr><td class="id">D-SHELL</td><td>Hauptfenster</td><td><span class="kind native">nativ</span> <span class="kind web">WebView</span></td><td>Menü, Toolbar, Sync-Status, Navigation</td><td class="status">offen</td></tr>
+        <tr><td class="id">D-SHELL</td><td>Hauptfenster</td><td><span class="kind native">nativ</span> <span class="kind web">WebView</span></td><td>Menü, Toolbar, Sync-Status, Buchwechsel, Navigation</td><td class="status">offen</td></tr>
         <tr><td class="id">D-LOGIN</td><td>Anmeldung</td><td><span class="kind native">nativ</span></td><td>Server, E-Mail, Passwort, Fehler</td><td class="status">offen</td></tr>
         <tr><td class="id">D-ENTRY</td><td>Buchung</td><td><span class="kind native">nativ</span></td><td>Ausgabe, Einnahme, Umbuchung, erweitert; Korrigieren</td><td class="status">offen</td></tr>
         <tr><td class="id">D-ACCOUNT</td><td>Konto</td><td><span class="kind native">nativ</span></td><td>Kontenart, Unterart, Kreditkartendaten</td><td class="status">offen</td></tr>
         <tr><td class="id">D-RECUR</td><td>Daueraufträge</td><td><span class="kind native">nativ</span></td><td>Liste, anlegen, ändern, deaktivieren</td><td class="status">offen</td></tr>
+        <tr><td class="id">D-BUDGET</td><td>Budget</td><td><span class="kind native">nativ</span></td><td>Ausgabenkonto, Monat/Jahr, Betrag, Gültigkeit</td><td class="status">offen</td></tr>
+        <tr><td class="id">D-BOOK</td><td>Buch</td><td><span class="kind native">nativ</span></td><td>Neues Buch, umbenennen, Sperrdatum</td><td class="status">offen</td></tr>
+        <tr><td class="id">D-SETTINGS</td><td>Einstellungen</td><td><span class="kind native">nativ</span></td><td>Sprache, Geräte, Abmelden</td><td class="status">offen</td></tr>
         <tr><td class="id">D-REJECTED</td><td>Abgelehnte Buchungen</td><td><span class="kind native">nativ</span></td><td>Grund, neu buchen</td><td class="status">offen</td></tr>
-        <tr><td class="id">D-DASH</td><td>Übersicht</td><td><span class="kind web">WebView</span></td><td>Verfügbar, Kartenschuld, Konten, Diagramme, Budgets</td><td class="status">Stil gewählt</td></tr>
-        <tr><td class="id">D-ENTRIES</td><td>Buchungen</td><td><span class="kind web">WebView</span></td><td>Filter, Storno, Korrektur</td><td class="status">offen</td></tr>
-        <tr><td class="id">D-REPORTS</td><td>Berichte</td><td><span class="kind web">WebView</span></td><td>Monatsbericht, Budgetstatus</td><td class="status gap">offen · kein Issue</td></tr>
+        <tr><td class="id">D-DASH</td><td>Übersicht</td><td><span class="kind web">WebView</span></td><td>Verfügbar, Kartenschuld, Konten, Diagramme, Budgets, Warnungen</td><td class="status">Stil gewählt</td></tr>
+        <tr><td class="id">D-ENTRIES</td><td>Buchungen</td><td><span class="kind web">WebView</span></td><td>Filter, Storno, Korrektur, Abstimmen</td><td class="status">offen</td></tr>
+        <tr><td class="id">D-ACCOUNTS</td><td>Konten</td><td><span class="kind web">WebView</span></td><td>Kontenbaum, Favoriten, Archivieren</td><td class="status">offen</td></tr>
+        <tr><td class="id">D-REPORTS</td><td>Berichte</td><td><span class="kind web">WebView</span></td><td>Monatsbericht, Budgetstatus, Budgets festlegen</td><td class="status">offen</td></tr>
       </table>
     </div>
     <div>
@@ -68,6 +71,7 @@
         <tr><td class="id">P-QUICK</td><td>Schnellbuchung</td><td>3 Felder + Konto</td><td class="status">offen</td></tr>
         <tr><td class="id">P-OUTBOX</td><td>Warteschlange</td><td>Wartende und abgelehnte Buchungen</td><td class="status">offen</td></tr>
         <tr><td class="id">P-ENTRIES</td><td>Buchungen</td><td>Suche, Stornieren</td><td class="status">offen</td></tr>
+        <tr><td class="id">P-SETTINGS</td><td>Einstellungen</td><td>Sprache, Abmelden</td><td class="status">offen</td></tr>
       </table>
       <p class="note">Nativ = wx-Dialog im System-Theme (Breeze), als Wireframe entworfen.<br>WebView und Handy nutzen das gemeinsame Design-System (<b>design/tokens.css</b>).</p>
     </div>
