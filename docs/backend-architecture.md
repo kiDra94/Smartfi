@@ -371,6 +371,7 @@ used for logging and, later, notifications ("Miete wurde gebucht").
 | `PasswordHasher` | `hash(password)`, `verify(password, hash)` | `Argon2idPasswordHasher` (libargon2) | `PlainTextPasswordHasher` |
 | `TokenService` | `new_token()` → random 32 bytes (base64url), `hash(token)` → SHA-256 | `OpenSslTokenService` | `PredictableTokenService` |
 | `ReportingQueries` | Read models, outside a `UnitOfWork`: `sums(book, from, to)` (raw sum per account), `list_entries(book, filter)` (page + total), `postings_of(book, accounts)` (postings with date, description and `external_ref`, also future-dated ones) | `PgReportingQueries` (SQL) | `InMemoryReportingQueries` |
+| `SyncQueries` | `changes_since(book, cursor)`: every row of the book with `sync_seq > cursor` as a `ChangeSet`, outside a `UnitOfWork` | `PgSyncQueries` (one query per table, `WHERE book_id = ? AND sync_seq > ?`) | `InMemorySyncQueries` |
 
 **Roles.** `MemberRole` is `viewer < editor < accountant < owner`; each role may do everything the roles before it may do. Every use case on a book starts with `require_role(uow, user, book_id, role)`, which throws `Forbidden` if the user is not a member or the role is too low. A book that does not exist is `Forbidden` too, so nobody learns which book ids exist.
 
@@ -452,7 +453,7 @@ If an automatic booking cannot be booked, e.g. because it falls into a locked pe
 | Use case | Effect |
 |----------|--------|
 | `PushChanges` | A batch from a client (new entries, reversals, corrections, account, recurring and budget changes, reconciliations). Needs the role `editor` for the whole batch; every item belongs to the book of the batch. **Each item is applied on its own** (its own transaction, i.e. the savepoint per item) through the matching use case, in order. The result lists every item as `created` (applied now), `duplicate` (applied before, nothing changed) or `rejected` with an `error_code` (e.g. `period_locked`). New rows with a client id that exists with the same content are `duplicate`, so the same batch sent twice changes nothing; a versioned change sent again has an old version and is a `conflict`. |
-| `PullChanges(book, cursor)` | Everything in the book with `sync_seq > cursor`, the new cursor, and warnings (e.g. skipped automatic bookings) |
+| `PullChanges(book, cursor)` | Everything in the book with `sync_seq > cursor`: the book itself (renamed or locked), members, accounts, entries with their postings, recurring entries with their lines, budgets, tombstones (removed recurring entries and budgets with `deleted_at`), the warnings of the server jobs (e.g. skipped automatic bookings), and the new cursor (the book's highest `sync_seq`). Cursor 0 returns the whole book. Rows of other books never appear. Role `viewer`. |
 
 ### 7.3 Example use case
 
@@ -858,9 +859,10 @@ smartfi/
     │   │                    cash_forecast, budget,
     │   │                    recurring_entry_repository, budget_repository (+ *_test.cpp)
     │   └── application/
-    │       ├── errors, authorization (+ *_test.cpp)
+    │       ├── errors, error_codes, authorization (+ *_test.cpp)
     │       ├── ports/       unit_of_work, clock, id_generator, password_hasher,
-    │       │                token_service, reporting_queries
+    │       │                token_service, reporting_queries, sync_queries,
+    │       │                job_warnings
     │       ├── identity/    create_user, login, authenticate_token,
     │       │                list_devices, revoke_device (+ *_test.cpp)
     │       ├── books/       create_book, list_books, rename_book, set_lock_date,
@@ -874,12 +876,15 @@ smartfi/
     │       ├── reporting/   get_account_balances, list_entries, monthly_report,
     │       │                budget_status, get_cash_forecast (+ *_test.cpp)
     │       ├── sync/        push_changes, pull_changes (+ *_test.cpp)
-    │       └── testing/     in_memory_unit_of_work, fixed_clock, sequential_id_generator,
+    │       └── testing/     in_memory_unit_of_work, in_memory_reporting_queries,
+    │                        in_memory_sync_queries, fixed_clock, sequential_id_generator,
     │                        plain_text_password_hasher, predictable_token_service,
-    │                        test_context, test_book, test_entries (fixtures for the tests)
+    │                        test_context, test_book, test_entries,
+    │                        test_recurring_entries (fixtures for the tests)
     ├── server/                               ← executable smartfi_server
     │   ├── infrastructure/
     │   │   ├── postgres/    pg_unit_of_work, pg_*_repository, pg_reporting_queries,
+    │   │   │                pg_sync_queries,
     │   │   │                migration_runner (+ *_test.cpp)
     │   │   ├── security/    argon2id_password_hasher, openssl_token_service (+ *_test.cpp)
     │   │   └── system/      system_clock, uuid_v7_generator, config, daily_jobs (+ *_test.cpp)
