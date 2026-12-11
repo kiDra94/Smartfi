@@ -443,8 +443,8 @@ If an automatic booking cannot be booked, e.g. because it falls into a locked pe
 |-------|---------|
 | `GetAccountBalances(as_of)` | Every account (archived ones included) with its balance up to `as_of` (default today), shown with the display sign: a salary and a card debt ("owed") are positive. Role `viewer`. |
 | `ListEntries(filter)` | Entries filtered by date range, account and text (description or memo, case ignored), newest first (date, then Belegnummer). `limit` 1–200 (default 50), `offset`, and the `total` without paging. Role `viewer`. |
-| `MonthlyReport(year, month)` | Income and expense per account, net result, change per asset account |
-| `BudgetStatus(year, month)` | Limit, amount spent and percentage for each budget |
+| `MonthlyReport(year, month)` | Income and expense per account (with the display sign, sorted by name), their totals, net result = income − expense, and the change per asset account. Role `viewer`. |
+| `BudgetStatus(year, month)` | For each budget whose validity overlaps the month: limit, amount spent in its month (or year for a yearly budget) on the account **and all accounts below it**, remaining, and the percentage in integer math (`spent × 100 / limit`, rounded toward 0, can be above 100). Highest limit first. Role `viewer`. |
 | `GetCashForecast(until)` | The "Verfügbar" values (§7.4) |
 
 **Sync**
