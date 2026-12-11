@@ -117,3 +117,19 @@ TEST_CASE("CreditCardTerms: equality", "[domain]") {
     REQUIRE(terms(20, 28) == terms(20, 28));
     REQUIRE_FALSE(terms(20, 28) == terms(21, 28));
 }
+
+TEST_CASE("CreditCardTerms: statement_date_after keeps the day", "[domain]") {
+    using smartfi::domain::Date;
+    const smartfi::domain::CreditCardTerms terms{
+        smartfi::domain::DayOfMonth{31}, smartfi::domain::DayOfMonth{10},
+        smartfi::domain::Uuid::parse("00000000-0000-7000-8000-000000000001"),
+        smartfi::domain::Money::parse("1000")};
+    REQUIRE(terms.statement_date_after(Date::parse("2027-01-31")) ==
+            Date::parse("2027-02-28"));
+    REQUIRE(terms.statement_date_after(Date::parse("2027-02-28")) ==
+            Date::parse("2027-03-31"));
+    REQUIRE(terms.statement_date_after(Date::parse("2027-01-31"), -1) ==
+            Date::parse("2026-12-31"));
+    REQUIRE(terms.statement_date_after(Date::parse("2026-12-31"), 2) ==
+            Date::parse("2027-02-28"));
+}
