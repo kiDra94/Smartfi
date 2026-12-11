@@ -389,8 +389,18 @@ Each use case is one class with one `execute()` method, in one file with one tes
 | `Login` | Checks email and password, creates a `Device` and returns the token **once**. The server only stores the hash. A wrong password and an unknown email give the same `InvalidCredentials`. |
 | `AuthenticateToken` | Runs before every request: finds the device by the hash of the token and returns user and device. An unknown or revoked token is `InvalidCredentials`. |
 | `ListDevices`, `RevokeDevice` | Shows the user's own devices and revokes one of them; a device of another user is `Forbidden`, an unknown one `NotFound`. A revoked token is rejected at once. |
-| `CreateBook` | Creates the book, the owner membership and a default chart of accounts for the `personal` template (Bank, Wallet, `Equity:Opening Balances`, common expense and income accounts). |
-| `RenameBook`, `SetLockDate` | `SetLockDate` only moves forward. |
+| `CreateBook` | Creates the book, the owner membership and the default chart of accounts in one commit (see below). |
+| `ListBooks` | The books the user is a member of, with any role. |
+| `RenameBook`, `SetLockDate` | `RenameBook` needs the `owner` role. `SetLockDate` needs `accountant` or `owner` and only moves forward. |
+
+Default chart of accounts (`application/books/chart_template`):
+
+| Template | Accounts |
+|----------|----------|
+| `personal` | Asset: Bank (`bank`), Wallet (`cash`). Equity: Opening Balances. Income: Salary, Other Income. Expense: Rent, Utilities, Groceries, Transport, Insurance, Leisure, Other Expenses. |
+| `business` | Bank and Opening Balances only, until the business features come. |
+
+`Equity:Opening Balances` is the `Equity` account named "Opening Balances"; opening balances are booked against it.
 
 **Ledger**
 
