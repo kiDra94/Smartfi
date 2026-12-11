@@ -323,7 +323,7 @@ Pure interfaces: only pure virtual functions, listed in `tools/test_exempt.txt`.
 
 | Interface | Functions |
 |---|---|
-| `BookRepository` | `find(id)`, `list_for_user(user_id)`, `add(book, owner_id)` (also the owner membership), `save(book)`, `role_of(book_id, user_id) → optional MemberRole` |
+| `BookRepository` | `find(id)`, `list_for_user(user_id)`, `list_all()` (for the server jobs), `add(book, owner_id)` (also the owner membership), `save(book)`, `role_of(book_id, user_id) → optional MemberRole` |
 | `AccountRepository` | `find(book_id, id)`, `list(book_id)`, `add(account)`, `save(account, expected_version) → bool` (false if the stored version changed: optimistic locking) |
 | `JournalEntryRepository` | `find(book_id, id)`, `is_reversed(book_id, id)`, `exists_external_ref(book_id, ref)`, `add(entry) → number` (append only, returns the Belegnummer), `save_reconciliation(entry)` (only `reconciled_on`, bumps the entry's `sync_seq`) |
 | `UserRepository` | `find(id)`, `find_by_email(email)`, `add(user)` |
@@ -364,6 +364,7 @@ used for logging and, later, notifications ("Miete wurde gebucht").
 | Port | Purpose | Server implementation | Test implementation |
 |------|---------|-----------------------|---------------------|
 | `UnitOfWork` | Begin, commit or roll back a transaction; gives access to repositories; stamps `sync_seq` | `PgUnitOfWork` (libpqxx `pqxx::work`) | `InMemoryUnitOfWork` |
+| `JobWarningRepository` (via `UnitOfWork::warnings()`) | `add(warning)`, `list(book_id)` for the warnings of the server jobs | `PgJobWarningRepository` | part of `InMemoryUnitOfWork` |
 | `Clock` | `today()` in the configured time zone (Europe/Vienna) | `SystemClock` | `FixedClock` |
 | `IdGenerator` | `next()` → `Uuid` | `UuidV7Generator` | `SequentialIdGenerator` |
 | `PasswordHasher` | `hash(password)`, `verify(password, hash)` | `Argon2idPasswordHasher` (libargon2) | `PlainTextPasswordHasher` |
@@ -431,9 +432,9 @@ Account rules that need other accounts (`application/ledger/account_support`):
 | `RunDueCardSettlements` | For each credit card whose payment date has been reached: amount due = what was owed at the end of the Stichtag. If it's > 0, it books card `+amount`, settlement account `−amount` (`source = card_settlement`, `external_ref = card-settlement:{card}:{statement_date}`). Idempotent through `external_ref`. **Server only.** |
 | `SetBudget`, `RemoveBudget` | Need the role `editor`. `SetBudget` creates the budget for a new client id and changes it for a known one (then with `version`; account and period cannot change). The account must be an active `Expense` account of the book (`BudgetRequiresExpenseAccount`). Overlapping validity of two budgets with the same account and period is a `Conflict`. `RemoveBudget` sets the tombstone. |
 
-If an automatic booking falls into a locked period (e.g. the server was down
-for a long time), it is not booked. Instead it is logged and reported to the
-user through the push/pull warnings list.
+If an automatic booking cannot be booked, e.g. because it falls into a locked period (the server was down for a long time) or an account was archived, it is not booked. Instead the job stores a `JobWarning` (`id`, `book_id`, `code` such as `recurring_entry_skipped`, `subject_id` of the order or card, the `date` that was skipped, `message`) in the table `job_warnings`. It gets a `sync_seq` like every other row, so `PullChanges` reports it to the clients. The order still moves on to its next date, so the other dates are booked and the warning is not repeated.
+
+`RunDueRecurringEntries` handles each order in its own transaction. If the order was changed meanwhile (version), it is left for the next run.
 
 **Reporting (queries)**
 

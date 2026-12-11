@@ -205,7 +205,7 @@ The ERD is the **target design**. v1 creates only the core; the rest follows as 
 
 | Migration | Tables |
 |---|---|
-| **0001 – v1 core** | `users`, `books`, `book_members`, `devices`, `accounts`, `journal_entries`, `postings`, `recurring_entries`, `recurring_entry_lines`, `budgets` |
+| **0001 – v1 core** | `users`, `books`, `book_members`, `devices`, `accounts`, `journal_entries`, `postings`, `recurring_entries`, `recurring_entry_lines`, `budgets`, `job_warnings` |
 | later – business | `tax_codes`, `fiscal_years` (+ FKs from `accounts.default_tax_code_id`, `postings.tax_code_id`, `recurring_entry_lines.tax_code_id`) |
 | later – context | `contacts`, `tags`, `posting_tags` (+ FKs from `journal_entries.contact_id`, `recurring_entries.contact_id`) |
 
@@ -269,6 +269,7 @@ Core double-entry bookkeeping engine. Every transaction consists of one header (
 |---|---|---|
 | **`recurring_entries`** | Server-booked templates for standing orders with a **fixed amount** (rent, Austrian Teilbeträge for electricity, subscriptions, salary). `frequency = once` models a planned one-time payment. Tracks schedule (`frequency`, `repeat_every`, `day_of_month`), `next_due`, and a tombstone (`deleted_at`). Bills with varying amounts are booked manually instead. | `(book_id, contact_id)` → `contacts` *(later)*. Generated bookings reference back via `journal_entries.(recurring_entry_id, recurring_date)` with a unique constraint. |
 | **`recurring_entry_lines`** | Template lines following the same zero-sum rules as `postings`. Always replaced as a whole; every change bumps the parent's `sync_seq` and `version`. | `(book_id, recurring_entry_id)` → `recurring_entries`; `(book_id, account_id)` → `accounts`. |
+| **`job_warnings`** | What a server job could not book, e.g. a recurring entry in a locked period: code, the order or card (`subject_id`), the skipped date and the reason. Written only by the server; clients get it with `PullChanges`. | `book_id` → `books`. |
 | **`budgets`** | Monthly or yearly spending targets on an expense account (or a parent account for a whole group) with a validity range. | `(book_id, account_id)` → `accounts`. Actuals are computed by summing `postings` on the account and its descendants over the period. |
 
 ---
