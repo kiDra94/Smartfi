@@ -288,6 +288,7 @@ class JournalEntry {
   `amount` (> 0), `valid_from`, `valid_to`
 - Invariant: the account must be of type `Expense`. The application layer
   checks this, because it involves another aggregate.
+- Behaviour: `period_range(date)` (the month or year that contains the date), `is_valid_on(date)`, `change(amount, valid_from, valid_to)`, `remove()` (tombstone). An amount ≤ 0 or `valid_to < valid_from` throws `InvalidBudget`.
 
 ### 6.3 Domain services (pure functions, no I/O)
 
@@ -309,7 +310,7 @@ All errors inherit from `DomainError : std::runtime_error`:
 - `PeriodLocked`, `LockDateMovesBackward`, `AlreadyReversed`, `CannotReverseReversal`,
   `CorrectionRequiresReversal`, `BudgetRequiresExpenseAccount`
 - `InvalidEmail`, `InvalidDisplayName`, `InvalidDeviceName`
-- `InvalidRecurrence`
+- `InvalidRecurrence`, `InvalidBudget`
 
 The application layer adds `NotFound`, `Conflict`, `Forbidden` and
 `InvalidCredentials`. The HTTP layer turns these into status codes (§8.4).
