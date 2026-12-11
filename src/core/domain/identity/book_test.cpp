@@ -30,6 +30,11 @@ class FakeBookRepository : public BookRepository {
     std::vector<Book> list_for_user(const Uuid&) override { return {}; }
     void add(const Book&, const Uuid&) override {}
     void save(const Book&) override {}
+    std::vector<Book> list_all() override { return {}; }
+    std::optional<smartfi::domain::MemberRole> role_of(const Uuid&,
+                                                       const Uuid&) override {
+        return std::nullopt;
+    }
 };
 
 const Uuid kBook = Uuid::parse("00000000-0000-7000-8000-000000000001");

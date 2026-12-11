@@ -27,6 +27,13 @@ class CannotReverseReversal : public DomainError {
     using DomainError::DomainError;
 };
 
+/// The entry has been reversed already; a second Storno is not allowed.
+/// Checked by the application layer, which knows the other entries.
+class AlreadyReversed : public DomainError {
+  public:
+    using DomainError::DomainError;
+};
+
 /// Who created an entry. Spelled like the database enum entry_source.
 enum class EntrySource {
     Manual,
@@ -35,6 +42,15 @@ enum class EntrySource {
     Import,
     OpeningBalance,
     Closing,
+};
+
+/// The recurring entry and due date an entry was booked for. Unique per book,
+/// so a due date is never booked twice.
+struct RecurringRef {
+    Uuid recurring_entry_id;
+    Date date;
+
+    bool operator==(const RecurringRef&) const = default;
 };
 
 /// Buchung. One business event such as "Groceries at Billa", with two or more
@@ -71,6 +87,10 @@ class JournalEntry {
     /// The Belegnummer. Empty until the server stores the entry.
     const std::optional<std::int64_t>& number() const noexcept;
 
+    /// A copy of the entry with the Belegnummer the repository assigned. For
+    /// repositories only; the entry itself stays unchanged.
+    JournalEntry numbered(std::int64_t number) const;
+
     Date date() const noexcept;
     const std::string& description() const noexcept;
     const std::vector<Posting>& postings() const noexcept;
@@ -81,6 +101,24 @@ class JournalEntry {
 
     /// The entry this one replaces, if it is a correction.
     const std::optional<Uuid>& corrects() const noexcept;
+
+    /// Set by the server for automatic bookings (source Recurring).
+    const std::optional<RecurringRef>& recurring_ref() const noexcept;
+
+    /// Idempotency key of automatic bookings, e.g.
+    /// "card-settlement:<card>:<statement date>". Unique per book.
+    const std::optional<std::string>& external_ref() const noexcept;
+
+    /// A copy with the recurring reference set; for the server job that books
+    /// recurring entries.
+    JournalEntry with_recurring_ref(RecurringRef ref) const;
+
+    /// A copy with the external reference set.
+    JournalEntry with_external_ref(std::string ref) const;
+
+    /// A copy with reconciled_on of one line set or cleared. Throws
+    /// InvalidLineNumber if the entry has no such line.
+    JournalEntry reconciled(int line_no, std::optional<Date> date) const;
 
   private:
     JournalEntry(Uuid id, Uuid book_id, Date date, std::string description,
@@ -95,6 +133,8 @@ class JournalEntry {
     EntrySource source_;
     std::optional<Uuid> reverses_;
     std::optional<Uuid> corrects_;
+    std::optional<RecurringRef> recurring_ref_;
+    std::optional<std::string> external_ref_;
 };
 
 }  // namespace smartfi::domain

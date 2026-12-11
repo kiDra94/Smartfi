@@ -40,6 +40,11 @@ class FakeJournalEntryRepository : public JournalEntryRepository {
         return false;
     }
     std::int64_t add(const JournalEntry&) override { return 1; }
+    void save_reconciliation(const JournalEntry&) override {}
+    std::vector<JournalEntry> list_for_account(const Uuid&,
+                                               const Uuid&) override {
+        return {};
+    }
 };
 
 Uuid test_uuid(int n) {
@@ -281,4 +286,44 @@ TEST_CASE("JournalEntryRepository: is an interface that can be implemented",
     STATIC_REQUIRE_FALSE(std::is_abstract_v<FakeJournalEntryRepository>);
     FakeJournalEntryRepository repository;
     REQUIRE_FALSE(repository.is_reversed(test_uuid(0), test_uuid(1)));
+}
+
+TEST_CASE("JournalEntry: numbered returns a copy with the Belegnummer",
+          "[domain]") {
+    const JournalEntry e =
+        entry({{1, kGroceries, m("5"), ""}, {2, kWallet, m("-5"), ""}});
+    const JournalEntry stored = e.numbered(812);
+    REQUIRE(stored.number() == 812);
+    REQUIRE_FALSE(e.number());
+    REQUIRE(stored.id() == e.id());
+    REQUIRE(stored.postings() == e.postings());
+}
+
+TEST_CASE("JournalEntry: references for automatic bookings", "[domain]") {
+    const JournalEntry e =
+        entry({{1, kGroceries, m("5"), ""}, {2, kWallet, m("-5"), ""}});
+    REQUIRE_FALSE(e.recurring_ref());
+    REQUIRE_FALSE(e.external_ref());
+
+    const smartfi::domain::RecurringRef ref{kGroceries, e.date()};
+    const JournalEntry recurring = e.with_recurring_ref(ref);
+    REQUIRE(recurring.recurring_ref() == ref);
+    REQUIRE_FALSE(e.recurring_ref());
+
+    const JournalEntry settled = e.with_external_ref("card-settlement:x:y");
+    REQUIRE(settled.external_ref() == "card-settlement:x:y");
+    REQUIRE(settled.postings() == e.postings());
+}
+
+TEST_CASE("JournalEntry: reconciled sets the date of one line", "[domain]") {
+    const JournalEntry e =
+        entry({{1, kGroceries, m("5"), ""}, {2, kWallet, m("-5"), ""}});
+    const auto day = smartfi::domain::Date::parse("2026-12-10");
+    const JournalEntry checked = e.reconciled(2, day);
+    REQUIRE(checked.postings()[1].reconciled_on == day);
+    REQUIRE_FALSE(checked.postings()[0].reconciled_on);
+    REQUIRE_FALSE(e.postings()[1].reconciled_on);
+    REQUIRE_FALSE(
+        checked.reconciled(2, std::nullopt).postings()[1].reconciled_on);
+    REQUIRE_THROWS_AS(e.reconciled(3, day), smartfi::domain::InvalidLineNumber);
 }

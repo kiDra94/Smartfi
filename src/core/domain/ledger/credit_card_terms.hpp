@@ -45,6 +45,11 @@ class CreditCardTerms {
     /// it is in the next month (Stichtag 28th, Abbuchung 5th).
     Date payment_date_for(Date statement_date) const;
 
+    /// The Stichtag `months` months after (or before, if negative) the given
+    /// Stichtag; the day is clamped in short months, so the 31st stays the
+    /// 31st where the month has one.
+    Date statement_date_after(Date statement_date, int months = 1) const;
+
     bool operator==(const CreditCardTerms&) const = default;
 
   private:

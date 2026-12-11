@@ -65,12 +65,6 @@ struct Settlement {
     bool estimated;
 };
 
-Date next_statement(const CreditCardTerms& terms, Date statement, int months) {
-    const Date month = Date::from_ymd(statement.year(), statement.month(), 1)
-                           .add_months(months);
-    return terms.statement_day().in(month.year(), month.month());
-}
-
 /// The recurring charges on the card (all lines on it, summed), on every due
 /// date in (today, horizon].
 std::vector<CardPosting> planned_card_postings(const ForecastInput& input,
@@ -112,10 +106,10 @@ std::vector<Settlement> card_settlements(const ForecastInput& input,
 
     std::vector<Settlement> result;
     // one statement before the latest one, in case its payment is still open
-    Date statement = next_statement(
-        terms, terms.statement_date_on_or_before(input.today), -1);
+    Date statement = terms.statement_date_after(
+        terms.statement_date_on_or_before(input.today), -1);
     for (; statement <= horizon;
-         statement = next_statement(terms, statement, 1)) {
+         statement = terms.statement_date_after(statement)) {
         const Date payment = terms.payment_date_for(statement);
         if (payment <= input.today) {
             continue;

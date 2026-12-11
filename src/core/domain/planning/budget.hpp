@@ -27,6 +27,13 @@ class InvalidBudget : public DomainError {
 enum class BudgetPeriod { Monthly, Yearly };
 
 /// A range of days, both ends included.
+/// A budget can only be set on an Expense account. Checked by the
+/// application layer, which knows the accounts.
+class BudgetRequiresExpenseAccount : public DomainError {
+  public:
+    using DomainError::DomainError;
+};
+
 struct DateRange {
     Date from;
     Date to;

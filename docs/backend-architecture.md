@@ -148,7 +148,7 @@ and Income accounts are shown with the sign flipped, so a salary appears as
 ## 5. Layers and the dependency rule
 
 ```
-   interface (HTTP, CLI)  ──►  application  ──►  domain
+   api (HTTP, CLI)        ──►  application  ──►  domain
    infrastructure         ──►  application  ──►  domain
 ```
 
@@ -157,7 +157,7 @@ and Income accounts are shown with the sign flipped, so a salary appears as
 | **domain** | Entities, value objects, aggregates, domain services, repository *interfaces*, domain errors | C++ standard library only | wxWidgets, libpqxx, HTTP, nlohmann/json |
 | **application** | Use cases (commands and queries), ports (`UnitOfWork`, `Clock`, `IdGenerator`, `PasswordHasher`, …), DTOs | domain | wxWidgets, libpqxx, HTTP |
 | **infrastructure** | PostgreSQL repositories, migrations, clock, UUID and token generation, Argon2, config, jobs | application, domain, libpqxx, libargon2, OpenSSL | HTTP layer |
-| **interface** | HTTP routes, JSON mapping, auth middleware, error mapping, CLI commands | application | domain internals (it only uses DTOs) |
+| **api** | HTTP routes, JSON mapping, auth middleware, error mapping, CLI commands | application | domain internals (it only uses DTOs) |
 | **composition root** | `main.cpp`: builds the objects and connects them | everything | – |
 
 **Consequence:** `domain` and `application` together form `smartfi_core`. The
@@ -230,6 +230,7 @@ class Money {
 - `statement_day: DayOfMonth`, `payment_day: DayOfMonth`,
   `settlement_account: Uuid` (must be an `Asset`), `limit: Money` (> 0)
 - `statement_date_on_or_before(date)` returns the latest Stichtag.
+- `statement_date_after(statement_date, months = 1)` returns the Stichtag one (or more) months later; the day is clamped in short months, so a Stichtag on the 31st stays on the 31st where the month has one.
 - `payment_date_for(statement_date)` returns the first `payment_day` strictly
   after the statement date. This also works when the payment is in the
   following month, e.g. Stichtag on the 28th and Abbuchung on the 5th.
@@ -247,15 +248,17 @@ class Money {
 
   The **same account may appear more than once**, for example lines with
   different VAT rates.
-- **Immutable** once created. No setters.
-- `make_reversal(new_id, date)` returns an entry with negated postings (same line numbers and memos), the description `"Storno: <original description>"`, source `Manual` and `reverses = id`. A reversal cannot be reversed again (`CannotReverseReversal`).
+- **Immutable** once created. No setters. `with_recurring_ref(ref)`, `with_external_ref(ref)` and `numbered(n)` return changed copies for the server jobs and the repository.
+- `make_reversal(new_id, date)` returns an entry with negated postings (same line numbers and memos), the description `"Storno: <original description>"`, source `Manual` and `reverses = id`. A reversal cannot be reversed again (`CannotReverseReversal`). A second reversal of the same entry is `AlreadyReversed`; the application layer checks it, because it needs the other entries.
+- `reconciled(line_no, date)` returns a copy with `reconciled_on` of one line set or cleared (`InvalidLineNumber` for an unknown line). This is the only change a stored entry allows.
 - `make_correction(new_id, date, description, postings)` returns the
   replacement entry with `corrects = id`. The use case books it together with
   the reversal.
 
 ```cpp
 // domain/ledger/journal_entry.hpp (sketch)
-struct Posting { int line_no; Uuid account_id; Money amount; std::string memo; };
+struct Posting { int line_no; Uuid account_id; Money amount; std::string memo;
+                 std::optional<Date> reconciled_on; };
 
 class JournalEntry {
   public:
@@ -304,12 +307,12 @@ class JournalEntry {
 All errors inherit from `DomainError : std::runtime_error`:
 
 - `UnbalancedEntry`, `TooFewPostings`, `ZeroPosting`, `InvalidLineNumber`
-- `UnknownAccount`, `AccountArchived`, `AccountFromOtherBook`, `SubtypeNotAllowedForType`, `UnknownAccountType`, `UnknownAccountSubtype`, `AccountCannotBeItsOwnParent`
+- `UnknownAccount`, `AccountArchived`, `AccountFromOtherBook`, `SubtypeNotAllowedForType`, `UnknownAccountType`, `UnknownAccountSubtype`, `AccountCannotBeItsOwnParent`, `InvalidParentAccount`
 - `InvalidCreditCardTerms`, `InvalidMoney`, `MoneyOverflow`, `InvalidUuid`, `InvalidDate`,
   `InvalidDayOfMonth`, `InvalidAccountName`
 - `PeriodLocked`, `LockDateMovesBackward`, `AlreadyReversed`, `CannotReverseReversal`,
   `CorrectionRequiresReversal`, `BudgetRequiresExpenseAccount`
-- `InvalidEmail`, `InvalidDisplayName`, `InvalidDeviceName`
+- `InvalidEmail`, `InvalidDisplayName`, `InvalidDeviceName`, `UnknownMemberRole`
 - `InvalidRecurrence`, `InvalidBudget`, `InvalidForecastRange`
 
 The application layer adds `NotFound`, `Conflict`, `Forbidden` and
@@ -321,9 +324,9 @@ Pure interfaces: only pure virtual functions, listed in `tools/test_exempt.txt`.
 
 | Interface | Functions |
 |---|---|
-| `BookRepository` | `find(id)`, `list_for_user(user_id)`, `add(book, owner_id)`, `save(book)` |
+| `BookRepository` | `find(id)`, `list_for_user(user_id)`, `list_all()` (for the server jobs), `add(book, owner_id)` (also the owner membership), `save(book)`, `role_of(book_id, user_id) → optional MemberRole` |
 | `AccountRepository` | `find(book_id, id)`, `list(book_id)`, `add(account)`, `save(account, expected_version) → bool` (false if the stored version changed: optimistic locking) |
-| `JournalEntryRepository` | `find(book_id, id)`, `is_reversed(book_id, id)`, `exists_external_ref(book_id, ref)`, `add(entry) → number` (append only, returns the Belegnummer) |
+| `JournalEntryRepository` | `find(book_id, id)`, `is_reversed(book_id, id)`, `exists_external_ref(book_id, ref)`, `add(entry) → number` (append only, returns the Belegnummer), `save_reconciliation(entry)` (only `reconciled_on`, bumps the entry's `sync_seq`), `list_for_account(book_id, account_id)` (entries with a posting on the account, oldest first) |
 | `UserRepository` | `find(id)`, `find_by_email(email)`, `add(user)` |
 | `DeviceRepository` | `find(id)`, `find_by_token_hash(hash)`, `list_for_user(user_id)`, `add(device)`, `save(device)` |
 | `RecurringEntryRepository` | `find(book_id, id)`, `list(book_id)` (not deleted), `add(entry)`, `save(entry, expected_version) → bool` (replaces all lines) |
@@ -362,11 +365,22 @@ used for logging and, later, notifications ("Miete wurde gebucht").
 | Port | Purpose | Server implementation | Test implementation |
 |------|---------|-----------------------|---------------------|
 | `UnitOfWork` | Begin, commit or roll back a transaction; gives access to repositories; stamps `sync_seq` | `PgUnitOfWork` (libpqxx `pqxx::work`) | `InMemoryUnitOfWork` |
+| `JobWarningRepository` (via `UnitOfWork::warnings()`) | `add(warning)`, `list(book_id)` for the warnings of the server jobs | `PgJobWarningRepository` | part of `InMemoryUnitOfWork` |
 | `Clock` | `today()` in the configured time zone (Europe/Vienna) | `SystemClock` | `FixedClock` |
 | `IdGenerator` | `next()` → `Uuid` | `UuidV7Generator` | `SequentialIdGenerator` |
 | `PasswordHasher` | `hash(password)`, `verify(password, hash)` | `Argon2idPasswordHasher` (libargon2) | `PlainTextPasswordHasher` |
 | `TokenService` | `new_token()` → random 32 bytes (base64url), `hash(token)` → SHA-256 | `OpenSslTokenService` | `PredictableTokenService` |
-| `ReportingQueries` | Read models (balances, lists, report data, forecast input) | `PgReportingQueries` (SQL) | `InMemoryReportingQueries` |
+| `ReportingQueries` | Read models, outside a `UnitOfWork`: `sums(book, from, to)` (raw sum per account), `list_entries(book, filter)` (page + total), `postings_of(book, accounts)` (postings with date, description and `external_ref`, also future-dated ones) | `PgReportingQueries` (SQL) | `InMemoryReportingQueries` |
+| `SyncQueries` | `changes_since(book, cursor)`: every row of the book with `sync_seq > cursor` as a `ChangeSet`, outside a `UnitOfWork` | `PgSyncQueries` (one query per table, `WHERE book_id = ? AND sync_seq > ?`) | `InMemorySyncQueries` |
+
+**Roles.** `MemberRole` is `viewer < editor < accountant < owner`; each role may do everything the roles before it may do. Every use case on a book starts with `require_role(uow, user, book_id, role)`, which throws `Forbidden` if the user is not a member or the role is too low. A book that does not exist is `Forbidden` too, so nobody learns which book ids exist.
+
+**Errors of the application layer** (`application/errors.hpp`, all derived from `ApplicationError`): `NotFound` (404), `Conflict` (409, an old `version` or an id / name that is taken), `Forbidden` (403), `InvalidCredentials` (401, the same for a wrong email, password or token). Domain rule violations stay `DomainError`. `error_code(e)` (`application/error_codes`) turns every error into a stable snake_case code (`PeriodLocked` → `period_locked`, `Conflict` → `conflict`, other domain errors → `invalid`, anything else → `internal_error`); sync results and HTTP answers use these codes.
+
+**Test doubles** (`application/testing/`):
+
+- `InMemoryUnitOfWork` works on a copy of an `InMemoryDatabase`. `commit()` writes the copy back and stamps every row it wrote with one new `sync_seq` per book; without `commit()` the copy is thrown away. Belegnummern are counted per book in the copy, so a rollback leaves no gap.
+- `FixedClock` (a set day), `SequentialIdGenerator` (`00000000-0000-7000-8000-000000000001`, …), `PlainTextPasswordHasher` (`hash("x") = "plain:x"`), `PredictableTokenService` (`token-1`, `token-2`, …; `hash(t) = "hash:" + t`).
 
 ### 7.2 Use cases
 
@@ -376,53 +390,70 @@ Each use case is one class with one `execute()` method, in one file with one tes
 
 | Use case | Effect |
 |----------|--------|
-| `CreateUser` | Only from the server CLI. Hashes the password with Argon2id. |
-| `Login` | Checks email and password, creates a `Device` and returns the token **once**. The server only stores the hash. |
-| `ListDevices`, `RevokeDevice` | Shows devices and revokes them. A revoked token is rejected at once. |
-| `CreateBook` | Creates the book, the owner membership and a default chart of accounts for the `personal` template (Bank, Wallet, `Equity:Opening Balances`, common expense and income accounts). |
-| `RenameBook`, `SetLockDate` | `SetLockDate` only moves forward. |
+| `CreateUser` | Only from the server CLI. Hashes the password with Argon2id. An email that is already used (in any upper / lower case) is a `Conflict`. |
+| `Login` | Checks email and password, creates a `Device` and returns the token **once**. The server only stores the hash. A wrong password and an unknown email give the same `InvalidCredentials`. |
+| `AuthenticateToken` | Runs before every request: finds the device by the hash of the token and returns user and device. An unknown or revoked token is `InvalidCredentials`. |
+| `ListDevices`, `RevokeDevice` | Shows the user's own devices and revokes one of them; a device of another user is `Forbidden`, an unknown one `NotFound`. A revoked token is rejected at once. |
+| `CreateBook` | Creates the book, the owner membership and the default chart of accounts in one commit (see below). |
+| `ListBooks` | The books the user is a member of, with any role. |
+| `RenameBook`, `SetLockDate` | `RenameBook` needs the `owner` role. `SetLockDate` needs `accountant` or `owner` and only moves forward. |
+
+Default chart of accounts (`application/books/chart_template`):
+
+| Template | Accounts |
+|----------|----------|
+| `personal` | Asset: Bank (`bank`), Wallet (`cash`). Equity: Opening Balances. Income: Salary, Other Income. Expense: Rent, Utilities, Groceries, Transport, Insurance, Leisure, Other Expenses. |
+| `business` | Bank and Opening Balances only, until the business features come. |
+
+`Equity:Opening Balances` is the `Equity` account named "Opening Balances"; opening balances are booked against it.
 
 **Ledger**
 
 | Use case | Input | Effect |
 |----------|-------|--------|
-| `OpenAccount` | name, type, subtype, optional card terms, optional opening balance + date | Creates the account. If there is an opening balance, also books an entry against `Equity:Opening Balances`. |
-| `UpdateAccount` | id, version, name / parent / card terms / favorite | Optimistic lock on `version` |
-| `ArchiveAccount` | id | – |
-| `BookEntry` | id (client UUID), date, description, postings | Checks with `PostingPolicy` and stores the entry; the server assigns the Belegnummer. **Idempotent:** if the same id already exists with identical content, it does nothing; with different content it raises `Conflict`. |
-| `ReverseEntry` | entry id, new id, date | Storno |
-| `CorrectEntry` | entry id, new ids, new entry data | Reversal + replacement (`corrects_id`) in **one** transaction |
-| `ReconcilePosting` | entry id, line no, date or null | Sets `reconciled_on`, the only allowed change to a stored entry |
+| `OpenAccount` | optional client id, name, type, subtype, optional card terms, parent, number, opening balance + date (default today) | Creates the account. An opening balance other than 0 (entered as shown, e.g. a card that owes 200 € is +200) is booked against `Equity:Opening Balances` with `source = opening_balance` in the same commit; if that account was renamed or archived, a new one is opened. |
+| `UpdateAccount` | id, version, name / parent / card terms / favorite | Optimistic lock on `version`: an old version is a `Conflict`. Only the given fields change; no change keeps the version. |
+| `ArchiveAccount` | id | Archiving twice changes nothing. |
+
+Account rules that need other accounts (`application/ledger/account_support`):
+
+- The name is unique among the **active** accounts of the book, upper / lower case ignored (`Conflict`).
+- The parent is an active account of the same book and type, and not the account itself or one of its children (`InvalidParentAccount`).
+- The settlement account of a credit card is an active `Asset` of the same book (`InvalidCreditCardTerms`).
+| `BookEntry` | id (client UUID), date, description, postings | Checks with `PostingPolicy` and stores the entry; the server assigns the Belegnummer. **Idempotent:** if the same id already exists with identical content (date, description, source, references and postings incl. memos), it returns the stored Belegnummer with `created = false`; with different content it raises `Conflict`. Needs the role `editor`; a failed entry uses no Belegnummer. |
+| `ReverseEntry` | entry id, new id, date | Storno. A second reversal of the same entry is `AlreadyReversed`; the same reversal sent again returns it with `created = false`. |
+| `CorrectEntry` | entry id, reversal id, correction id, date, description, postings | Reversal + replacement (`corrects_id`) in **one** transaction: if one of them is invalid, neither is stored. An entry that is reversed already is `AlreadyReversed`. |
+| `ReconcilePosting` | entry id, line no, date or null | Sets `reconciled_on`, the only allowed change to a stored entry. Allowed in a locked period too, since no amount changes. The same date again changes nothing. |
 
 **Planning**
 
 | Use case | Effect |
 |----------|--------|
-| `CreateRecurringEntry`, `ChangeRecurringEntry`, `ActivateRecurringEntry`, `DeactivateRecurringEntry`, `RemoveRecurringEntry` | Manage the order (a change replaces all lines) |
+| `CreateRecurringEntry`, `ChangeRecurringEntry`, `ActivateRecurringEntry`, `DeactivateRecurringEntry`, `RemoveRecurringEntry` | Manage the order (a change replaces all lines). Need the role `editor`. All accounts of the lines must be active accounts of the book (`UnknownAccount`, `AccountArchived`), also when an order is activated again. Every change except create needs the `version` the client has seen (old version → `Conflict`). A removed order is `NotFound` for every later call; its tombstone stays for sync. |
 | `RunDueRecurringEntries` | Takes `Clock::today()` and the schedule, books one entry per due date (`source = recurring`) and calls `mark_executed`. If the server was down, it catches up on the missed dates. The unique key (`recurring_entry_id`, `recurring_date`) makes a second run harmless. **Server only.** |
-| `RunDueCardSettlements` | For each credit card whose payment date has been reached: amount due = what was owed at the end of the Stichtag. If it's > 0, it books card `+amount`, settlement account `−amount` (`source = card_settlement`, `external_ref = card-settlement:{card}:{statement_date}`). Idempotent through `external_ref`. **Server only.** |
-| `SetBudget`, `RemoveBudget` | – |
+| `RunDueCardSettlements` | For each credit card whose payment date has been reached: amount due = what was owed at the end of the Stichtag. If it's > 0, it books card `+amount`, settlement account `−amount` (`source = card_settlement`, `external_ref = card-settlement:{card}:{statement_date}`). Idempotent through `external_ref`. **Server only.** The entry is dated on the payment day, described as `<card> statement <Stichtag>`. Missed payment days are caught up, at most one year back, oldest first, so each later bill already counts the earlier settlement. A settlement that cannot be booked becomes a `JobWarning` (`card_settlement_skipped`) once. |
+| `SetBudget`, `RemoveBudget` | Need the role `editor`. `SetBudget` creates the budget for a new client id and changes it for a known one (then with `version`; account and period cannot change). The account must be an active `Expense` account of the book (`BudgetRequiresExpenseAccount`). Overlapping validity of two budgets with the same account and period is a `Conflict`. `RemoveBudget` sets the tombstone. |
 
-If an automatic booking falls into a locked period (e.g. the server was down
-for a long time), it is not booked. Instead it is logged and reported to the
-user through the push/pull warnings list.
+If an automatic booking cannot be booked, e.g. because it falls into a locked period (the server was down for a long time) or an account was archived, it is not booked. Instead the job stores a `JobWarning` (`id`, `book_id`, `code` such as `recurring_entry_skipped`, `subject_id` of the order or card, the `date` that was skipped, `message`) in the table `job_warnings`. It gets a `sync_seq` like every other row, so `PullChanges` reports it to the clients. The order still moves on to its next date, so the other dates are booked and the warning is not repeated.
+
+`RunDueRecurringEntries` handles each order in its own transaction. If the order was changed meanwhile (version), it is left for the next run.
 
 **Reporting (queries)**
 
 | Query | Returns |
 |-------|---------|
-| `GetAccountBalances(as_of)` | Every account with its balance, shown with the display sign |
-| `ListEntries(filter)` | Entries filtered by date range, account and text, with paging |
-| `MonthlyReport(year, month)` | Income and expense per account, net result, change per asset account |
-| `BudgetStatus(year, month)` | Limit, amount spent and percentage for each budget |
-| `GetCashForecast(until)` | The "Verfügbar" values (§7.4) |
+| `GetAccountBalances(as_of)` | Every account (archived ones included) with its balance up to `as_of` (default today), shown with the display sign: a salary and a card debt ("owed") are positive. Role `viewer`. |
+| `ListEntries(filter)` | Entries filtered by date range, account and text (description or memo, case ignored), newest first (date, then Belegnummer). `limit` 1–200 (default 50), `offset`, and the `total` without paging. Role `viewer`. |
+| `MonthlyReport(year, month)` | Income and expense per account (with the display sign, sorted by name), their totals, net result = income − expense, and the change per asset account. Role `viewer`. |
+| `BudgetStatus(year, month)` | For each budget whose validity overlaps the month: limit, amount spent in its month (or year for a yearly budget) on the account **and all accounts below it**, remaining, and the percentage in integer math (`spent × 100 / limit`, rounded toward 0, can be above 100). Highest limit first. Role `viewer`. |
+| `GetCashForecast(until)` | The "Verfügbar" values (§7.4). `until` defaults to today + 30 days, must be after today and at most 366 days ahead (`InvalidForecastRange`). Collects the active cash, bank and savings accounts, the credit cards, their postings, the recurring entries, and the Stichtage already settled (from `external_ref`). Role `viewer`. |
 
 **Sync**
 
 | Use case | Effect |
 |----------|--------|
-| `PushChanges` | A batch from a client (new entries, reversals, corrections, account, recurring and budget changes, reconciliations). **Each item is applied on its own** (savepoint per item). The result lists every item as `created`, `duplicate` or `rejected` with a reason (e.g. `period_locked`). |
-| `PullChanges(book, cursor)` | Everything in the book with `sync_seq > cursor`, the new cursor, and warnings (e.g. skipped automatic bookings) |
+| `PushChanges` | A batch from a client (new entries, reversals, corrections, account, recurring and budget changes, reconciliations). Needs the role `editor` for the whole batch; every item belongs to the book of the batch. **Each item is applied on its own** (its own transaction, i.e. the savepoint per item) through the matching use case, in order. The result lists every item as `created` (applied now), `duplicate` (applied before, nothing changed) or `rejected` with an `error_code` (e.g. `period_locked`). New rows with a client id that exists with the same content are `duplicate`, so the same batch sent twice changes nothing; a versioned change sent again has an old version and is a `conflict`. |
+| `PullChanges(book, cursor)` | Everything in the book with `sync_seq > cursor`: the book itself (renamed or locked), members, accounts, entries with their postings, recurring entries with their lines, budgets, tombstones (removed recurring entries and budgets with `deleted_at`), the warnings of the server jobs (e.g. skipped automatic bookings), and the new cursor (the book's highest `sync_seq`). Cursor 0 returns the whole book. Rows of other books never appear. Role `viewer`. |
 
 ### 7.3 Example use case
 
@@ -556,7 +587,7 @@ it is tested with simple input data and no database. The query
 
 ---
 
-## 8. Interface layer (HTTP and CLI)
+## 8. API layer (HTTP and CLI)
 
 **Library:** [cpp-httplib](https://github.com/yhirose/cpp-httplib), a single
 header, fetched with CMake `FetchContent`. JSON is handled with
@@ -817,36 +848,47 @@ smartfi/
 └── src/
     ├── core/                                 ← library smartfi_core (no wx, no pqxx, no http)
     │   ├── domain/
-    │   │   ├── shared/      money, uuid, date, day_of_month, domain_error (+ *_test.cpp)
+    │   │   ├── shared/      money, uuid, date, day_of_month, account_name,
+    │   │   │                domain_error (+ *_test.cpp)
     │   │   ├── identity/    book, user, device, member_role,
     │   │   │                book_repository, user_repository, device_repository (+ *_test.cpp)
     │   │   ├── ledger/      account, account_type, account_subtype, credit_card_terms,
-    │   │   │                journal_entry, posting_policy,
+    │   │   │                posting, journal_entry, posting_policy,
     │   │   │                account_repository, journal_entry_repository (+ *_test.cpp)
     │   │   └── planning/    recurring_entry, recurrence_schedule, card_statement,
     │   │                    cash_forecast, budget,
     │   │                    recurring_entry_repository, budget_repository (+ *_test.cpp)
     │   └── application/
+    │       ├── errors, error_codes, authorization (+ *_test.cpp)
     │       ├── ports/       unit_of_work, clock, id_generator, password_hasher,
-    │       │                token_service, reporting_queries
-    │       ├── identity/    create_user, login, list_devices, revoke_device,
-    │       │                create_book, rename_book, set_lock_date (+ *_test.cpp)
+    │       │                token_service, reporting_queries, sync_queries,
+    │       │                job_warnings
+    │       ├── identity/    create_user, login, authenticate_token,
+    │       │                list_devices, revoke_device (+ *_test.cpp)
+    │       ├── books/       create_book, list_books, rename_book, set_lock_date,
+    │       │                chart_template, book_lookup (+ *_test.cpp)
     │       ├── ledger/      open_account, update_account, archive_account, book_entry,
-    │       │                reverse_entry, correct_entry, reconcile_posting (+ *_test.cpp)
+    │       │                reverse_entry, correct_entry, reconcile_posting,
+    │       │                account_support, entry_lookup (+ *_test.cpp)
     │       ├── planning/    create_recurring_entry, change_recurring_entry, …,
     │       │                run_due_recurring_entries, run_due_card_settlements,
     │       │                set_budget, remove_budget (+ *_test.cpp)
     │       ├── reporting/   get_account_balances, list_entries, monthly_report,
     │       │                budget_status, get_cash_forecast (+ *_test.cpp)
     │       ├── sync/        push_changes, pull_changes (+ *_test.cpp)
-    │       └── testing/     in_memory_unit_of_work, fixed_clock, sequential_id_generator, …
+    │       └── testing/     in_memory_unit_of_work, in_memory_reporting_queries,
+    │                        in_memory_sync_queries, fixed_clock, sequential_id_generator,
+    │                        plain_text_password_hasher, predictable_token_service,
+    │                        test_context, test_book, test_entries,
+    │                        test_recurring_entries (fixtures for the tests)
     ├── server/                               ← executable smartfi_server
     │   ├── infrastructure/
     │   │   ├── postgres/    pg_unit_of_work, pg_*_repository, pg_reporting_queries,
+    │   │   │                pg_sync_queries,
     │   │   │                migration_runner (+ *_test.cpp)
     │   │   ├── security/    argon2id_password_hasher, openssl_token_service (+ *_test.cpp)
     │   │   └── system/      system_clock, uuid_v7_generator, config, daily_jobs (+ *_test.cpp)
-    │   ├── interface/
+    │   ├── api/
     │   │   ├── http/        router, auth_middleware, error_mapper, json_mapping,
     │   │   │                auth_routes, book_routes, account_routes, entry_routes,
     │   │   │                planning_routes, report_routes, sync_routes (+ *_test.cpp)

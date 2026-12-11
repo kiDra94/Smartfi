@@ -32,6 +32,13 @@ class AccountCannotBeItsOwnParent : public DomainError {
     using DomainError::DomainError;
 };
 
+/// The parent account is unknown, in another book, of another type,
+/// archived, or below the account itself. Checked by the application layer.
+class InvalidParentAccount : public DomainError {
+  public:
+    using DomainError::DomainError;
+};
+
 /// Konto. Something entries are booked to: Bank, Wallet, Credit Card,
 /// Groceries, Salary, ...
 ///
