@@ -8,3 +8,8 @@ src/core/domain/ledger/account_repository.hpp
 src/core/domain/ledger/journal_entry_repository.hpp
 src/core/domain/planning/budget_repository.hpp
 src/core/domain/planning/recurring_entry_repository.hpp
+src/core/application/ports/clock.hpp
+src/core/application/ports/id_generator.hpp
+src/core/application/ports/password_hasher.hpp
+src/core/application/ports/token_service.hpp
+src/core/application/ports/unit_of_work.hpp
