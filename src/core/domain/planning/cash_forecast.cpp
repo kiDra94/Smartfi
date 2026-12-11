@@ -9,6 +9,9 @@
 #include "domain/planning/cash_forecast.hpp"
 
 #include <algorithm>
+#include <map>
+
+#include "domain/planning/card_statement.hpp"
 
 namespace smartfi::domain {
 
@@ -55,6 +58,96 @@ std::vector<UpcomingItem> recurring_items(const ForecastInput& input,
     return items;
 }
 
+struct Settlement {
+    Date statement;
+    Date payment;
+    Money amount;
+    bool estimated;
+};
+
+Date next_statement(const CreditCardTerms& terms, Date statement, int months) {
+    const Date month = Date::from_ymd(statement.year(), statement.month(), 1)
+                           .add_months(months);
+    return terms.statement_day().in(month.year(), month.month());
+}
+
+/// The recurring charges on the card (all lines on it, summed), on every due
+/// date in (today, horizon].
+std::vector<CardPosting> planned_card_postings(const ForecastInput& input,
+                                               const Uuid& card_id,
+                                               Date horizon) {
+    std::vector<CardPosting> planned;
+    const Date first_day = input.today.add_days(1);
+    for (const RecurringEntry& entry : input.recurring_entries) {
+        if (!entry.is_active() || entry.is_deleted() || !entry.next_due()) {
+            continue;
+        }
+        Money amount = Money::from_cents(0);
+        for (const Posting& line : entry.lines()) {
+            if (line.account_id == card_id) {
+                amount = amount + line.amount;
+            }
+        }
+        if (amount.is_zero()) {
+            continue;
+        }
+        const Date from = std::max(*entry.next_due(), first_day);
+        for (const Date& date : entry.schedule().occurrences(from, horizon)) {
+            planned.push_back({date, amount});
+        }
+    }
+    return planned;
+}
+
+/// Every settlement of the card with a payment date after today and a
+/// Stichtag up to the horizon, in order.
+std::vector<Settlement> card_settlements(const ForecastInput& input,
+                                         const ForecastCard& card,
+                                         const std::vector<CardPosting>& booked,
+                                         Date horizon) {
+    const CreditCardTerms& terms = card.terms;
+    const std::vector<CardPosting> planned =
+        planned_card_postings(input, card.id, horizon);
+    const Money zero = Money::from_cents(0);
+
+    std::vector<Settlement> result;
+    // one statement before the latest one, in case its payment is still open
+    Date statement = next_statement(
+        terms, terms.statement_date_on_or_before(input.today), -1);
+    for (; statement <= horizon;
+         statement = next_statement(terms, statement, 1)) {
+        const Date payment = terms.payment_date_for(statement);
+        if (payment <= input.today) {
+            continue;
+        }
+        if (statement <= input.today) {
+            const auto& settled = card.settled_statements;
+            if (std::find(settled.begin(), settled.end(), statement) !=
+                settled.end()) {
+                continue;
+            }
+            result.push_back({statement, payment,
+                              CardStatement::amount_due(booked, statement),
+                              false});
+            continue;
+        }
+        // estimate: simulate the card up to the end of the Stichtag
+        Money owed = CardStatement::owed_at_end_of(booked, statement);
+        for (const CardPosting& posting : planned) {
+            if (posting.date <= statement) {
+                owed = owed - posting.amount;
+            }
+        }
+        for (const Settlement& earlier : result) {
+            if (earlier.payment <= statement) {
+                owed = owed - earlier.amount;
+            }
+        }
+        result.push_back({statement, payment, owed > zero ? owed : zero, true});
+    }
+    return result;
+}
+
 }  // namespace
 
 ForecastResult CashForecast::calculate(const ForecastInput& input) {
@@ -68,6 +161,45 @@ ForecastResult CashForecast::calculate(const ForecastInput& input) {
     }
 
     ForecastResult result{input.until, {}, Money::from_cents(0)};
+
+    // card settlements, by settlement account
+    std::map<Uuid, std::vector<UpcomingItem>> settlement_items;
+    for (const ForecastCard& card : input.cards) {
+        std::vector<CardPosting> booked;
+        for (const ForecastPosting& posting : input.postings) {
+            if (posting.account_id == card.id) {
+                booked.push_back({posting.date, posting.amount});
+            }
+        }
+        // look a bit past until, so next_payment is found as well
+        const Date horizon = std::max(input.until, input.today.add_days(62));
+        const std::vector<Settlement> settlements =
+            card_settlements(input, card, booked, horizon);
+
+        CardForecast forecast{
+            card.id, card.name,
+            CardStatement::owed_at_end_of(booked, input.until),
+            Money::from_cents(0), std::nullopt};
+        forecast.remaining_limit = card.terms.limit() - forecast.owed;
+        for (const Settlement& settlement : settlements) {
+            if (settlement.amount.is_zero()) {
+                continue;
+            }
+            if (!forecast.next_payment) {
+                forecast.next_payment =
+                    NextPayment{settlement.payment, settlement.amount,
+                                settlement.estimated};
+            }
+            if (settlement.payment <= input.until) {
+                settlement_items[card.terms.settlement_account()].push_back(
+                    {settlement.payment, UpcomingKind::CardSettlement,
+                     card.name, -settlement.amount, settlement.estimated});
+            }
+        }
+        result.total_card_debt = result.total_card_debt + forecast.owed;
+        result.credit_cards.push_back(std::move(forecast));
+    }
+
     for (const ForecastAccount& account : input.accounts) {
         if (!is_shown(account.subtype)) {
             continue;
@@ -79,6 +211,11 @@ ForecastResult CashForecast::calculate(const ForecastInput& input) {
                                  recurring_items(input, account.id),
                                  Money::from_cents(0),
                                  false};
+        if (const auto it = settlement_items.find(account.id);
+            it != settlement_items.end()) {
+            forecast.upcoming.insert(forecast.upcoming.end(),
+                                     it->second.begin(), it->second.end());
+        }
         for (const ForecastPosting& posting : input.postings) {
             if (posting.account_id != account.id) {
                 continue;

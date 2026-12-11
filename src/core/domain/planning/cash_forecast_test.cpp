@@ -9,6 +9,7 @@
 
 #include <catch2/catch_test_macros.hpp>
 #include <string>
+#include <utility>
 #include <vector>
 
 using namespace smartfi::domain;
@@ -208,4 +209,176 @@ TEST_CASE("CashForecast: until must be within 0 to 366 days", "[domain]") {
     REQUIRE_NOTHROW(CashForecast::calculate(input));
     input.until = d("2026-12-08");  // today: nothing upcoming
     REQUIRE(CashForecast::calculate(input).total_available == m("1000"));
+}
+
+// ----------------------------------------------------------------- cards
+
+namespace {
+
+const Uuid kNetflix = test_uuid(23);
+const Uuid kShopping = test_uuid(24);
+
+ForecastCard visa(std::vector<Date> settled = {}) {
+    return {kVisa, "Visa",
+            CreditCardTerms{DayOfMonth{20}, DayOfMonth{28}, kBank, m("3000")},
+            std::move(settled)};
+}
+
+/// today 08.12., until 15.02., card owed 59.99, Netflix 13.99 every 15th on
+/// the card (backend-architecture.md 7.4).
+ForecastInput netflix_example() {
+    ForecastInput input{d("2026-12-08"), d("2027-02-15"), {}, {}, {}};
+    input.accounts = {{kBank, "Bank", AccountSubtype::Bank}};
+    input.postings = {{kBank, d("2026-12-01"), m("1000"), "Opening"},
+                      {kVisa, d("2026-11-25"), m("-59.99"), "Amazon"}};
+    input.recurring_entries = {
+        monthly(40, "Netflix", kNetflix, kVisa, "13.99", "2026-01-15")};
+    input.cards = {visa()};
+    return input;
+}
+
+CardForecast card(const ForecastResult& result) {
+    REQUIRE(result.credit_cards.size() == 1);
+    return result.credit_cards.front();
+}
+
+}  // namespace
+
+TEST_CASE("CashForecast: the Netflix example has exactly two settlements",
+          "[domain]") {
+    const ForecastResult result = CashForecast::calculate(netflix_example());
+    const AccountForecast bank = account(result, kBank);
+    REQUIRE(bank.upcoming == std::vector<UpcomingItem>{
+                                 {d("2026-12-28"), UpcomingKind::CardSettlement,
+                                  "Visa", m("-73.98"), true},
+                                 {d("2027-01-28"), UpcomingKind::CardSettlement,
+                                  "Visa", m("-13.99"), true}});
+    REQUIRE(bank.available == m("912.03"));
+}
+
+TEST_CASE("CashForecast: a passed Stichtag gives the exact amount",
+          "[domain]") {
+    ForecastInput input = netflix_example();
+    input.today = d("2026-12-22");
+    input.until = d("2026-12-31");
+    input.postings.push_back({kVisa, d("2026-12-15"), m("-13.99"), "Netflix"});
+    input.recurring_entries[0].mark_executed(d("2026-12-15"));
+    const AccountForecast bank = account(CashForecast::calculate(input), kBank);
+    REQUIRE(bank.upcoming == std::vector<UpcomingItem>{
+                                 {d("2026-12-28"), UpcomingKind::CardSettlement,
+                                  "Visa", m("-73.98"), false}});
+}
+
+TEST_CASE("CashForecast: a booked settlement is not subtracted again",
+          "[domain]") {
+    ForecastInput input = netflix_example();
+    input.today = d("2026-12-22");
+    input.until = d("2026-12-31");
+    input.cards = {visa({d("2026-12-20")})};
+    REQUIRE(account(CashForecast::calculate(input), kBank).upcoming.empty());
+}
+
+TEST_CASE("CashForecast: a future Stichtag is an estimate", "[domain]") {
+    ForecastInput input = netflix_example();
+    input.until = d("2026-12-31");
+    const AccountForecast bank = account(CashForecast::calculate(input), kBank);
+    REQUIRE(bank.upcoming.size() == 1);
+    REQUIRE(bank.upcoming[0].estimated);
+    REQUIRE(bank.upcoming[0].amount == m("-73.98"));
+}
+
+TEST_CASE("CashForecast: purchases after the last Stichtag are only owed",
+          "[domain]") {
+    ForecastInput input = netflix_example();
+    input.until = d("2026-12-31");
+    // booked with a future date, after the Stichtag 20.12.
+    input.postings.push_back({kVisa, d("2026-12-23"), m("-200"), "Shopping"});
+    const ForecastResult result = CashForecast::calculate(input);
+    REQUIRE(account(result, kBank).upcoming[0].amount == m("-73.98"));
+    REQUIRE(card(result).owed == m("259.99"));
+    REQUIRE(result.total_card_debt == m("259.99"));
+}
+
+TEST_CASE("CashForecast: owed, remaining limit and next payment", "[domain]") {
+    ForecastInput input = netflix_example();
+    input.until = d("2026-12-15");  // before the first payment
+    const ForecastResult result = CashForecast::calculate(input);
+    const CardForecast visa_card = card(result);
+    REQUIRE(visa_card.account_id == kVisa);
+    REQUIRE(visa_card.name == "Visa");
+    REQUIRE(visa_card.owed == m("59.99"));
+    REQUIRE(visa_card.remaining_limit == m("2940.01"));
+    REQUIRE(visa_card.next_payment ==
+            NextPayment{d("2026-12-28"), m("73.98"), true});
+    REQUIRE(result.total_card_debt == m("59.99"));
+    // the payment is after until, so nothing is subtracted
+    REQUIRE(account(result, kBank).upcoming.empty());
+}
+
+TEST_CASE("CashForecast: a card with 0 owed creates no item", "[domain]") {
+    ForecastInput input = netflix_example();
+    input.postings.pop_back();        // no debt
+    input.recurring_entries.clear();  // no charges
+    const ForecastResult result = CashForecast::calculate(input);
+    REQUIRE(account(result, kBank).upcoming.empty());
+    REQUIRE(card(result).owed == m("0"));
+    REQUIRE_FALSE(card(result).next_payment);
+    REQUIRE(result.total_card_debt == m("0"));
+}
+
+TEST_CASE("CashForecast: the example 1000 euro becomes -222.50", "[domain]") {
+    // today 22.12.: electricity and rent in 4 days, Visa Stichtag 20.12. passed
+    ForecastInput input{d("2026-12-22"), d("2026-12-28"), {}, {}, {}};
+    input.accounts = {{kBank, "Bank", AccountSubtype::Bank}};
+    input.postings = {{kBank, d("2026-12-01"), m("1000"), "Opening"},
+                      {kVisa, d("2026-12-05"), m("-342.50"), "Shopping"}};
+    input.recurring_entries = {
+        monthly(30, "Electricity", kPower, kBank, "80", "2026-01-26"),
+        monthly(31, "Rent", kRent, kBank, "800", "2026-01-26")};
+    input.cards = {visa()};
+
+    const ForecastResult result = CashForecast::calculate(input);
+    const AccountForecast bank = account(result, kBank);
+    REQUIRE(
+        bank.upcoming ==
+        std::vector<UpcomingItem>{
+            {d("2026-12-26"), UpcomingKind::Recurring, "Electricity", m("-80")},
+            {d("2026-12-26"), UpcomingKind::Recurring, "Rent", m("-800")},
+            {d("2026-12-28"), UpcomingKind::CardSettlement, "Visa",
+             m("-342.50"), false}});
+    REQUIRE(bank.available == m("-222.50"));
+    REQUIRE(bank.negative);
+    REQUIRE(result.total_available == m("-222.50"));
+    REQUIRE(result.total_card_debt == m("342.50"));
+    REQUIRE(card(result).remaining_limit == m("2657.50"));
+}
+
+TEST_CASE("CashForecast: Stichtag 28 and Abbuchung 5 in the next month",
+          "[domain]") {
+    ForecastInput input{d("2026-12-30"), d("2027-01-10"), {}, {}, {}};
+    input.accounts = {{kBank, "Bank", AccountSubtype::Bank}};
+    input.postings = {{kBank, d("2026-12-01"), m("500"), "Opening"},
+                      {kVisa, d("2026-12-27"), m("-40"), "Shop"},
+                      {kVisa, d("2026-12-29"), m("-5"), "Coffee"}};
+    input.cards = {
+        {kVisa,
+         "Visa",
+         CreditCardTerms{DayOfMonth{28}, DayOfMonth{5}, kBank, m("1000")},
+         {}}};
+    const ForecastResult result = CashForecast::calculate(input);
+    REQUIRE(account(result, kBank).upcoming ==
+            std::vector<UpcomingItem>{{d("2027-01-05"),
+                                       UpcomingKind::CardSettlement, "Visa",
+                                       m("-40"), false}});
+    REQUIRE(card(result).owed == m("45"));
+}
+
+TEST_CASE("CashForecast: a settlement goes to the card's settlement account",
+          "[domain]") {
+    ForecastInput input = netflix_example();
+    input.accounts.push_back({kWallet, "Wallet", AccountSubtype::Cash});
+    input.postings.push_back({kWallet, d("2026-12-01"), m("50"), "ATM"});
+    const ForecastResult result = CashForecast::calculate(input);
+    REQUIRE(account(result, kWallet).upcoming.empty());
+    REQUIRE(account(result, kBank).upcoming.size() == 2);
 }
