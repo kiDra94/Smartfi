@@ -53,3 +53,20 @@ TEST_CASE("InMemoryReportingQueries: list_entries filters and pages",
     REQUIRE(page.total == 1);
     REQUIRE(page.entries.empty());
 }
+
+TEST_CASE("InMemoryReportingQueries: postings of some accounts",
+          "[application]") {
+    TestEntries t;
+    const auto wallet = t.account_id("Wallet");
+    const auto rows = t.queries.postings_of(t.book_id, {wallet});
+    REQUIRE(rows.size() == 1);
+    REQUIRE(rows[0].entry_id == t.billa);
+    REQUIRE(rows[0].account_id == wallet);
+    REQUIRE(rows[0].amount == Money::parse("-12.50"));
+    REQUIRE(rows[0].description == "Billa");
+    REQUIRE_FALSE(rows[0].external_ref);
+    REQUIRE(t.queries.postings_of(t.book_id, {t.account_id("Bank")}).empty());
+    REQUIRE(
+        t.queries.postings_of(t.book_id, {wallet, t.account_id("Groceries")})
+            .size() == 2);
+}

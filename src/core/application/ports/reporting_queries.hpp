@@ -28,6 +28,18 @@ struct AccountSum {
     bool operator==(const AccountSum&) const = default;
 };
 
+/// One posting with the data of its entry.
+struct PostingRow {
+    domain::Uuid entry_id;
+    domain::Uuid account_id;
+    domain::Date date;
+    domain::Money amount;
+    std::string description;
+    std::optional<std::string> external_ref;
+
+    bool operator==(const PostingRow&) const = default;
+};
+
 struct EntryFilter {
     std::optional<domain::Date> from = std::nullopt;
     std::optional<domain::Date> to = std::nullopt;
@@ -60,6 +72,12 @@ class ReportingQueries {
 
     virtual EntryPage list_entries(const domain::Uuid& book_id,
                                    const EntryFilter& filter) = 0;
+
+    /// Every posting of the book on one of the accounts, also future-dated
+    /// ones, oldest first.
+    virtual std::vector<PostingRow> postings_of(
+        const domain::Uuid& book_id,
+        const std::vector<domain::Uuid>& account_ids) = 0;
 };
 
 }  // namespace smartfi::application

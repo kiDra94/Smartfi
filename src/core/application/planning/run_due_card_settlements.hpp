@@ -29,6 +29,10 @@ struct RunDueCardSettlementsResult {
 std::string card_settlement_ref(const domain::Uuid& card_id,
                                 domain::Date statement_date);
 
+/// The part of card_settlement_ref before the Stichtag:
+/// "card-settlement:<card>:".
+std::string card_settlement_prefix(const domain::Uuid& card_id);
+
 /// Runs on the server only. For every active credit card of every book and
 /// every Stichtag whose payment day has been reached, it books
 /// card +amount / settlement account -amount on the payment day (source

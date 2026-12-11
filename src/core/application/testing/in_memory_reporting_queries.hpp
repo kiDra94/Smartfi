@@ -26,6 +26,10 @@ class InMemoryReportingQueries : public ReportingQueries {
     EntryPage list_entries(const domain::Uuid& book_id,
                            const EntryFilter& filter) override;
 
+    std::vector<PostingRow> postings_of(
+        const domain::Uuid& book_id,
+        const std::vector<domain::Uuid>& account_ids) override;
+
   private:
     const InMemoryDatabase& database_;
 };

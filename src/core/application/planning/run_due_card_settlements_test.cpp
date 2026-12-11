@@ -148,3 +148,12 @@ TEST_CASE("RunDueCardSettlements: a locked payment day is warned once",
     REQUIRE(t.run.execute().warnings.empty());
     REQUIRE(t.read().warnings().list(t.book_id).size() == 1);
 }
+
+TEST_CASE("card_settlement_ref: prefix plus Stichtag", "[application]") {
+    const auto card =
+        smartfi::domain::Uuid::parse("0193b2c4-7e1a-7c3e-9a51-2f6d8e0b4a11");
+    REQUIRE(card_settlement_prefix(card) ==
+            "card-settlement:0193b2c4-7e1a-7c3e-9a51-2f6d8e0b4a11:");
+    REQUIRE(card_settlement_ref(card, Date::parse("2026-12-20")) ==
+            card_settlement_prefix(card) + "2026-12-20");
+}
