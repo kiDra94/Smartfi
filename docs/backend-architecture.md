@@ -296,7 +296,7 @@ class JournalEntry {
 |---------|---------|
 | `PostingPolicy` | Checks an entry before it is booked: every account exists, belongs to the same book and isn't archived, and the date is after the book's lock date. |
 | `RecurrenceSchedule` | Works out the occurrence dates of a schedule between two dates (handles the "31st = last day" rule and `repeat_every`). |
-| `CardStatement` | For a card and a date: the statement date, the payment date, and the **amount due** from the card's postings up to the statement date. |
+| `CardStatement` | For a card and a date: the statement date, the payment date, and the **amount due** from the card's postings up to the statement date (`latest`). `owed_at_end_of(postings, date)` = minus the sum of the card postings up to and including the date; `amount_due` is that value at the Stichtag, but never below 0. |
 | `CashForecast` | The "Verfügbar" calculation (§7.4). Takes balances, recurring entries, card data and future-dated entries as plain input data, and returns per-account and total results. |
 
 ### 6.4 Domain errors
