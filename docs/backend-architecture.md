@@ -247,7 +247,7 @@ class Money {
 
   The **same account may appear more than once**, for example lines with
   different VAT rates.
-- **Immutable** once created. No setters.
+- **Immutable** once created. No setters. `with_recurring_ref(ref)`, `with_external_ref(ref)` and `numbered(n)` return changed copies for the server jobs and the repository.
 - `make_reversal(new_id, date)` returns an entry with negated postings (same line numbers and memos), the description `"Storno: <original description>"`, source `Manual` and `reverses = id`. A reversal cannot be reversed again (`CannotReverseReversal`).
 - `make_correction(new_id, date, description, postings)` returns the
   replacement entry with `corrects = id`. The use case books it together with
@@ -309,7 +309,7 @@ All errors inherit from `DomainError : std::runtime_error`:
   `InvalidDayOfMonth`, `InvalidAccountName`
 - `PeriodLocked`, `LockDateMovesBackward`, `AlreadyReversed`, `CannotReverseReversal`,
   `CorrectionRequiresReversal`, `BudgetRequiresExpenseAccount`
-- `InvalidEmail`, `InvalidDisplayName`, `InvalidDeviceName`
+- `InvalidEmail`, `InvalidDisplayName`, `InvalidDeviceName`, `UnknownMemberRole`
 - `InvalidRecurrence`, `InvalidBudget`, `InvalidForecastRange`
 
 The application layer adds `NotFound`, `Conflict`, `Forbidden` and
@@ -321,7 +321,7 @@ Pure interfaces: only pure virtual functions, listed in `tools/test_exempt.txt`.
 
 | Interface | Functions |
 |---|---|
-| `BookRepository` | `find(id)`, `list_for_user(user_id)`, `add(book, owner_id)`, `save(book)` |
+| `BookRepository` | `find(id)`, `list_for_user(user_id)`, `add(book, owner_id)` (also the owner membership), `save(book)`, `role_of(book_id, user_id) → optional MemberRole` |
 | `AccountRepository` | `find(book_id, id)`, `list(book_id)`, `add(account)`, `save(account, expected_version) → bool` (false if the stored version changed: optimistic locking) |
 | `JournalEntryRepository` | `find(book_id, id)`, `is_reversed(book_id, id)`, `exists_external_ref(book_id, ref)`, `add(entry) → number` (append only, returns the Belegnummer) |
 | `UserRepository` | `find(id)`, `find_by_email(email)`, `add(user)` |
@@ -367,6 +367,15 @@ used for logging and, later, notifications ("Miete wurde gebucht").
 | `PasswordHasher` | `hash(password)`, `verify(password, hash)` | `Argon2idPasswordHasher` (libargon2) | `PlainTextPasswordHasher` |
 | `TokenService` | `new_token()` → random 32 bytes (base64url), `hash(token)` → SHA-256 | `OpenSslTokenService` | `PredictableTokenService` |
 | `ReportingQueries` | Read models (balances, lists, report data, forecast input) | `PgReportingQueries` (SQL) | `InMemoryReportingQueries` |
+
+**Roles.** `MemberRole` is `viewer < editor < accountant < owner`; each role may do everything the roles before it may do. Every use case on a book starts with `require_role(uow, user, book_id, role)`, which throws `Forbidden` if the user is not a member or the role is too low. A book that does not exist is `Forbidden` too, so nobody learns which book ids exist.
+
+**Errors of the application layer** (`application/errors.hpp`, all derived from `ApplicationError`): `NotFound` (404), `Conflict` (409, an old `version` or an id / name that is taken), `Forbidden` (403), `InvalidCredentials` (401, the same for a wrong email, password or token). Domain rule violations stay `DomainError`.
+
+**Test doubles** (`application/testing/`):
+
+- `InMemoryUnitOfWork` works on a copy of an `InMemoryDatabase`. `commit()` writes the copy back and stamps every row it wrote with one new `sync_seq` per book; without `commit()` the copy is thrown away. Belegnummern are counted per book in the copy, so a rollback leaves no gap.
+- `FixedClock` (a set day), `SequentialIdGenerator` (`00000000-0000-7000-8000-000000000001`, …), `PlainTextPasswordHasher` (`hash("x") = "plain:x"`), `PredictableTokenService` (`token-1`, `token-2`, …; `hash(t) = "hash:" + t`).
 
 ### 7.2 Use cases
 
