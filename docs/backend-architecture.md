@@ -415,7 +415,7 @@ Account rules that need other accounts (`application/ledger/account_support`):
 - The name is unique among the **active** accounts of the book, upper / lower case ignored (`Conflict`).
 - The parent is an active account of the same book and type, and not the account itself or one of its children (`InvalidParentAccount`).
 - The settlement account of a credit card is an active `Asset` of the same book (`InvalidCreditCardTerms`).
-| `BookEntry` | id (client UUID), date, description, postings | Checks with `PostingPolicy` and stores the entry; the server assigns the Belegnummer. **Idempotent:** if the same id already exists with identical content, it does nothing; with different content it raises `Conflict`. |
+| `BookEntry` | id (client UUID), date, description, postings | Checks with `PostingPolicy` and stores the entry; the server assigns the Belegnummer. **Idempotent:** if the same id already exists with identical content (date, description, source, references and postings incl. memos), it returns the stored Belegnummer with `created = false`; with different content it raises `Conflict`. Needs the role `editor`; a failed entry uses no Belegnummer. |
 | `ReverseEntry` | entry id, new id, date | Storno |
 | `CorrectEntry` | entry id, new ids, new entry data | Reversal + replacement (`corrects_id`) in **one** transaction |
 | `ReconcilePosting` | entry id, line no, date or null | Sets `reconciled_on`, the only allowed change to a stored entry |
