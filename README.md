@@ -18,6 +18,10 @@ Pre-compiled binaries will be available here once the first stable version is re
 * **Native Performance:** Built with C++ and wxWidgets for a fast and resource-efficient experience.
 
 
+## Design
+
+The UI design lives in [`design/`](design/README.md) (HTML mockups, design tokens, approved screenshots). The screens are reviewed in the Figma file [SmartFi](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye); the list of all screens is in [`docs/ui-screens.md`](docs/ui-screens.md).
+
 ## Tech-Stack
 
 * **Language:** C++17

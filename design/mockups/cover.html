@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Cover – SmartFi UI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @font-face { font-family: 'Inter'; src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: #fafafb; color: #1f1f23; font-size: 15px; -webkit-font-smoothing: antialiased; }
+  .page { width: 1440px; padding: 64px 72px 72px; }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .logo { width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(135deg, #3584e4, #1c63c4); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 26px; }
+  h1 { font-size: 44px; font-weight: 800; letter-spacing: -0.02em; }
+  .lead { color: #5e5e66; font-size: 18px; margin-top: 10px; max-width: 900px; line-height: 1.5; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 36px 0 44px; }
+  .fact { background: #fff; border-radius: 14px; padding: 18px 20px; box-shadow: 0 0 0 1px rgba(0,0,6,.05), 0 2px 6px rgba(0,0,6,.06); }
+  .fact .k { color: #5e5e66; font-size: 13px; font-weight: 500; }
+  .fact .v { font-size: 17px; font-weight: 650; margin-top: 6px; }
+  h2 { font-size: 22px; font-weight: 700; margin: 0 0 14px; }
+  .cols { display: grid; grid-template-columns: 1.5fr 1fr; gap: 28px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0,0,6,.05), 0 2px 6px rgba(0,0,6,.06); }
+  th { text-align: left; font-size: 12.5px; color: #5e5e66; font-weight: 600; padding: 12px 16px; background: #f3f3f5; }
+  td { padding: 11px 16px; border-top: 1px solid rgba(0,0,6,.06); vertical-align: top; }
+  td.id { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13.5px; font-weight: 600; color: #1c63c4; white-space: nowrap; }
+  .kind { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+  .native { background: #ebebed; color: #3d3d44; }
+  .web { background: #dcebfd; color: #1a4f99; }
+  .status { font-size: 12px; color: #5e5e66; white-space: nowrap; }
+  .gap { color: #9c5b00; }
+  .note { color: #5e5e66; font-size: 13.5px; margin-top: 12px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="brand"><div class="logo">S</div><h1>SmartFi – UI-Design</h1></div>
+  <p class="lead">Desktop-App (wxWidgets mit WebView) und Handy-App (PWA) für die doppelte Buchführung. Die Entwürfe sind HTML-Mockups im Repo (<b>design/</b>); diese Datei dient nur zum Anschauen und Freigeben.</p>
+
+  <div class="facts">
+    <div class="fact"><div class="k">Stil</div><div class="v">Variante B – libadwaita-Stil</div></div>
+    <div class="fact"><div class="k">Sprache</div><div class="v">Deutsch, Englisch als 2. Sprache</div></div>
+    <div class="fact"><div class="k">Größen</div><div class="v">1440 × 900 · 1000 × 800 · 390 × 844</div></div>
+    <div class="fact"><div class="k">Themes</div><div class="v">Hell und dunkel</div></div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h2>Desktop</h2>
+      <table>
+        <tr><th>ID</th><th>Bildschirm</th><th>Art</th><th>Inhalt</th><th>Status</th></tr>
+        <tr><td class="id">D-SHELL</td><td>Hauptfenster</td><td><span class="kind native">nativ</span> <span class="kind web">WebView</span></td><td>Menü, Toolbar, Sync-Status, Navigation</td><td class="status">offen</td></tr>
+        <tr><td class="id">D-LOGIN</td><td>Anmeldung</td><td><span class="kind native">nativ</span></td><td>Server, E-Mail, Passwort, Fehler</td><td class="status">offen</td></tr>
+        <tr><td class="id">D-ENTRY</td><td>Buchung</td><td><span class="kind native">nativ</span></td><td>Ausgabe, Einnahme, Umbuchung, erweitert; Korrigieren</td><td class="status">offen</td></tr>
+        <tr><td class="id">D-ACCOUNT</td><td>Konto</td><td><span class="kind native">nativ</span></td><td>Kontenart, Unterart, Kreditkartendaten</td><td class="status">offen</td></tr>
+        <tr><td class="id">D-RECUR</td><td>Daueraufträge</td><td><span class="kind native">nativ</span></td><td>Liste, anlegen, ändern, deaktivieren</td><td class="status">offen</td></tr>
+        <tr><td class="id">D-REJECTED</td><td>Abgelehnte Buchungen</td><td><span class="kind native">nativ</span></td><td>Grund, neu buchen</td><td class="status">offen</td></tr>
+        <tr><td class="id">D-DASH</td><td>Übersicht</td><td><span class="kind web">WebView</span></td><td>Verfügbar, Kartenschuld, Konten, Diagramme, Budgets</td><td class="status">Stil gewählt</td></tr>
+        <tr><td class="id">D-ENTRIES</td><td>Buchungen</td><td><span class="kind web">WebView</span></td><td>Filter, Storno, Korrektur</td><td class="status">offen</td></tr>
+        <tr><td class="id">D-REPORTS</td><td>Berichte</td><td><span class="kind web">WebView</span></td><td>Monatsbericht, Budgetstatus</td><td class="status gap">offen · kein Issue</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>Handy</h2>
+      <table>
+        <tr><th>ID</th><th>Bildschirm</th><th>Inhalt</th><th>Status</th></tr>
+        <tr><td class="id">P-LOGIN</td><td>Anmeldung</td><td>E-Mail, Passwort</td><td class="status">offen</td></tr>
+        <tr><td class="id">P-DASH</td><td>Übersicht</td><td>Verfügbar, Kartenschuld, offline „Stand“</td><td class="status">offen</td></tr>
+        <tr><td class="id">P-QUICK</td><td>Schnellbuchung</td><td>3 Felder + Konto</td><td class="status">offen</td></tr>
+        <tr><td class="id">P-OUTBOX</td><td>Warteschlange</td><td>Wartende und abgelehnte Buchungen</td><td class="status">offen</td></tr>
+        <tr><td class="id">P-ENTRIES</td><td>Buchungen</td><td>Suche, Stornieren</td><td class="status">offen</td></tr>
+      </table>
+      <p class="note">Nativ = wx-Dialog im System-Theme (Breeze), als Wireframe entworfen.<br>WebView und Handy nutzen das gemeinsame Design-System (<b>design/tokens.css</b>).</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>
