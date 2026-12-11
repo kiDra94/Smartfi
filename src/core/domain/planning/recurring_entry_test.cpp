@@ -7,9 +7,12 @@
 
 #include "domain/planning/recurring_entry.hpp"
 
+#include "domain/planning/recurring_entry_repository.hpp"
+
 #include <catch2/catch_test_macros.hpp>
 #include <optional>
 #include <string>
+#include <type_traits>
 #include <vector>
 
 using smartfi::domain::Date;
@@ -19,12 +22,23 @@ using smartfi::domain::Money;
 using smartfi::domain::Posting;
 using smartfi::domain::RecurrenceSchedule;
 using smartfi::domain::RecurringEntry;
+using smartfi::domain::RecurringEntryRepository;
 using smartfi::domain::TooFewPostings;
 using smartfi::domain::UnbalancedEntry;
 using smartfi::domain::Uuid;
 using smartfi::domain::ZeroPosting;
 
 namespace {
+
+class FakeRecurringEntryRepository : public RecurringEntryRepository {
+  public:
+    std::optional<RecurringEntry> find(const Uuid&, const Uuid&) override {
+        return std::nullopt;
+    }
+    std::vector<RecurringEntry> list(const Uuid&) override { return {}; }
+    void add(const RecurringEntry&) override {}
+    bool save(const RecurringEntry&, std::int32_t) override { return true; }
+};
 
 const Uuid kEntry = Uuid::parse("00000000-0000-7000-8000-000000000001");
 const Uuid kBook = Uuid::parse("00000000-0000-7000-8000-000000000002");
@@ -224,4 +238,12 @@ TEST_CASE("RecurringEntry: remove sets the deleted flag once", "[domain]") {
     entry.remove();
     REQUIRE(entry.is_deleted());
     REQUIRE(entry.version() == 2);
+}
+
+TEST_CASE("RecurringEntryRepository: is an interface that can be implemented",
+          "[domain]") {
+    STATIC_REQUIRE(std::is_abstract_v<RecurringEntryRepository>);
+    STATIC_REQUIRE_FALSE(std::is_abstract_v<FakeRecurringEntryRepository>);
+    FakeRecurringEntryRepository repository;
+    REQUIRE(repository.list(kBook).empty());
 }
