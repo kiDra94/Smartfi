@@ -304,7 +304,7 @@ class JournalEntry {
 All errors inherit from `DomainError : std::runtime_error`:
 
 - `UnbalancedEntry`, `TooFewPostings`, `ZeroPosting`, `InvalidLineNumber`
-- `UnknownAccount`, `AccountArchived`, `AccountFromOtherBook`, `SubtypeNotAllowedForType`, `UnknownAccountType`, `UnknownAccountSubtype`, `AccountCannotBeItsOwnParent`
+- `UnknownAccount`, `AccountArchived`, `AccountFromOtherBook`, `SubtypeNotAllowedForType`, `UnknownAccountType`, `UnknownAccountSubtype`, `AccountCannotBeItsOwnParent`, `InvalidParentAccount`
 - `InvalidCreditCardTerms`, `InvalidMoney`, `MoneyOverflow`, `InvalidUuid`, `InvalidDate`,
   `InvalidDayOfMonth`, `InvalidAccountName`
 - `PeriodLocked`, `LockDateMovesBackward`, `AlreadyReversed`, `CannotReverseReversal`,
@@ -406,9 +406,15 @@ Default chart of accounts (`application/books/chart_template`):
 
 | Use case | Input | Effect |
 |----------|-------|--------|
-| `OpenAccount` | name, type, subtype, optional card terms, optional opening balance + date | Creates the account. If there is an opening balance, also books an entry against `Equity:Opening Balances`. |
-| `UpdateAccount` | id, version, name / parent / card terms / favorite | Optimistic lock on `version` |
-| `ArchiveAccount` | id | – |
+| `OpenAccount` | optional client id, name, type, subtype, optional card terms, parent, number, opening balance + date (default today) | Creates the account. An opening balance other than 0 (entered as shown, e.g. a card that owes 200 € is +200) is booked against `Equity:Opening Balances` with `source = opening_balance` in the same commit; if that account was renamed or archived, a new one is opened. |
+| `UpdateAccount` | id, version, name / parent / card terms / favorite | Optimistic lock on `version`: an old version is a `Conflict`. Only the given fields change; no change keeps the version. |
+| `ArchiveAccount` | id | Archiving twice changes nothing. |
+
+Account rules that need other accounts (`application/ledger/account_support`):
+
+- The name is unique among the **active** accounts of the book, upper / lower case ignored (`Conflict`).
+- The parent is an active account of the same book and type, and not the account itself or one of its children (`InvalidParentAccount`).
+- The settlement account of a credit card is an active `Asset` of the same book (`InvalidCreditCardTerms`).
 | `BookEntry` | id (client UUID), date, description, postings | Checks with `PostingPolicy` and stores the entry; the server assigns the Belegnummer. **Idempotent:** if the same id already exists with identical content, it does nothing; with different content it raises `Conflict`. |
 | `ReverseEntry` | entry id, new id, date | Storno |
 | `CorrectEntry` | entry id, new ids, new entry data | Reversal + replacement (`corrects_id`) in **one** transaction |
