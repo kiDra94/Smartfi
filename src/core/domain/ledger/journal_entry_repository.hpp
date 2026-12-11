@@ -34,6 +34,10 @@ class JournalEntryRepository {
 
     /// Stores the entry and returns the Belegnummer it got (gapless per book).
     virtual std::int64_t add(const JournalEntry& entry) = 0;
+
+    /// Stores reconciled_on of all lines of a stored entry; nothing else of
+    /// an entry can change. Bumps the entry's sync_seq.
+    virtual void save_reconciliation(const JournalEntry& entry) = 0;
 };
 
 }  // namespace smartfi::domain

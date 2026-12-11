@@ -7,9 +7,11 @@
 
 #pragma once
 
+#include <optional>
 #include <string>
 #include <vector>
 
+#include "domain/shared/date.hpp"
 #include "domain/shared/domain_error.hpp"
 #include "domain/shared/money.hpp"
 #include "domain/shared/uuid.hpp"
@@ -46,6 +48,9 @@ struct Posting {
     Uuid account_id;
     Money amount;
     std::string memo;
+    /// Abstimmung: the day the line was checked against the bank statement.
+    /// The only thing that can change after the entry is stored.
+    std::optional<Date> reconciled_on = std::nullopt;
 
     bool operator==(const Posting&) const = default;
 };

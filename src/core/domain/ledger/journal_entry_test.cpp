@@ -40,6 +40,7 @@ class FakeJournalEntryRepository : public JournalEntryRepository {
         return false;
     }
     std::int64_t add(const JournalEntry&) override { return 1; }
+    void save_reconciliation(const JournalEntry&) override {}
 };
 
 Uuid test_uuid(int n) {
@@ -308,4 +309,17 @@ TEST_CASE("JournalEntry: references for automatic bookings", "[domain]") {
     const JournalEntry settled = e.with_external_ref("card-settlement:x:y");
     REQUIRE(settled.external_ref() == "card-settlement:x:y");
     REQUIRE(settled.postings() == e.postings());
+}
+
+TEST_CASE("JournalEntry: reconciled sets the date of one line", "[domain]") {
+    const JournalEntry e =
+        entry({{1, kGroceries, m("5"), ""}, {2, kWallet, m("-5"), ""}});
+    const auto day = smartfi::domain::Date::parse("2026-12-10");
+    const JournalEntry checked = e.reconciled(2, day);
+    REQUIRE(checked.postings()[1].reconciled_on == day);
+    REQUIRE_FALSE(checked.postings()[0].reconciled_on);
+    REQUIRE_FALSE(e.postings()[1].reconciled_on);
+    REQUIRE_FALSE(
+        checked.reconciled(2, std::nullopt).postings()[1].reconciled_on);
+    REQUIRE_THROWS_AS(e.reconciled(3, day), smartfi::domain::InvalidLineNumber);
 }
