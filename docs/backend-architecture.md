@@ -370,7 +370,7 @@ used for logging and, later, notifications ("Miete wurde gebucht").
 | `IdGenerator` | `next()` → `Uuid` | `UuidV7Generator` | `SequentialIdGenerator` |
 | `PasswordHasher` | `hash(password)`, `verify(password, hash)` | `Argon2idPasswordHasher` (libargon2) | `PlainTextPasswordHasher` |
 | `TokenService` | `new_token()` → random 32 bytes (base64url), `hash(token)` → SHA-256 | `OpenSslTokenService` | `PredictableTokenService` |
-| `ReportingQueries` | Read models (balances, lists, report data, forecast input) | `PgReportingQueries` (SQL) | `InMemoryReportingQueries` |
+| `ReportingQueries` | Read models, outside a `UnitOfWork`: `sums(book, from, to)` (raw sum per account), `list_entries(book, filter)` (page + total); more read models follow with the reports | `PgReportingQueries` (SQL) | `InMemoryReportingQueries` |
 
 **Roles.** `MemberRole` is `viewer < editor < accountant < owner`; each role may do everything the roles before it may do. Every use case on a book starts with `require_role(uow, user, book_id, role)`, which throws `Forbidden` if the user is not a member or the role is too low. A book that does not exist is `Forbidden` too, so nobody learns which book ids exist.
 
@@ -441,8 +441,8 @@ If an automatic booking cannot be booked, e.g. because it falls into a locked pe
 
 | Query | Returns |
 |-------|---------|
-| `GetAccountBalances(as_of)` | Every account with its balance, shown with the display sign |
-| `ListEntries(filter)` | Entries filtered by date range, account and text, with paging |
+| `GetAccountBalances(as_of)` | Every account (archived ones included) with its balance up to `as_of` (default today), shown with the display sign: a salary and a card debt ("owed") are positive. Role `viewer`. |
+| `ListEntries(filter)` | Entries filtered by date range, account and text (description or memo, case ignored), newest first (date, then Belegnummer). `limit` 1–200 (default 50), `offset`, and the `total` without paging. Role `viewer`. |
 | `MonthlyReport(year, month)` | Income and expense per account, net result, change per asset account |
 | `BudgetStatus(year, month)` | Limit, amount spent and percentage for each budget |
 | `GetCashForecast(until)` | The "Verfügbar" values (§7.4) |

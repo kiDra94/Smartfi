@@ -8,6 +8,7 @@
 #pragma once
 
 #include "application/testing/fixed_clock.hpp"
+#include "application/testing/in_memory_reporting_queries.hpp"
 #include "application/testing/in_memory_unit_of_work.hpp"
 #include "application/testing/plain_text_password_hasher.hpp"
 #include "application/testing/predictable_token_service.hpp"
@@ -23,6 +24,7 @@ struct TestContext {
     SequentialIdGenerator ids;
     PlainTextPasswordHasher hasher;
     PredictableTokenService tokens;
+    InMemoryReportingQueries queries{database};
 
     /// A transaction to look at the stored data in a test.
     InMemoryUnitOfWork read() { return InMemoryUnitOfWork{database}; }
