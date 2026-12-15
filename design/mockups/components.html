@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Components – SmartFi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<style>
+  .page { width: 1440px; padding: 56px 64px 64px; }
+  h1 { font-size: var(--text-3xl); line-height: var(--text-3xl--line-height); font-weight: 800; letter-spacing: -0.02em; }
+  .lead { color: var(--color-text-muted); font-size: var(--text-md); margin: 8px 0 28px; }
+  .comp { display: grid; grid-template-columns: 300px 1fr; gap: 32px; padding: 26px 0; border-top: 1px solid var(--color-line); }
+  .comp h2 { font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: 700; }
+  .comp .use { color: var(--color-text-muted); font-size: var(--text-sm); line-height: 20px; margin-top: 6px; }
+  .comp .use b { color: var(--color-text); font-weight: 600; }
+  .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+  .st { display: flex; flex-direction: column; gap: 8px; }
+  .st > .cap { font-size: var(--text-xs); color: var(--color-text-muted); font-family: var(--font-mono); }
+  .w260 { width: 260px; } .w300 { width: 300px; } .w340 { width: 340px; } .w420 { width: 420px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Komponenten</h1>
+  <p class="lead" id="lead">design/components.css · nur Tokens aus design/tokens.css · alle Zustände nebeneinander</p>
+
+  <section class="comp">
+    <div><h2>Button</h2><p class="use"><b>Primär</b> für die eine Hauptaktion eines Bereichs (Speichern, Anmelden). <b>Sekundär</b> für Nebenaktionen, <b>Ghost</b> für Links in Karten, <b>Gefahr</b> für Stornieren und Löschen. Am Handy die Touch-Größe (44 px).</p></div>
+    <div class="row">
+      <div class="st"><span class="cap">primär · default / hover / focus / disabled</span><div class="row"><span class="btn btn--primary">Speichern</span><span class="btn btn--primary is-hover">Speichern</span><span class="btn btn--primary is-focus">Speichern</span><span class="btn btn--primary is-disabled">Speichern</span></div></div>
+      <div class="st"><span class="cap">sekundär</span><div class="row"><span class="btn">Abbrechen</span><span class="btn is-hover">Abbrechen</span><span class="btn is-focus">Abbrechen</span><span class="btn is-disabled">Abbrechen</span></div></div>
+      <div class="st"><span class="cap">ghost · gefahr · mit Icon</span><div class="row"><span class="btn btn--ghost">Alle Konten</span><span class="btn btn--danger">Stornieren</span><span class="btn btn--danger is-hover">Stornieren</span><span class="btn btn--primary"><span class="i">＋</span>Neue Buchung</span></div></div>
+      <div class="st"><span class="cap">handy · touch 44 px · FAB 56 px</span><div class="row" style="align-items:center"><span class="btn btn--primary btn--touch">Speichern</span><span class="btn btn--touch">Abbrechen</span><span class="btn btn--primary btn--fab">＋</span></div></div>
+    </div>
+  </section>
+
+  <section class="comp">
+    <div><h2>Betragsfeld</h2><p class="use">Für jeden Betrag. Rechtsbündig, Ziffern gleich breit. Akzeptiert <b>12,34</b> und 12.34, zeigt beim Verlassen <b>1.234,50</b>. Negative Werte nur dort, wo sie Sinn haben (erweiterte Buchung), mit echtem Minus „−“. Handy: groß, öffnet die Zahlentastatur.</p></div>
+    <div class="row">
+      <div class="st w260"><span class="cap">leer</span><div class="field"><span class="label">Betrag</span><div class="input input--amount"><span class="grow ph">0,00</span><span class="suffix">€</span></div></div></div>
+      <div class="st w260"><span class="cap">focus · Eingabe „12,34“</span><div class="field"><span class="label">Betrag</span><div class="input input--amount is-focus"><span class="grow">12,34<span class="caret"></span></span><span class="suffix">€</span></div></div></div>
+      <div class="st w260"><span class="cap">negativ (erweitert)</span><div class="field"><span class="label">Haben</span><div class="input input--amount"><span class="grow amount--negative">−342,50</span><span class="suffix">€</span></div></div></div>
+      <div class="st w260"><span class="cap">fehler</span><div class="field"><span class="label">Betrag</span><div class="input input--amount is-error"><span class="grow">12,345</span><span class="suffix">€</span></div><span class="error-text">Höchstens 2 Nachkommastellen.</span></div></div>
+      <div class="st w260"><span class="cap">disabled</span><div class="field"><span class="label">Betrag</span><div class="input input--amount is-disabled"><span class="grow">800,00</span><span class="suffix">€</span></div><span class="hint">Aus dem Dauerauftrag.</span></div></div>
+      <div class="st w340"><span class="cap">handy · groß</span><div class="input input--big is-focus"><span class="prefix" style="font-size:var(--text-xl)">€</span><span class="grow" style="text-align:right">42,30<span class="caret"></span></span></div></div>
+    </div>
+  </section>
+
+  <section class="comp">
+    <div><h2>Kontoauswahl</h2><p class="use">Überall, wo ein Konto gewählt wird. Gruppiert nach Kontenart, Favoriten zuerst, mit Saldo. Bietet nur passende Konten an (z. B. nur Ausgabenkonten beim Budget). Archivierte Konten erscheinen nicht.</p></div>
+    <div class="row">
+      <div class="st w300"><span class="cap">default / focus / fehler</span>
+        <div class="field"><span class="label">Bezahlt von</span><div class="input"><span class="acc-ic">G</span><span class="grow">Girokonto</span><span class="chev">▼</span></div></div>
+        <div class="field"><div class="input is-focus"><span class="acc-ic acc-ic--expense">L</span><span class="grow">Lebensmittel</span><span class="chev">▲</span></div></div>
+        <div class="field"><div class="input is-error"><span class="grow ph">Konto wählen …</span><span class="chev">▼</span></div><span class="error-text">Bitte ein Konto wählen.</span></div>
+      </div>
+      <div class="st"><span class="cap">geöffnet</span>
+        <div class="menu w300">
+          <div class="group">Favoriten</div>
+          <div class="item is-active"><span class="acc-ic">G</span>Girokonto<span class="amount num">1.000,00 €</span></div>
+          <div class="item"><span class="acc-ic">B</span>Bargeld<span class="amount num">85,40 €</span></div>
+          <div class="sep"></div>
+          <div class="group">Vermögen</div>
+          <div class="item"><span class="acc-ic">S</span>Sparkonto<span class="amount num">3.500,00 €</span></div>
+          <div class="group">Verbindlichkeiten</div>
+          <div class="item"><span class="acc-ic acc-ic--card">V</span>Visa<span class="amount num">342,50 €</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="comp">
+    <div><h2>Datumsfeld</h2><p class="use">Für Buchungs- und Gültigkeitsdaten. Format TT.MM.JJJJ, „Heute“ als Schnellwahl. Ein Datum im gesperrten Zeitraum ist ein Fehler mit dem Sperrdatum im Text.</p></div>
+    <div class="row">
+      <div class="st w260"><span class="cap">default</span><div class="field"><span class="label">Datum</span><div class="input"><span class="grow">22.12.2026</span><span class="chev">▦</span></div><span class="hint">Heute</span></div></div>
+      <div class="st w260"><span class="cap">focus</span><div class="field"><span class="label">Datum</span><div class="input is-focus"><span class="grow">22.12.20<span class="caret"></span></span><span class="chev">▦</span></div></div></div>
+      <div class="st w300"><span class="cap">fehler · gesperrt</span><div class="field"><span class="label">Datum</span><div class="input is-error"><span class="grow">15.11.2026</span><span class="chev">▦</span></div><span class="error-text">Bis 30.11.2026 ist das Buch gesperrt.</span></div></div>
+      <div class="st w260"><span class="cap">disabled</span><div class="field"><span class="label">Gültig ab</span><div class="input is-disabled"><span class="grow">01.01.2027</span><span class="chev">▦</span></div></div></div>
+    </div>
+  </section>
+
+  <section class="comp">
+    <div><h2>Saldo-, Verfügbar- und Kartenschuld-Karte</h2><p class="use"><b>Verfügbar</b> ist die wichtigste Zahl der Übersicht: immer mit Datum („bis 28.12.“). Wird sie negativ, bekommt die Karte einen roten Rand oben und den Text „Zu wenig Geld“. <b>Kartenschuld</b> steht <b>immer</b> neben „Verfügbar“ (D21), auch wenn sie 0 ist. <b>Saldo</b> für ein einzelnes Konto.</p></div>
+    <div class="row">
+      <div class="st w300"><span class="cap">verfügbar</span><div class="card"><div class="kpi-label">Verfügbar gesamt</div><div class="kpi-value">3.362,90 €</div><div class="kpi-note">bis Mo, 28.12. · nach 3 Zahlungen</div></div></div>
+      <div class="st w300"><span class="cap">verfügbar · negativ</span><div class="card kpi--negative"><div class="kpi-label">Girokonto verfügbar</div><div class="kpi-value amount--negative">−222,50 €</div><div class="kpi-note"><span class="badge badge--negative">Zu wenig Geld am 28.12.</span></div></div></div>
+      <div class="st w300"><span class="cap">kartenschuld</span><div class="card kpi--debt"><div class="kpi-label">Kartenschuld</div><div class="kpi-value">342,50 €</div><div class="kpi-note">Visa · Abbuchung 28.12. vom Girokonto</div><div class="meter"><i style="width:11%"></i></div><div class="kpi-note" style="margin-top:6px">2.657,50 € von 3.000,00 € frei</div></div></div>
+      <div class="st w300"><span class="cap">kartenschuld · 0</span><div class="card kpi--debt"><div class="kpi-label">Kartenschuld</div><div class="kpi-value" style="color:var(--color-text)">0,00 €</div><div class="kpi-note">Keine offene Abrechnung</div></div></div>
+      <div class="st w300"><span class="cap">saldo</span><div class="card"><div class="kpi-label"><span class="acc-ic">S</span>Sparkonto</div><div class="kpi-value">3.500,00 €</div><div class="kpi-note">Abgestimmt bis 30.11.</div></div></div>
+    </div>
+  </section>
+
+  <section class="comp">
+    <div><h2>Buchungszeile</h2><p class="use">In Buchungslisten. Zeigt Belegnummer, Text, Konten und Betrag. <b>Storniert</b>: durchgestrichen und grau, die <b>Stornobuchung</b> direkt darunter eingerückt. <b>Wartet</b>: noch ohne Belegnummer (die vergibt der Server). <b>Abgelehnt</b>: roter Rand links und der Grund.</p></div>
+    <div class="st"><span class="cap">normal · einnahme · storniert + storno · wartet · abgelehnt · ausgewählt</span>
+      <div class="entries" style="width: 820px">
+        <div class="entry"><span class="no">#0142</span><div><div class="t">Billa</div><div class="s">22.12. · Lebensmittel ← Girokonto</div></div><span class="tags"></span><span class="amount amount--expense">−42,30 €</span></div>
+        <div class="entry"><span class="no">#0141</span><div><div class="t">Gehalt Dezember</div><div class="s">20.12. · Girokonto ← Gehalt</div></div><span class="tags"></span><span class="amount amount--income">+2.000,00 €</span></div>
+        <div class="entry entry--reversed"><span class="no">#0138</span><div><div class="t">Spar</div><div class="s">18.12. · Lebensmittel ← Bargeld</div></div><span class="tags"><span class="badge">storniert</span></span><span class="amount amount--struck">−18,90 €</span></div>
+        <div class="entry entry--reversal"><span class="no">#0139</span><div><div class="t">Storno: Spar</div><div class="s">19.12. · storniert #0138</div></div><span class="tags"><span class="badge">Storno</span></span><span class="amount amount--income">+18,90 €</span></div>
+        <div class="entry entry--pending"><span class="no"></span><div><div class="t">Tankstelle</div><div class="s">22.12. · Auto ← Visa</div></div><span class="tags"><span class="badge badge--pending">↻ wartet</span></span><span class="amount amount--expense">−61,20 €</span></div>
+        <div class="entry entry--rejected"><span class="no"></span><div><div class="t">Apotheke</div><div class="s">15.11. · <span style="color:var(--color-negative)">Abgelehnt: bis 30.11. gesperrt</span></div></div><span class="tags"><span class="badge badge--negative">✕ abgelehnt</span></span><span class="amount amount--expense">−12,80 €</span></div>
+        <div class="entry is-selected"><span class="no">#0137</span><div><div class="t">Umbuchung aufs Sparkonto</div><div class="s">17.12. · Sparkonto ← Girokonto</div></div><span class="tags"></span><span class="amount amount--transfer">⇄ 300,00 €</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="comp">
+    <div><h2>Sync-Status</h2><p class="use">Am Desktop rechts in der Toolbar, am Handy oben. Zeigt immer, ob alles beim Server ist. „Abgelehnt“ ist anklickbar und öffnet die Liste der abgelehnten Buchungen.</p></div>
+    <div class="row">
+      <div class="st"><span class="cap">synchronisiert</span><span class="sync"><span class="dot"></span>Synchronisiert · 18:42</span></div>
+      <div class="st"><span class="cap">wartet</span><span class="sync sync--pending"><span class="dot"></span>2 warten auf Sync</span></div>
+      <div class="st"><span class="cap">abgelehnt</span><span class="sync sync--rejected"><span class="dot"></span>1 abgelehnt</span></div>
+      <div class="st"><span class="cap">offline</span><span class="sync sync--offline"><span class="dot"></span>Offline · Stand 18:42</span></div>
+      <div class="st"><span class="cap">badges</span><div class="row"><span class="badge">storniert</span><span class="badge badge--pending">↻ wartet</span><span class="badge badge--negative">✕ abgelehnt</span><span class="badge badge--warning">⚠ wird negativ</span><span class="badge badge--ok">✓ abgestimmt</span></div></div>
+    </div>
+  </section>
+
+  <section class="comp">
+    <div><h2>Leerer Zustand</h2><p class="use">Wenn eine Liste oder Seite noch nichts zeigt. Sagt, was hier erscheinen wird, und bietet genau eine Aktion an.</p></div>
+    <div class="row">
+      <div class="st w420"><span class="cap">keine konten</span><div class="card"><div class="empty"><div class="ill">▤</div><div class="et">Noch keine Konten</div><div class="ed">Lege dein erstes Konto an, z. B. dein Girokonto mit dem heutigen Kontostand.</div><span class="btn btn--primary">Konto anlegen</span></div></div></div>
+      <div class="st w420"><span class="cap">keine buchungen · filter</span><div class="card"><div class="empty"><div class="ill">≡</div><div class="et">Keine Buchungen gefunden</div><div class="ed">Für „Apotheke“ im Dezember gibt es keine Buchung.</div><span class="btn">Filter zurücksetzen</span></div></div></div>
+    </div>
+  </section>
+
+  <section class="comp">
+    <div><h2>Hinweis-Banner und Toast</h2><p class="use"><b>Banner</b> bleiben stehen, bis sie erledigt sind: Warnungen der Server-Jobs, offline, Fehler beim Laden. <b>Toast</b> bestätigt eine Aktion kurz (4 s) und bietet „Rückgängig“ an, wo das geht.</p></div>
+    <div class="st" style="gap:12px; width: 760px">
+      <div class="banner banner--warning"><span class="bi">⚠</span><div class="bt"><b>Dauerauftrag „Miete“ am 01.12. nicht gebucht</b><span class="small muted">Der Dezember ist gesperrt. Buche ihn selbst oder ändere das Sperrdatum.</span></div><span class="btn btn--ghost">Ansehen</span><span class="bx">✕</span></div>
+      <div class="banner banner--info"><span class="bi">i</span><div class="bt"><b>Offline – Stand 18:42</b><span class="small muted">Neue Buchungen werden gespeichert und später synchronisiert.</span></div></div>
+      <div class="banner banner--negative"><span class="bi">!</span><div class="bt"><b>Server nicht erreichbar</b><span class="small muted">Prüfe die Verbindung. SmartFi versucht es in 5 Minuten wieder.</span></div><span class="btn btn--ghost">Jetzt versuchen</span></div>
+      <div class="row"><span class="toast">Buchung gespeichert<span class="ta">Rückgängig</span></span><span class="toast">Storniert: Spar −18,90 €</span></div>
+    </div>
+  </section>
+
+  <section class="comp">
+    <div><h2>Diagramm-Karte</h2><p class="use">Für Verläufe und Vergleiche. Immer mit Legende, beim Darüberfahren ein Tooltip mit den Werten, und eine Tabellenansicht. Einnahmen = chart-1 (blau), Ausgaben = chart-2 (orange); nie Rot/Grün.</p></div>
+    <div class="st"><span class="cap">balken · hover auf Nov</span>
+      <div class="card" style="width: 620px">
+        <div class="card-head"><span class="card-title">Einnahmen und Ausgaben</span><span class="legend"><span><i style="background:var(--color-chart-income)"></i>Einnahmen</span><span><i style="background:var(--color-chart-expense)"></i>Ausgaben</span></span></div>
+        <div class="bars">
+          <div class="col"><i class="in" style="height:78%"></i><i class="out" style="height:61%"></i></div>
+          <div class="col"><i class="in" style="height:78%"></i><i class="out" style="height:70%"></i></div>
+          <div class="col"><i class="in" style="height:80%"></i><i class="out" style="height:52%"></i></div>
+          <div class="col"><i class="in" style="height:78%"></i><i class="out" style="height:66%"></i></div>
+          <div class="col is-hover"><i class="in" style="height:79%"></i><i class="out" style="height:58%"></i></div>
+          <div class="col"><i class="in" style="height:84%"></i><i class="out" style="height:48%"></i></div>
+          <div class="tooltip" style="left: 430px; top: -6px"><b>November 2026</b><div class="tr"><span>Einnahmen</span><span class="num">2.100,00 €</span></div><div class="tr"><span>Ausgaben</span><span class="num">1.540,20 €</span></div><div class="tr muted"><span>Netto</span><span class="num">+559,80 €</span></div></div>
+        </div>
+        <div class="bar-labels"><span>Jul</span><span>Aug</span><span>Sep</span><span>Okt</span><span>Nov</span><span class="is-now">Dez</span></div>
+        <div style="margin-top:12px"><span class="btn btn--ghost" style="padding:0">Als Tabelle anzeigen</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="comp">
+    <div><h2>Budget-Fortschritt</h2><p class="use">Im Budgetstatus und auf der Übersicht. Bis 80 % Akzent, ab 80 % Warnung, über 100 % Rot – immer mit Prozent und Restbetrag als Text.</p></div>
+    <div class="row">
+      <div class="st w300"><span class="cap">unter 80 %</span><div><div class="row" style="justify-content:space-between"><b>Freizeit</b><span class="num">390 / 1.200 €</span></div><div class="progress" style="margin:6px 0 4px"><i style="width:32%"></i></div><span class="small muted">32 % · 810,00 € übrig</span></div></div>
+      <div class="st w300"><span class="cap">ab 80 %</span><div><div class="row" style="justify-content:space-between"><b>Lebensmittel</b><span class="num">255 / 300 €</span></div><div class="progress progress--warning" style="margin:6px 0 4px"><i style="width:85%"></i></div><span class="small muted">85 % · 45,00 € übrig</span></div></div>
+      <div class="st w300"><span class="cap">überschritten</span><div><div class="row" style="justify-content:space-between"><b>Restaurant</b><span class="num">150 / 100 €</span></div><div class="progress progress--over" style="margin:6px 0 4px"><i style="width:100%"></i></div><span class="small" style="color:var(--color-negative)">150 % · 50,00 € überschritten</span></div></div>
+    </div>
+  </section>
+
+  <section class="comp">
+    <div><h2>Auswahl, Tabs, Häkchen</h2><p class="use"><b>Segment</b> für 2–4 gleichwertige Optionen (Zeitraum, Buchungsart). <b>Tabs</b> für Unterseiten. <b>Häkchen</b> zum Abstimmen, <b>Schalter</b> für Einstellungen. <b>Navigation</b> links in der WebView.</p></div>
+    <div class="row" style="gap:28px">
+      <div class="st"><span class="cap">segment</span><span class="seg"><span>Monatsende</span><span class="is-on">28.12.</span><span>30 Tage</span></span><span class="seg seg--touch" style="width:330px"><span class="is-on">Ausgabe</span><span>Einnahme</span><span>Umbuchung</span></span></div>
+      <div class="st w300"><span class="cap">tabs</span><div class="tabs"><span class="is-on">Monatsbericht</span><span>Budgets</span></div></div>
+      <div class="st"><span class="cap">häkchen · schalter</span><div class="row" style="align-items:center"><span class="check"></span><span class="check is-on">✓</span><span class="switch"></span><span class="switch is-on"></span></div></div>
+      <div class="st" style="width:220px"><span class="cap">navigation</span><div class="nav-item is-on"><span class="ni">◉</span>Übersicht</div><div class="nav-item"><span class="ni">≡</span>Buchungen</div><div class="nav-item"><span class="ni">▤</span>Konten</div></div>
+    </div>
+  </section>
+</div>
+<script>document.getElementById("lead").insertAdjacentHTML("beforeend", document.documentElement.dataset.theme === "dark" ? " · <b>dunkel</b>" : " · <b>hell</b>");</script>
+</body>
+</html>
