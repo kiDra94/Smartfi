@@ -46,3 +46,6 @@ jobs:
 
       - name: Check the contrast of the design tokens
         run: tools/check_contrast.py
+
+      - name: Check that shared/theme.css matches the design tokens
+        run: tools/export_theme.py --check
