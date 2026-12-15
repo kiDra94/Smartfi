@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="native.css">
+<link rel="stylesheet" href="phone.css">
+<title>P-DASH – SmartFi</title>
+</head>
+<body>
+<div class="page">
+  <header class="pghead"><span class="sid">P-DASH</span><h1>Übersicht</h1><p>PWA · 390 × 844 · Startseite nach der Anmeldung · M8-4</p></header>
+
+  <div class="states">
+    <figure class="state"><figcaption><span class="n">1</span>Online</figcaption>
+      <div class="phone" id="dash1" data-tab="dash">
+        <div class="top">
+          <div class="row"><span class="bookpick"><span class="acc-ic">P</span>Privat <span class="chev">▾</span><i class="tab">1</i></span><span class="sync"><span class="dot"></span>Synchronisiert</span></div>
+          <h1>Übersicht</h1>
+        </div>
+        <div class="scroll fade">
+          <div class="banner banner--warning is-short"><span class="bi">⚠</span><span class="bt">Dauerauftrag „Handy“ nicht gebucht</span><span class="chev">›</span><i class="tab">4</i></div>
+          <div class="p-card">
+            <div class="kpi-label">Verfügbar bis Mo, 28.12.<i class="tab">2</i></div>
+            <div class="kpi-value">3.362,90 €</div>
+            <div class="kpi-note">Girokonto und Bargeld, nach 3 Zahlungen</div>
+            <div class="p-range" style="margin-top:12px"><span class="chip is-on">Abbuchung 28.12.</span><span class="chip">Monatsende</span><span class="chip">30 Tage</span><span class="chip">Datum …</span></div>
+          </div>
+          <div class="p-card kpi--debt">
+            <div class="kpi-label">Kartenschuld<i class="tab">3</i></div>
+            <div class="kpi-value">403,70 €</div>
+            <div class="kpi-note">Visa · 342,50 € werden am 28.12. abgebucht</div>
+            <div class="meter"><i style="width:13%"></i></div>
+          </div>
+          <div class="sec"><span>Favoriten</span></div>
+          <div class="p-list">
+            <div class="p-row"><span class="acc-ic">G</span><span class="rl"><b>Girokonto</b><span>verfügbar 3.277,50 €</span></span><span class="rr amount">3.892,00 €</span></div>
+            <div class="p-row"><span class="acc-ic">B</span><span class="rl"><b>Bargeld</b><span>verfügbar 85,40 €</span></span><span class="rr amount">85,40 €</span></div>
+            <div class="p-row"><span class="acc-ic acc-ic--card">V</span><span class="rl"><b>Visa</b><span>Limit 3.000,00 €</span></span><span class="rr amount amount--warning">403,70 €</span></div>
+          </div>
+          <div class="sec"><span>Kommende Zahlungen</span></div>
+          <div class="p-list">
+            <div class="p-row"><span class="date-tile">Do<b>24</b></span><span class="rl"><b>Kfz-Versicherung</b><span>einmalig · Girokonto</span></span><span class="rr amount">−180,00 €</span></div>
+          </div>
+        </div>
+        <span class="btn btn--primary btn--fab fab">+</span>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">2</span>Offline · 2 Buchungen warten</figcaption>
+      <div class="phone" data-tab="dash" data-net="off" data-out="2" data-out-state="pending">
+        <div class="top">
+          <div class="row"><span class="bookpick"><span class="acc-ic">P</span>Privat <span class="chev">▾</span></span><span class="sync sync--offline"><span class="dot"></span>Offline</span></div>
+          <h1>Übersicht</h1>
+        </div>
+        <div class="scroll fade">
+          <div class="banner banner--offline"><span class="bi">◌</span><span class="bt"><b>Offline · Stand 14:05<i class="tab">5</i></b><span class="small">Neue Buchungen werden gespeichert und gesendet, sobald du wieder online bist.</span></span></div>
+          <div class="p-card">
+            <div class="kpi-label">Verfügbar bis Mo, 28.12.</div>
+            <div class="kpi-value">3.358,30 €</div>
+            <div class="kpi-note">inkl. 1 wartenden Buchung · Stand 14:05</div>
+            <div class="p-range" style="margin-top:12px"><span class="chip is-on">Abbuchung 28.12.</span><span class="chip">Monatsende</span><span class="chip">30 Tage</span><span class="chip">Datum …</span></div>
+          </div>
+          <div class="p-card kpi--debt">
+            <div class="kpi-label">Kartenschuld</div>
+            <div class="kpi-value">464,90 €</div>
+            <div class="kpi-note">Visa · inkl. 1 wartenden Buchung</div>
+            <div class="meter"><i style="width:15%"></i></div>
+          </div>
+          <div class="sec"><span>Favoriten</span></div>
+          <div class="p-list">
+            <div class="p-row"><span class="acc-ic">G</span><span class="rl"><b>Girokonto</b><span>verfügbar 3.277,50 €</span></span><span class="rr amount">3.892,00 €</span></div>
+            <div class="p-row"><span class="acc-ic">B</span><span class="rl"><b>Bargeld</b><span>verfügbar 80,80 € · ↻ 1 wartet</span></span><span class="rr amount">80,80 €</span></div>
+            <div class="p-row"><span class="acc-ic acc-ic--card">V</span><span class="rl"><b>Visa</b><span>Limit 3.000,00 € · ↻ 1 wartet</span></span><span class="rr amount amount--warning">464,90 €</span></div>
+          </div>
+        </div>
+        <span class="btn btn--primary btn--fab fab">+</span>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">3</span>Zu wenig Geld</figcaption>
+      <div class="phone" data-tab="dash">
+        <div class="top">
+          <div class="row"><span class="bookpick"><span class="acc-ic">P</span>Privat <span class="chev">▾</span></span><span class="sync"><span class="dot"></span>Synchronisiert</span></div>
+          <h1>Übersicht</h1>
+        </div>
+        <div class="scroll fade">
+          <div class="p-card kpi--negative">
+            <div class="kpi-label">Verfügbar bis Mo, 28.12.</div>
+            <div class="kpi-value amount--negative">−137,10 €</div>
+            <div class="kpi-note"><span class="badge badge--negative">⚠ Zu wenig Geld am 28.12.</span></div>
+            <div class="p-range" style="margin-top:12px"><span class="chip is-on">Abbuchung 28.12.</span><span class="chip">Monatsende</span><span class="chip">30 Tage</span><span class="chip">Datum …</span></div>
+          </div>
+          <div class="p-card kpi--debt">
+            <div class="kpi-label">Kartenschuld</div>
+            <div class="kpi-value">403,70 €</div>
+            <div class="kpi-note">Visa · 342,50 € werden am 28.12. abgebucht</div>
+            <div class="meter"><i style="width:13%"></i></div>
+          </div>
+          <div class="sec"><span>Favoriten</span></div>
+          <div class="p-list">
+            <div class="p-row is-negative"><span class="acc-ic">G</span><span class="rl"><b>Girokonto</b><span class="amount--negative">verfügbar −222,50 €</span></span><span class="rr amount">392,00 €</span></div>
+            <div class="p-row"><span class="acc-ic">B</span><span class="rl"><b>Bargeld</b><span>verfügbar 85,40 €</span></span><span class="rr amount">85,40 €</span></div>
+            <div class="p-row"><span class="acc-ic acc-ic--card">V</span><span class="rl"><b>Visa</b><span>Limit 3.000,00 €</span></span><span class="rr amount amount--warning">403,70 €</span></div>
+          </div>
+          <div class="sec"><span>Kommende Zahlungen</span></div>
+          <div class="p-list">
+            <div class="p-row"><span class="date-tile">Do<b>24</b></span><span class="rl"><b>Kfz-Versicherung</b><span>einmalig · Girokonto</span></span><span class="rr amount">−180,00 €</span></div>
+            <div class="p-row"><span class="date-tile">Mo<b>28</b></span><span class="rl"><b>Visa-Abrechnung</b><span>Girokonto · Stichtag 20.12.</span></span><span class="rr amount">−342,50 €</span></div>
+          </div>
+        </div>
+        <span class="btn btn--primary btn--fab fab">+</span>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">4</span>Daumenzone und Safe Areas</figcaption>
+      <div class="phone" data-copy="dash1" data-ann="thumb safe"></div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">5</span>Buch wechseln</figcaption>
+      <div class="phone" data-tab="dash">
+        <div class="top">
+          <div class="row"><span class="bookpick"><span class="acc-ic">P</span>Privat <span class="chev">▾</span></span><span class="sync"><span class="dot"></span>Synchronisiert</span></div>
+          <h1>Übersicht</h1>
+        </div>
+        <div class="scroll">
+          <div class="p-card"><div class="kpi-label">Verfügbar bis Mo, 28.12.</div><div class="kpi-value">3.362,90 €</div></div>
+        </div>
+        <div class="pscrim">
+          <div class="sheet">
+            <span class="grab"></span>
+            <h3>Buch wählen</h3>
+            <div class="p-list" style="box-shadow:none;border:1px solid var(--color-line)">
+              <div class="p-row"><span class="acc-ic">P</span><span class="rl"><b>Privat</b><span>zuletzt synchronisiert 14:32</span></span><span class="rr" style="color:var(--color-accent);font-weight:700">✓</span></div>
+              <div class="p-row"><span class="acc-ic">F</span><span class="rl"><b>Fotografie</b><span>Unternehmen</span></span></div>
+            </div>
+            <p>Neue Bücher legst du in der Desktop-App an.</p>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">6</span>Noch keine Konten</figcaption>
+      <div class="phone" data-tab="dash">
+        <div class="top">
+          <div class="row"><span class="bookpick"><span class="acc-ic">P</span>Privat <span class="chev">▾</span></span><span class="sync"><span class="dot"></span>Synchronisiert</span></div>
+          <h1>Übersicht</h1>
+        </div>
+        <div class="scroll" style="justify-content:center">
+          <div class="empty">
+            <span class="ill">€</span>
+            <span class="et">Noch keine Konten</span>
+            <span class="ed">Lege deine Konten in der Desktop-App an, z. B. dein Girokonto mit dem heutigen Kontostand. Nach dem nächsten Sync siehst du hier, wie viel Geld du bis zur nächsten Abbuchung hast.</span>
+          </div>
+        </div>
+      </div>
+    </figure>
+  </div>
+
+  <aside class="notes">
+    <section><h2>Aufbau</h2><ol>
+      <li><i class="tab">1</i><span>Buchwechsel: öffnet die Liste der Bücher als Sheet (5). Neue Bücher nur am Desktop.</span></li>
+      <li><i class="tab">2</i><span>„Verfügbar“ für Girokonto und Bargeld bis zum gewählten Tag. Der Zeitraum bleibt gewählt, bis die App geschlossen wird; „Datum …“ erlaubt morgen bis 366 Tage voraus.</span></li>
+      <li><i class="tab">3</i><span>Die Kartenschuld steht immer direkt unter „Verfügbar“, auch wenn die Liste scrollt.</span></li>
+      <li><i class="tab">4</i><span>Warnungen der Server-Jobs stehen einzeilig oben; Tippen öffnet die Erklärung als Sheet („Das Konto „Visa alt“ ist archiviert. Ändere den Dauerauftrag in der Desktop-App.“).</span></li>
+      <li><i class="tab">5</i><span>Offline: das Banner zeigt die Uhrzeit des letzten Syncs. Wartende Buchungen sind schon in den Werten enthalten und mit ↻ markiert; die Zahl steht am Tab „Warteschlange“.</span></li>
+    </ol></section>
+    <section><h2>Daumen und Safe Areas</h2><ul>
+      <li>„+“ (Schnellbuchung) und die Tab-Leiste liegen in der unteren Daumenzone; oben stehen nur Anzeige und der selten genutzte Buchwechsel.</li>
+      <li>Kopf: <code>padding-top: env(safe-area-inset-top)</code>. Tab-Leiste: <code>padding-bottom: env(safe-area-inset-bottom)</code>. Der Hintergrund läuft bis zum Rand.</li>
+      <li>„+“ sitzt 16 px über der Tab-Leiste, nie im Home-Indikator-Bereich.</li>
+      <li>Alle Ziele mindestens 44 × 44 px (<code>--size-touch</code>).</li>
+    </ul></section>
+    <section><h2>Meldungen</h2><ul class="msgs">
+      <li class="w">Dauerauftrag „Handy“ am 05.12. nicht gebucht. Das Konto „Visa alt“ ist archiviert.<code>Server-Job · account_archived</code></li>
+      <li class="w">Zu wenig Geld am 28.12.<code>Verfügbar &lt; 0</code></li>
+      <li class="i">Offline · Stand 14:05<code>keine Verbindung · Zeit des letzten Syncs</code></li>
+    </ul></section>
+    <section><h2>Plattform (M8)</h2><ul>
+      <li><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"&gt;</code>, kein <code>user-scalable=no</code>.</li>
+      <li>App-Rahmen mit <code>100dvh</code>, nicht <code>100vh</code>.</li>
+      <li><code>theme-color</code> je Farbschema (<code>--color-bg</code> hell und dunkel).</li>
+      <li><code>-webkit-tap-highlight-color: transparent</code>, Rückmeldung über <code>:active</code>; Hover nur in <code>@media (hover: hover) and (pointer: fine)</code>.</li>
+      <li><code>overscroll-behavior: none</code> auf <code>html</code>, <code>contain</code> in Listen und Sheets.</li>
+    </ul></section>
+  </aside>
+</div>
+<script src="phone.js"></script>
+</body>
+</html>

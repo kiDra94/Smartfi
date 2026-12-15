@@ -7,6 +7,8 @@
  * Only for the mockups of the native dialogs (M6-6). The real dialogs are
  * wxWidgets and take their look from the system theme; these pages show the
  * layout, the wording, the states, the tab order and the shortcuts.
+ * The page layout and the annotation panel are also used by the phone pages
+ * (phone.css).
  */
 
 /* ---------- page ---------- */

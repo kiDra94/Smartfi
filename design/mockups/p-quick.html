@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="native.css">
+<link rel="stylesheet" href="phone.css">
+<title>P-QUICK – SmartFi</title>
+<style>
+  .phone .seg { display: flex; margin: 0 16px 4px; }
+  .sugg { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: var(--radius-md); background: var(--color-accent-soft); font-size: var(--text-sm); }
+  .sugg b { font-weight: 600; }
+  .acc-list .p-row { min-height: 48px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="pghead"><span class="sid">P-QUICK</span><h1>Schnellbuchung</h1><p>PWA · 390 × 844 · über „+“ auf jeder Seite · höchstens 3 Felder + Konto · M8-5</p></header>
+
+  <div class="states">
+    <figure class="state"><figcaption><span class="n">1</span>Ausgabe · Betrag tippen</figcaption>
+      <div class="phone" data-kb="decimal" data-ann="kb">
+        <div class="navbar"><span class="nl">Abbrechen</span><span class="nt">Neue Buchung</span><span></span></div>
+        <div class="seg seg--touch"><span class="is-on">Ausgabe</span><span>Einnahme</span><span>Umbuchung</span><i class="tab">1</i></div>
+        <div class="scroll fade">
+          <div class="amount-big"><span class="v">−12,8<span class="caret"></span> €</span><span class="u">Betrag<i class="tab">2</i></span></div>
+          <div class="p-field"><span class="label">Text<i class="tab">3</i></span><div class="input input--touch"><span class="ph grow">z. B. Billa, Tankstelle</span></div></div>
+          <div class="p-field"><span class="label">Ausgabe für<i class="tab">4</i></span><div class="chips one"><span class="chip">Lebensmittel</span><span class="chip">Restaurant</span><span class="chip">Verkehr</span><span class="chip">Mehr …</span></div></div>
+        </div>
+        <div class="actionbar"><span class="btn btn--primary btn--touch">Speichern<i class="tab">7</i></span></div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">2</span>Ausgabe · ausgefüllt</figcaption>
+      <div class="phone" id="quick2" data-ann="thumb safe">
+        <div class="navbar"><span class="nl">Abbrechen</span><span class="nt">Neue Buchung</span><span></span></div>
+        <div class="seg seg--touch"><span class="is-on">Ausgabe</span><span>Einnahme</span><span>Umbuchung</span></div>
+        <div class="scroll">
+          <div class="amount-big"><span class="v">−12,80 €</span><span class="u">Betrag</span></div>
+          <div class="p-field"><span class="label">Text</span><div class="input input--touch"><span class="grow">Apotheke</span></div></div>
+          <div class="p-field"><span class="label">Ausgabe für</span><div class="chips"><span class="chip">Lebensmittel</span><span class="chip">Restaurant</span><span class="chip">Verkehr</span><span class="chip is-on">Gesundheit</span><span class="chip">Mehr …</span></div></div>
+          <div class="p-field"><span class="label">Bezahlt mit<i class="tab">5</i></span><div class="chips"><span class="chip is-on">Girokonto</span><span class="chip">Bargeld</span><span class="chip">Visa</span></div></div>
+          <div class="daterow"><span>Datum<i class="tab">6</i></span><b>Heute, 22.12. <span class="chev">›</span></b></div>
+        </div>
+        <div class="actionbar is-inset"><span class="btn btn--primary btn--touch">Speichern</span></div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">3</span>Text tippen · Vorschlag</figcaption>
+      <div class="phone" data-kb="text" data-ann="kb">
+        <div class="navbar"><span class="nl">Abbrechen</span><span class="nt">Neue Buchung</span><span></span></div>
+        <div class="seg seg--touch"><span class="is-on">Ausgabe</span><span>Einnahme</span><span>Umbuchung</span></div>
+        <div class="scroll fade">
+          <div class="amount-big"><span class="v">−4,60 €</span><span class="u">Betrag</span></div>
+          <div class="p-field"><span class="label">Text</span><div class="input input--touch is-focus"><span class="grow">Bäck<span class="caret"></span></span></div>
+            <div class="sugg">↵ <span><b>Bäckerei</b> · Lebensmittel, Bargeld</span></div></div>
+          <div class="p-field"><span class="label">Ausgabe für</span><div class="chips one"><span class="chip">Lebensmittel</span><span class="chip">Restaurant</span><span class="chip">Verkehr</span></div></div>
+        </div>
+        <div class="actionbar"><span class="btn btn--primary btn--touch">Speichern</span></div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">4</span>Umbuchung · gleiches Konto</figcaption>
+      <div class="phone">
+        <div class="navbar"><span class="nl">Abbrechen</span><span class="nt">Neue Buchung</span><span></span></div>
+        <div class="seg seg--touch"><span>Ausgabe</span><span>Einnahme</span><span class="is-on">Umbuchung</span></div>
+        <div class="scroll">
+          <div class="amount-big"><span class="v">300,00 €</span><span class="u">Betrag</span></div>
+          <div class="p-field"><span class="label">Text</span><div class="input input--touch"><span class="grow">Aufs Sparkonto</span></div></div>
+          <div class="p-field"><span class="label">Von</span><div class="chips"><span class="chip is-on is-error">Girokonto</span><span class="chip">Bargeld</span><span class="chip">Sparkonto</span></div></div>
+          <div class="p-field"><span class="label">Nach</span><div class="chips"><span class="chip is-on is-error">Girokonto</span><span class="chip">Bargeld</span><span class="chip">Sparkonto</span></div><span class="error-text">„Von“ und „Nach“ müssen verschiedene Konten sein.</span></div>
+          <div class="daterow"><span>Datum</span><b>Heute, 22.12. <span class="chev">›</span></b></div>
+        </div>
+        <div class="actionbar is-inset"><span class="btn btn--primary btn--touch">Speichern</span></div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">5</span>Offline · Betrag fehlt</figcaption>
+      <div class="phone" data-net="off">
+        <div class="navbar"><span class="nl">Abbrechen</span><span class="nt">Neue Buchung</span><span></span></div>
+        <div class="seg seg--touch"><span class="is-on">Ausgabe</span><span>Einnahme</span><span>Umbuchung</span></div>
+        <div class="scroll">
+          <div class="banner banner--offline is-short"><span class="bi">◌</span><span class="bt" style="font-weight:500">Offline · wird später gesendet</span></div>
+          <div class="amount-big is-error"><span class="v is-ph">0,00 €</span><span class="error-text">Bitte einen Betrag eingeben.</span></div>
+          <div class="p-field"><span class="label">Text</span><div class="input input--touch"><span class="grow">Tankstelle</span></div></div>
+          <div class="p-field"><span class="label">Ausgabe für</span><div class="chips"><span class="chip">Lebensmittel</span><span class="chip">Restaurant</span><span class="chip is-on">Auto</span><span class="chip">Mehr …</span></div></div>
+          <div class="p-field"><span class="label">Bezahlt mit</span><div class="chips"><span class="chip">Girokonto</span><span class="chip">Bargeld</span><span class="chip is-on">Visa</span></div></div>
+        </div>
+        <div class="actionbar is-inset"><span class="btn btn--primary btn--touch">Speichern</span></div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">6</span>Neu buchen · aus der Warteschlange</figcaption>
+      <div class="phone">
+        <div class="navbar"><span class="nl">Abbrechen</span><span class="nt">Neu buchen</span><span></span></div>
+        <div class="seg seg--touch"><span class="is-on">Ausgabe</span><span>Einnahme</span><span>Umbuchung</span></div>
+        <div class="scroll">
+          <div class="banner banner--negative"><span class="bi">✕</span><span class="bt"><b>Vom Server abgelehnt</b><span class="small">Bis 30.11.2026 ist das Buch gesperrt. Wähle ein späteres Datum.</span></span></div>
+          <div class="amount-big"><span class="v">−24,00 €</span><span class="u">Betrag</span></div>
+          <div class="p-field"><span class="label">Text</span><div class="input input--touch"><span class="grow">Kino</span></div></div>
+          <div class="p-field"><span class="label">Ausgabe für</span><div class="chips one"><span class="chip">Lebensmittel</span><span class="chip is-on">Freizeit</span><span class="chip">Mehr …</span></div></div>
+          <div class="p-field"><span class="label">Bezahlt mit</span><div class="chips"><span class="chip">Girokonto</span><span class="chip is-on">Bargeld</span><span class="chip">Visa</span></div></div>
+          <div class="p-field"><span class="label">Datum</span><div class="input input--touch is-error"><span class="grow">28.11.2026</span><span class="chev">›</span></div><span class="error-text">Bis 30.11.2026 ist das Buch gesperrt. Wähle ein späteres Datum.</span></div>
+        </div>
+        <div class="actionbar is-inset"><span class="btn btn--primary btn--touch">Neu buchen</span></div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">7</span>Mehr … · Konto suchen</figcaption>
+      <div class="phone" data-kb="search" data-ann="kb">
+        <div class="navbar"><span class="nl">Zurück</span><span class="nt">Ausgabe für</span><span></span></div>
+        <div class="scroll">
+          <div class="p-search is-focus">⌕ <span>Ver<span class="caret"></span></span></div>
+          <div class="p-list acc-list">
+            <div class="p-row"><span class="acc-ic acc-ic--expense">V</span><span class="rl"><b>Verkehr</b><span>Ausgaben · zuletzt 18.12.</span></span></div>
+            <div class="p-row"><span class="acc-ic acc-ic--expense">V</span><span class="rl"><b>Versicherungen</b><span>Ausgaben</span></span></div>
+          </div>
+          <p class="hint" style="padding:0 4px">Archivierte Konten werden nicht angeboten. Neue Konten legst du in der Desktop-App an.</p>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">8</span>Gespeichert · zurück zur Übersicht</figcaption>
+      <div class="phone" data-tab="dash" data-net="off" data-out="1" data-out-state="pending">
+        <div class="top">
+          <div class="row"><span class="bookpick"><span class="acc-ic">P</span>Privat <span class="chev">▾</span></span><span class="sync sync--offline"><span class="dot"></span>Offline</span></div>
+          <h1>Übersicht</h1>
+        </div>
+        <div class="scroll fade">
+          <div class="p-card">
+            <div class="kpi-label">Verfügbar bis Mo, 28.12.</div>
+            <div class="kpi-value">3.350,10 €</div>
+            <div class="kpi-note">inkl. 1 wartenden Buchung · Stand 14:05</div>
+          </div>
+          <div class="p-card kpi--debt">
+            <div class="kpi-label">Kartenschuld</div>
+            <div class="kpi-value">403,70 €</div>
+            <div class="kpi-note">Visa · 342,50 € werden am 28.12. abgebucht</div>
+            <div class="meter"><i style="width:13%"></i></div>
+          </div>
+        </div>
+        <span class="toast"><span>Gespeichert · wird gesendet, sobald du online bist</span></span>
+      </div>
+    </figure>
+  </div>
+
+  <aside class="notes">
+    <section><h2>Felder</h2><ol>
+      <li><i class="tab">1</i><span>Art: Ausgabe, Einnahme oder Umbuchung. Bleibt bis zum Schließen der App gewählt.</span></li>
+      <li><i class="tab">2</i><span>Betrag, Feld 1. Hat beim Öffnen den Fokus; <code>inputmode="decimal"</code>, Komma als Trenner. Das Vorzeichen setzt die Art.</span></li>
+      <li><i class="tab">3</i><span>Text, Feld 2. Vorschläge aus früheren Buchungen; ein Vorschlag setzt auch Konto und „Bezahlt mit“ (3). <code>enterkeyhint="done"</code>.</span></li>
+      <li><i class="tab">4</i><span>Ausgabe- bzw. Einnahmekonto, Feld 3: die zuletzt benutzten als Chips, „Mehr …“ öffnet die Suche (7).</span></li>
+      <li><i class="tab">5</i><span>Konto („Bezahlt mit“, „Auf Konto“, bei Umbuchung „Von“ / „Nach“). Merkt sich das zuletzt benutzte.</span></li>
+      <li><i class="tab">6</i><span>Datum ist „Heute“ und kein Pflichtfeld; nur bei Bedarf ändern.</span></li>
+      <li><i class="tab">7</i><span>„Speichern“ speichert lokal, legt die Buchung in die Warteschlange und geht zurück zur Übersicht (8). Online wird sofort gesendet.</span></li>
+    </ol></section>
+    <section><h2>Daumen, Tastatur, Safe Areas</h2><ul>
+      <li>„Speichern“ liegt immer unten in der Daumenzone: über der Tastatur, wenn sie offen ist (1, 3), sonst über dem Home-Indikator (2).</li>
+      <li>Die Tastatur verkleinert das Layout (<code>interactive-widget=resizes-content</code>, <code>100dvh</code>); der Inhalt scrollt, die Aktionsleiste bleibt sichtbar.</li>
+      <li>Aktionsleiste: <code>padding-bottom: calc(12px + env(safe-area-inset-bottom))</code> ohne Tastatur.</li>
+      <li>Eingaben haben 16 px Schrift, damit iOS nicht hineinzoomt. Chips, Felder und Buttons sind mindestens 44 px hoch (<code>--size-touch</code>).</li>
+      <li>Oben stehen nur „Abbrechen“ und die Art, die selten gebraucht werden.</li>
+    </ul></section>
+    <section><h2>Meldungen</h2><ul class="msgs">
+      <li>Bitte einen Betrag eingeben.<code>leer</code></li>
+      <li>Der Betrag muss größer als 0 sein.<code>zero_posting</code></li>
+      <li>Höchstens 2 Nachkommastellen.<code>invalid_money</code></li>
+      <li>Der Betrag ist zu groß.<code>money_overflow</code></li>
+      <li>Bitte ein Konto wählen.<code>leer · unknown_account</code></li>
+      <li>„Von“ und „Nach“ müssen verschiedene Konten sein.<code>Umbuchung</code></li>
+      <li>Bis 30.11.2026 ist das Buch gesperrt. Wähle ein späteres Datum.<code>period_locked · nur online sofort, sonst beim Sync</code></li>
+      <li class="i">Gespeichert · wird gesendet, sobald du online bist<code>offline · Toast 4 s</code></li>
+    </ul></section>
+    <section><h2>Nur am Desktop</h2><ul>
+      <li>Buchungen mit mehr als 2 Zeilen (Erweitert), Korrigieren, neue Konten.</li>
+    </ul></section>
+  </aside>
+</div>
+<script src="phone.js"></script>
+</body>
+</html>
