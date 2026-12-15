@@ -27,7 +27,7 @@ jobs:
         run: |
           apt-get update
           DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-            build-essential cmake git ca-certificates \
+            build-essential cmake git ca-certificates python3 \
             libwxgtk3.2-dev libwxgtk-webview3.2-dev libwebkit2gtk-4.1-dev
 
       - uses: actions/checkout@v7
@@ -43,3 +43,6 @@ jobs:
 
       - name: Check that every file has a test
         run: tools/check_tests.sh
+
+      - name: Check the contrast of the design tokens
+        run: tools/check_contrast.py
