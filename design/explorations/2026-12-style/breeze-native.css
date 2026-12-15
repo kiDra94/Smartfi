@@ -1,0 +1,3 @@
+/* the native wx part: Breeze / Breeze Dark (system theme, not designed by us) */
+[data-theme="light"] { --n-window: #eff0f1; --n-text: #232629; --n-muted: #5f6368; --n-border: rgba(0,0,0,.12); --n-button: #fcfcfc; }
+[data-theme="dark"]  { --n-window: #292c30; --n-text: #fcfcfc; --n-muted: #a1a9b1; --n-border: rgba(255,255,255,.1); --n-button: #31363b; }

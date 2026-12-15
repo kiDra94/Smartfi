@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="native.css">
+<link rel="stylesheet" href="phone.css">
+<title>P-OUTBOX – SmartFi</title>
+<style>
+  .p-row .why { flex-basis: 100%; display: flex; flex-direction: column; gap: 10px; padding: 2px 0 6px; }
+  .p-row .why > span { color: var(--color-negative); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: 500; }
+  .p-row .why .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .p-row .why .acts.one { grid-template-columns: 1fr; }
+  .spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--color-line); border-top-color: var(--color-sync-pending); display: inline-block; }
+  .tbar { padding-bottom: 12px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="pghead"><span class="sid">P-OUTBOX</span><h1>Warteschlange</h1><p>PWA · 390 × 844 · Buchungen, die noch nicht auf dem Server sind · M8-6</p></header>
+
+  <div class="states">
+    <figure class="state"><figcaption><span class="n">1</span>Offline · 2 Buchungen warten</figcaption>
+      <div class="phone" data-tab="outbox" data-net="off" data-out="2" data-out-state="pending">
+        <div class="top">
+          <div class="row"><span></span><span class="sync sync--offline"><span class="dot"></span>Offline · Stand 14:05</span></div>
+          <h1>Warteschlange</h1>
+        </div>
+        <div class="scroll">
+          <div class="sec"><span>2 Buchungen warten<i class="tab">1</i></span></div>
+          <div class="p-list">
+            <div class="p-row"><span class="date-tile">Di<b>22</b></span><span class="rl"><b>Bäckerei</b><span>Lebensmittel ← Bargeld · erfasst 13:58</span></span><span class="rr amount">−4,60 €</span></div>
+            <div class="p-row"><span class="date-tile">Di<b>22</b></span><span class="rl"><b>Tankstelle</b><span>Auto ← Visa · erfasst 14:20</span></span><span class="rr amount">−61,20 €</span></div>
+          </div>
+          <p class="hint" style="padding:0 4px">Die Buchungen sind schon in der Übersicht enthalten. Sie werden gesendet, sobald du wieder online bist.</p>
+        </div>
+        <div class="actionbar tbar"><span class="btn btn--touch is-disabled" style="opacity:.5">Jetzt senden<i class="tab">2</i></span></div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">2</span>Wieder online · wird gesendet</figcaption>
+      <div class="phone" data-tab="outbox" data-out="2" data-out-state="pending">
+        <div class="top">
+          <div class="row"><span></span><span class="sync sync--pending"><span class="dot"></span>Wird synchronisiert …</span></div>
+          <h1>Warteschlange</h1>
+        </div>
+        <div class="scroll">
+          <div class="sec"><span>Wird synchronisiert …</span></div>
+          <div class="p-list">
+            <div class="p-row"><span class="date-tile">Di<b>22</b></span><span class="rl"><b>Bäckerei</b><span>Lebensmittel ← Bargeld</span></span><span class="rr"><span class="badge badge--ok">✓ gesendet</span></span></div>
+            <div class="p-row"><span class="date-tile">Di<b>22</b></span><span class="rl"><b>Tankstelle</b><span>Auto ← Visa</span></span><span class="rr"><span class="spin"></span></span></div>
+            <div class="p-row"><span class="date-tile">Sa<b>28</b></span><span class="rl"><b>Kino</b><span>Freizeit ← Bargeld · 28.11.</span></span><span class="rr"><span class="badge badge--pending">wartet</span></span></div>
+          </div>
+        </div>
+        <div class="actionbar tbar"><span class="btn btn--touch" style="opacity:.5">Wird gesendet …</span></div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">3</span>2 abgelehnt</figcaption>
+      <div class="phone" id="out3" data-tab="outbox" data-out="2">
+        <div class="top">
+          <div class="row"><span></span><span class="sync sync--rejected"><span class="dot"></span>2 abgelehnt</span></div>
+          <h1>Warteschlange</h1>
+        </div>
+        <div class="scroll">
+          <div class="banner banner--negative"><span class="bi">✕</span><span class="bt"><b>2 Buchungen nicht übernommen</b><span class="small">Sie sind nicht im Buch. Buche sie neu oder verwirf sie.</span></span></div>
+          <div class="p-list">
+            <div class="p-row is-rejected"><span class="date-tile">Sa<b>28</b></span><span class="rl"><b>Kino</b><span>28.11.2026 · Freizeit ← Bargeld</span></span><span class="rr amount">−24,00 €</span>
+              <div class="why"><span>Bis 30.11.2026 ist das Buch gesperrt. Wähle ein späteres Datum.<i class="tab">3</i></span><span class="acts"><span class="btn btn--primary btn--touch">Neu buchen</span><span class="btn btn--touch">Verwerfen</span></span></div></div>
+            <div class="p-row is-rejected"><span class="date-tile">Sa<b>19</b></span><span class="rl"><b>Storno: Spar</b><span>storniert #0138</span></span><span class="rr amount amount--income">+18,90 €</span>
+              <div class="why"><span>Diese Buchung wurde schon auf einem anderen Gerät storniert.<i class="tab">4</i></span><span class="acts one"><span class="btn btn--touch">Verwerfen</span></span></div></div>
+          </div>
+          <p class="hint" style="padding:0 4px">2 Buchungen wurden um 14:40 gesendet.</p>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">4</span>Verwerfen bestätigen</figcaption>
+      <div class="phone" data-tab="outbox" data-out="2">
+        <div class="top">
+          <div class="row"><span></span><span class="sync sync--rejected"><span class="dot"></span>2 abgelehnt</span></div>
+          <h1>Warteschlange</h1>
+        </div>
+        <div class="scroll"></div>
+        <div class="pscrim">
+          <div class="sheet">
+            <span class="grab"></span>
+            <h3>Buchung verwerfen?</h3>
+            <div class="sum"><span>Kino · 28.11.2026</span><span class="amount">−24,00 €</span></div>
+            <p>Sie wird von diesem Handy gelöscht und kommt nicht ins Buch. Das kann nicht rückgängig gemacht werden.</p>
+            <span class="btn btn--danger btn--touch">Verwerfen</span>
+            <span class="btn btn--touch">Abbrechen</span>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">5</span>Alles gesendet</figcaption>
+      <div class="phone" data-tab="outbox">
+        <div class="top">
+          <div class="row"><span></span><span class="sync"><span class="dot"></span>Synchronisiert</span></div>
+          <h1>Warteschlange</h1>
+        </div>
+        <div class="scroll" style="justify-content:center">
+          <div class="empty">
+            <span class="ill">✓</span>
+            <span class="et">Alles synchronisiert</span>
+            <span class="ed">Alle Buchungen von diesem Handy sind auf dem Server. Letzter Sync heute, 14:41.</span>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">6</span>Daumenzone</figcaption>
+      <div class="phone" data-copy="out3" data-ann="thumb"></div>
+    </figure>
+  </div>
+
+  <aside class="notes">
+    <section><h2>Verhalten</h2><ol>
+      <li><i class="tab">1</i><span>Jede Buchung, die auf dem Handy gespeichert wird, landet zuerst hier und wird online sofort gesendet. Jede hat eine eigene ID, ein zweites Senden ergibt kein Duplikat.</span></li>
+      <li><i class="tab">2</i><span>„Jetzt senden“ ist offline gesperrt; online wird beim Öffnen der App, beim Wiederverbinden und mit dem Abgleich alle 5 Minuten gesendet.</span></li>
+      <li><i class="tab">3</i><span>Abgelehnt: Grund in der finalen Wortwahl. „Neu buchen“ öffnet <code>P-QUICK</code> mit den alten Werten; „Verwerfen“ fragt nach (4).</span></li>
+      <li><i class="tab">4</i><span>Ohne sinnvolles Neu-Buchen (z. B. schon storniert) gibt es nur „Verwerfen“.</span></li>
+      <li>Der Tab zeigt die Zahl: blau = wartet, rot = abgelehnt. Rot bleibt, bis alle abgelehnten erledigt sind.</li>
+    </ol></section>
+    <section><h2>Daumen und Safe Areas</h2><ul>
+      <li>„Neu buchen“ und „Verwerfen“ stehen in der Zeile, je mindestens 44 px hoch; die erste abgelehnte Zeile liegt im erreichbaren Bereich.</li>
+      <li>Das Sheet (4) hat die gefährliche Aktion oben und „Abbrechen“ ganz unten in der Daumenzone; <code>padding-bottom: calc(16px + env(safe-area-inset-bottom))</code>.</li>
+    </ul></section>
+    <section><h2>Meldungen</h2><ul class="msgs">
+      <li>Bis 30.11.2026 ist das Buch gesperrt. Wähle ein späteres Datum.<code>period_locked</code></li>
+      <li>Das Konto „Visa alt“ ist archiviert und bekommt keine Buchungen mehr.<code>account_archived</code></li>
+      <li>Diese Buchung wurde schon auf einem anderen Gerät storniert.<code>already_reversed</code></li>
+      <li>Ein Konto dieser Buchung gibt es nicht mehr. Buche sie mit einem anderen Konto neu.<code>unknown_account</code></li>
+      <li>Der Server hat die Buchung nicht angenommen. Buche sie neu.<code>unbalanced_entry · conflict · andere Codes</code></li>
+      <li class="i">Wird synchronisiert …<code>Senden läuft</code></li>
+      <li class="i">Offline · Stand 14:05<code>keine Verbindung</code></li>
+    </ul></section>
+  </aside>
+</div>
+<script src="phone.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="native.css">
+<title>D-ENTRY – SmartFi</title>
+<style>
+  .entry-win { width: 548px; }
+  .entry-win .seg { width: 100%; }
+  .entry-win .seg > span { flex: 1; text-align: center; }
+  .lines { width: 100%; border-collapse: collapse; }
+  .lines th { font-size: var(--text-xs); color: var(--color-text-muted); font-weight: 600; text-align: left; padding: 0 6px 6px; }
+  .lines th.r { text-align: right; }
+  .lines td { padding: 3px; }
+  .lines .input { height: 34px; }
+  .lines td.del { width: 28px; color: var(--color-text-muted); text-align: center; }
+  .sum { display: grid; grid-template-columns: 1fr 120px 120px 28px; gap: 6px; padding: 8px 3px 0; border-top: 1px solid var(--color-line); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .sum span { text-align: right; padding-right: 12px; }
+  .sum span:first-child { text-align: left; padding-left: 6px; color: var(--color-text-muted); font-weight: 500; }
+  .ok { color: var(--color-success); font-weight: 600; font-size: var(--text-sm); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="pghead"><span class="sid">D-ENTRY</span><h1>Buchung</h1><p>Native wx-Dialog · neue Buchung, Korrektur · M7-5, M7-10</p></header>
+
+  <div class="states">
+    <figure class="state"><figcaption><span class="n">1</span>Ausgabe · Standard</figcaption>
+      <div class="win entry-win">
+        <div class="hb"><span class="hl"><span class="btn">Abbrechen</span></span><span class="ht">Neue Buchung</span><span class="hr"><span class="btn btn--primary">Speichern<i class="tab">8</i></span></span></div>
+        <div class="wb">
+          <span class="seg"><span class="is-on">Ausgabe<i class="tab">1</i></span><span>Einnahme</span><span>Umbuchung</span><span>Erweitert</span></span>
+          <div class="field"><span class="label">Betrag<i class="tab">2</i></span><div class="input input--amount is-focus" style="height:48px;font-size:var(--text-2xl)"><span class="grow">42,30<span class="caret"></span></span><span class="suffix">€</span></div></div>
+          <div class="two">
+            <div class="field"><span class="label">Datum<i class="tab">3</i></span><div class="input"><span class="grow">22.12.2026</span><span class="chev">▦</span></div></div>
+            <div class="field"><span class="label">Beschreibung<i class="tab">4</i></span><div class="input"><span class="grow">Billa</span></div></div>
+          </div>
+          <div class="two">
+            <div class="field"><span class="label">Wofür<i class="tab">5</i></span><div class="input"><span class="acc-ic acc-ic--expense">L</span><span class="grow">Lebensmittel</span><span class="chev">▼</span></div></div>
+            <div class="field"><span class="label">Bezahlt mit<i class="tab">6</i></span><div class="input"><span class="acc-ic">G</span><span class="grow">Girokonto</span><span class="chev">▼</span></div><span class="hint">Verfügbar danach: 3.235,20 €</span></div>
+          </div>
+          <div class="field"><span class="label">Notiz <span class="muted">(optional)</span><i class="tab">7</i></span><div class="input"><span class="grow ph">z. B. Weihnachtseinkauf</span></div></div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">2</span>Ausgabe · Fehler nach „Speichern“</figcaption>
+      <div class="win entry-win">
+        <div class="hb"><span class="hl"><span class="btn">Abbrechen</span></span><span class="ht">Neue Buchung</span><span class="hr"><span class="btn btn--primary">Speichern</span></span></div>
+        <div class="wb">
+          <span class="seg"><span class="is-on">Ausgabe</span><span>Einnahme</span><span>Umbuchung</span><span>Erweitert</span></span>
+          <div class="field"><span class="label">Betrag</span><div class="input input--amount is-error is-focus" style="height:48px;font-size:var(--text-2xl)"><span class="grow ph">0,00<span class="caret"></span></span><span class="suffix">€</span></div><span class="error-text">Bitte einen Betrag eingeben.</span></div>
+          <div class="two">
+            <div class="field"><span class="label">Datum</span><div class="input is-error"><span class="grow">15.11.2026</span><span class="chev">▦</span></div><span class="error-text">Bis 30.11.2026 ist das Buch gesperrt. Wähle ein späteres Datum.</span></div>
+            <div class="field"><span class="label">Beschreibung</span><div class="input"><span class="grow">Apotheke</span></div></div>
+          </div>
+          <div class="two">
+            <div class="field"><span class="label">Wofür</span><div class="input"><span class="acc-ic acc-ic--expense">G</span><span class="grow">Gesundheit</span><span class="chev">▼</span></div></div>
+            <div class="field"><span class="label">Bezahlt mit</span><div class="input is-error"><span class="grow ph">Konto wählen …</span><span class="chev">▼</span></div><span class="error-text">Bitte ein Konto wählen.</span></div>
+          </div>
+          <div class="field"><span class="label">Notiz <span class="muted">(optional)</span></span><div class="input"><span class="grow ph">z. B. Weihnachtseinkauf</span></div></div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">3</span>Einnahme</figcaption>
+      <div class="win entry-win">
+        <div class="hb"><span class="hl"><span class="btn">Abbrechen</span></span><span class="ht">Neue Buchung</span><span class="hr"><span class="btn btn--primary">Speichern</span></span></div>
+        <div class="wb">
+          <span class="seg"><span>Ausgabe</span><span class="is-on">Einnahme</span><span>Umbuchung</span><span>Erweitert</span></span>
+          <div class="field"><span class="label">Betrag</span><div class="input input--amount" style="height:48px;font-size:var(--text-2xl)"><span class="grow amount--income">2.000,00</span><span class="suffix">€</span></div></div>
+          <div class="two">
+            <div class="field"><span class="label">Datum</span><div class="input"><span class="grow">20.12.2026</span><span class="chev">▦</span></div></div>
+            <div class="field"><span class="label">Beschreibung</span><div class="input"><span class="grow">Gehalt Dezember</span></div></div>
+          </div>
+          <div class="two">
+            <div class="field"><span class="label">Woher</span><div class="input"><span class="acc-ic acc-ic--income">G</span><span class="grow">Gehalt</span><span class="chev">▼</span></div></div>
+            <div class="field"><span class="label">Auf Konto</span><div class="input"><span class="acc-ic">G</span><span class="grow">Girokonto</span><span class="chev">▼</span></div></div>
+          </div>
+          <div class="field"><span class="label">Notiz <span class="muted">(optional)</span></span><div class="input"><span class="grow ph">z. B. Weihnachtseinkauf</span></div></div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">4</span>Umbuchung · gleiches Konto</figcaption>
+      <div class="win entry-win">
+        <div class="hb"><span class="hl"><span class="btn">Abbrechen</span></span><span class="ht">Neue Buchung</span><span class="hr"><span class="btn btn--primary">Speichern</span></span></div>
+        <div class="wb">
+          <span class="seg"><span>Ausgabe</span><span>Einnahme</span><span class="is-on">Umbuchung</span><span>Erweitert</span></span>
+          <div class="field"><span class="label">Betrag</span><div class="input input--amount" style="height:48px;font-size:var(--text-2xl)"><span class="grow">300,00</span><span class="suffix">€</span></div></div>
+          <div class="two">
+            <div class="field"><span class="label">Datum</span><div class="input"><span class="grow">17.12.2026</span><span class="chev">▦</span></div></div>
+            <div class="field"><span class="label">Beschreibung</span><div class="input"><span class="grow">Sparen</span></div></div>
+          </div>
+          <div class="two">
+            <div class="field"><span class="label">Von</span><div class="input"><span class="acc-ic">G</span><span class="grow">Girokonto</span><span class="chev">▼</span></div></div>
+            <div class="field"><span class="label">Nach</span><div class="input is-error is-focus"><span class="acc-ic">G</span><span class="grow">Girokonto</span><span class="chev">▼</span></div><span class="error-text">„Von“ und „Nach“ müssen verschiedene Konten sein.</span></div>
+          </div>
+          <div class="field"><span class="label">Notiz <span class="muted">(optional)</span></span><div class="input"><span class="grow ph">z. B. Weihnachtseinkauf</span></div></div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">5</span>Erweitert · nicht ausgeglichen</figcaption>
+      <div class="win entry-win">
+        <div class="hb"><span class="hl"><span class="btn">Abbrechen</span></span><span class="ht">Neue Buchung</span><span class="hr"><span class="btn btn--primary is-disabled">Speichern</span></span></div>
+        <div class="wb">
+          <span class="seg"><span>Ausgabe</span><span>Einnahme</span><span>Umbuchung</span><span class="is-on">Erweitert</span></span>
+          <div class="two">
+            <div class="field"><span class="label">Datum</span><div class="input"><span class="grow">22.12.2026</span><span class="chev">▦</span></div></div>
+            <div class="field"><span class="label">Beschreibung</span><div class="input"><span class="grow">Interspar</span></div></div>
+          </div>
+          <table class="lines">
+            <tr><th>Konto<i class="tab">3</i></th><th class="r">Soll<i class="tab">4</i></th><th class="r">Haben<i class="tab">5</i></th><th></th></tr>
+            <tr><td><div class="input"><span class="acc-ic acc-ic--expense">L</span><span class="grow">Lebensmittel</span></div></td><td style="width:120px"><div class="input input--amount"><span class="grow">30,00</span></div></td><td style="width:120px"><div class="input input--amount"><span class="grow ph"></span></div></td><td class="del">✕</td></tr>
+            <tr><td><div class="input"><span class="acc-ic acc-ic--expense">H</span><span class="grow">Haushalt</span></div></td><td><div class="input input--amount"><span class="grow">12,50</span></div></td><td><div class="input input--amount"><span class="grow ph"></span></div></td><td class="del">✕</td></tr>
+            <tr><td><div class="input"><span class="acc-ic acc-ic--card">V</span><span class="grow">Visa</span></div></td><td><div class="input input--amount"><span class="grow ph"></span></div></td><td><div class="input input--amount is-focus"><span class="grow">40,00<span class="caret"></span></span></div></td><td class="del">✕</td></tr>
+          </table>
+          <div class="sum"><span>Summe</span><span>42,50</span><span>40,00</span><span></span></div>
+          <div class="banner banner--warning"><span class="bi">⚠</span><div class="bt"><b>Differenz 2,50 €</b><span class="small muted">Soll und Haben müssen gleich sein. Im Haben fehlen 2,50 €.</span></div><span class="btn btn--ghost">Rest ausgleichen</span></div>
+          <span class="btn btn--ghost" style="align-self:flex-start;padding:0">＋ Zeile hinzufügen</span>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">6</span>Erweitert · ausgeglichen</figcaption>
+      <div class="win entry-win">
+        <div class="hb"><span class="hl"><span class="btn">Abbrechen</span></span><span class="ht">Neue Buchung</span><span class="hr"><span class="btn btn--primary">Speichern</span></span></div>
+        <div class="wb">
+          <span class="seg"><span>Ausgabe</span><span>Einnahme</span><span>Umbuchung</span><span class="is-on">Erweitert</span></span>
+          <div class="two">
+            <div class="field"><span class="label">Datum</span><div class="input"><span class="grow">22.12.2026</span><span class="chev">▦</span></div></div>
+            <div class="field"><span class="label">Beschreibung</span><div class="input"><span class="grow">Interspar</span></div></div>
+          </div>
+          <table class="lines">
+            <tr><th>Konto</th><th class="r">Soll</th><th class="r">Haben</th><th></th></tr>
+            <tr><td><div class="input"><span class="acc-ic acc-ic--expense">L</span><span class="grow">Lebensmittel</span></div></td><td style="width:120px"><div class="input input--amount"><span class="grow">30,00</span></div></td><td style="width:120px"><div class="input input--amount"><span class="grow ph"></span></div></td><td class="del">✕</td></tr>
+            <tr><td><div class="input"><span class="acc-ic acc-ic--expense">H</span><span class="grow">Haushalt</span></div></td><td><div class="input input--amount"><span class="grow">12,50</span></div></td><td><div class="input input--amount"><span class="grow ph"></span></div></td><td class="del">✕</td></tr>
+            <tr><td><div class="input"><span class="acc-ic acc-ic--card">V</span><span class="grow">Visa</span></div></td><td><div class="input input--amount"><span class="grow ph"></span></div></td><td><div class="input input--amount"><span class="grow">42,50</span></div></td><td class="del">✕</td></tr>
+          </table>
+          <div class="sum"><span>Summe</span><span>42,50</span><span>42,50</span><span></span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="btn btn--ghost" style="padding:0">＋ Zeile hinzufügen</span><span class="ok">✓ Ausgeglichen</span></div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">7</span>Korrigieren · aus der Buchungsliste</figcaption>
+      <div class="win entry-win">
+        <div class="hb"><span class="hl"><span class="btn">Abbrechen</span></span><span class="ht">Buchung korrigieren<span class="hs">#0138 · Spar · 18.12.2026</span></span><span class="hr"><span class="btn btn--primary">Korrigieren</span></span></div>
+        <div class="wb">
+          <div class="banner banner--info"><span class="bi">i</span><div class="bt"><b>Die alte Buchung bleibt sichtbar.</b><span class="small muted">Beim Speichern wird #0138 storniert und diese Buchung neu angelegt.</span></div></div>
+          <span class="seg"><span class="is-on">Ausgabe</span><span>Einnahme</span><span>Umbuchung</span><span>Erweitert</span></span>
+          <div class="field"><span class="label">Betrag</span><div class="input input--amount is-focus" style="height:48px;font-size:var(--text-2xl)"><span class="grow">81,90<span class="caret"></span></span><span class="suffix">€</span></div><span class="hint">Vorher: 18,90 €</span></div>
+          <div class="two">
+            <div class="field"><span class="label">Datum</span><div class="input"><span class="grow">18.12.2026</span><span class="chev">▦</span></div></div>
+            <div class="field"><span class="label">Beschreibung</span><div class="input"><span class="grow">Spar</span></div></div>
+          </div>
+          <div class="two">
+            <div class="field"><span class="label">Wofür</span><div class="input"><span class="acc-ic acc-ic--expense">L</span><span class="grow">Lebensmittel</span><span class="chev">▼</span></div></div>
+            <div class="field"><span class="label">Bezahlt mit</span><div class="input"><span class="acc-ic">B</span><span class="grow">Bargeld</span><span class="chev">▼</span></div></div>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">8</span>Abbrechen mit Änderungen</figcaption>
+      <div class="win entry-win" style="height: 430px">
+        <div class="hb"><span class="hl"><span class="btn">Abbrechen</span></span><span class="ht">Neue Buchung</span><span class="hr"><span class="btn btn--primary">Speichern</span></span></div>
+        <div class="wb"><span class="seg"><span class="is-on">Ausgabe</span><span>Einnahme</span><span>Umbuchung</span><span>Erweitert</span></span></div>
+        <div class="scrim"><div class="alert"><h3>Buchung verwerfen?</h3><p>Die Eingaben gehen verloren.</p><div class="ab"><span class="btn">Weiter bearbeiten</span><span class="btn btn--danger">Verwerfen</span></div></div></div>
+      </div>
+    </figure>
+  </div>
+
+  <aside class="notes">
+    <section><h2>Tab-Reihenfolge (einfache Modi)</h2><ol>
+      <li><i class="tab">1</i>Modus (Pfeiltasten wechseln)</li>
+      <li><i class="tab">2</i>Betrag – Fokus beim Öffnen</li>
+      <li><i class="tab">3</i>Datum – vorbelegt mit heute</li>
+      <li><i class="tab">4</i>Beschreibung – schlägt frühere Texte vor und übernimmt deren Konten</li>
+      <li><i class="tab">5</i>Wofür / Woher / Von</li>
+      <li><i class="tab">6</i>Bezahlt mit / Auf Konto / Nach – vorbelegt mit dem Favoriten</li>
+      <li><i class="tab">7</i>Notiz</li>
+      <li><i class="tab">8</i>Speichern</li>
+    </ol><p class="small muted" style="margin-top:8px">Erweitert: Datum, Beschreibung, dann pro Zeile Konto <i class="tab">3</i> → Soll <i class="tab">4</i> → Haben <i class="tab">5</i>; Tab in der letzten Zelle legt eine neue Zeile an.</p></section>
+    <section><h2>Tastatur</h2><ul class="keys">
+      <li>Speichern <span class="kbd">Strg+Enter</span></li>
+      <li>Abbrechen <span class="kbd">Esc</span></li>
+      <li>Modus 1–4 <span class="kbd">Alt+1 … Alt+4</span></li>
+      <li>Datum ±1 Tag <span class="kbd">+ / −</span></li>
+      <li>Datum heute <span class="kbd">H</span></li>
+      <li>Zeile hinzufügen <span class="kbd">Strg+Plus</span></li>
+      <li>Zeile löschen <span class="kbd">Strg+Entf</span></li>
+      <li>Rest ausgleichen <span class="kbd">Strg+B</span></li>
+    </ul></section>
+    <section><h2>Meldungen</h2><ul class="msgs">
+      <li>Bitte einen Betrag eingeben.<code>leer</code></li>
+      <li>Der Betrag muss größer als 0 sein.<code>einfache Modi · zero_posting</code></li>
+      <li>Höchstens 2 Nachkommastellen, z. B. 12,34.<code>invalid_money</code></li>
+      <li>Der Betrag ist zu groß.<code>money_overflow</code></li>
+      <li>Bitte ein Konto wählen.<code>leer · unknown_account</code></li>
+      <li>„Von“ und „Nach“ müssen verschiedene Konten sein.<code>Umbuchung</code></li>
+      <li>Bis 30.11.2026 ist das Buch gesperrt. Wähle ein späteres Datum.<code>period_locked</code></li>
+      <li>Das Konto „Visa alt“ ist archiviert und bekommt keine Buchungen mehr.<code>account_archived</code></li>
+      <li>Eine Buchung braucht mindestens 2 Zeilen.<code>too_few_postings</code></li>
+      <li class="w">Differenz 2,50 € – Soll und Haben müssen gleich sein.<code>unbalanced_entry · Speichern gesperrt</code></li>
+      <li>Diese Buchung wurde schon storniert.<code>already_reversed</code></li>
+      <li>Ein Storno kann nicht korrigiert werden. Korrigiere die ursprüngliche Buchung.<code>cannot_reverse_reversal</code></li>
+    </ul></section>
+    <section><h2>Verhalten</h2><ul>
+      <li>Wechsel von einfach nach „Erweitert“ übernimmt die Werte als zwei Zeilen; zurück geht nur bei genau zwei Zeilen.</li>
+      <li>„Verfügbar danach“ nur bei Bank- und Bargeldkonten.</li>
+      <li>Offline wird gespeichert und die Buchung wartet auf Sync; die Belegnummer vergibt der Server.</li>
+    </ul></section>
+  </aside>
+</div>
+</body>
+</html>

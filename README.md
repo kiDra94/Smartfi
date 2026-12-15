@@ -18,6 +18,21 @@ Pre-compiled binaries will be available here once the first stable version is re
 * **Native Performance:** Built with C++ and wxWidgets for a fast and resource-efficient experience.
 
 
+## Design
+
+The UI design lives in [`design/`](design/README.md) (HTML mockups, design tokens, approved screenshots). The screens are reviewed in the Figma file [SmartFi](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye); the list of all screens is in [`docs/ui-screens.md`](docs/ui-screens.md), the specs for building them in [`docs/ui-handoff.md`](docs/ui-handoff.md).
+
+### Theme for the apps
+
+Both apps (the WebView of the desktop app and the PWA) use Tailwind v4 with the SmartFi theme in [`shared/theme.css`](shared/theme.css). That file is **generated** from the design tokens, so never edit it by hand:
+
+1. Change the token in `design/tokens.css` (light value in `:root`, dark value in `[data-theme="dark"]`).
+2. Check the contrast: `tools/check_contrast.py`
+3. Write the theme: `tools/export_theme.py` (also copies the Inter font to `shared/fonts/`)
+4. Commit `design/tokens.css` and `shared/` together. The CI runs `tools/export_theme.py --check` and fails if `shared/theme.css` is out of date.
+
+In the app's CSS, import it after Tailwind: `@import "tailwindcss"; @import "<path>/shared/theme.css";`. Then utilities such as `bg-surface`, `text-income`, `rounded-lg` or `shadow-card` use the tokens; Tailwind's default colours are switched off. Dark mode follows the system; `<html data-theme="light">` or `"dark"` forces one.
+
 ## Tech-Stack
 
 * **Language:** C++17

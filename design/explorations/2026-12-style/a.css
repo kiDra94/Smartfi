@@ -1,0 +1,28 @@
+/* Variant A: Breeze, modernised */
+@import url("breeze-native.css");
+:root {
+  --font: 'Noto Sans', sans-serif; --fs: 13px; --fs-sm: 12px; --fs-h1: 22px; --fs-h2: 14px; --fs-kpi: 28px;
+  --r: 8px; --r-sm: 5px; --r-ic: 6px; --bar-r: 3px; --bar-h: 8px; --chart-h: 170px;
+  --gap: 16px; --page-pad: 20px 24px; --card-pad: 16px; --row-pad: 9px;
+  --nav-w: 210px; --nav-pad: 10px 8px; --nav-item-pad: 7px 12px;
+}
+[data-theme="light"] {
+  --desk: #eff0f1; --bg: #eff0f1; --surface: #fcfcfc; --text: #232629; --muted: #5f6368; --line: rgba(0,0,0,.08);
+  --card-border: 1px solid rgba(0,0,0,.11); --shadow: none;
+  --nav-bg: #f7f7f7; --nav-border: 1px solid rgba(0,0,0,.1); --nav-active-bg: rgba(61,174,233,.18); --nav-active-text: #1a5f8c;
+  --seg-bg: #e3e5e7; --seg-border: 1px solid rgba(0,0,0,.08); --seg-on-bg: #fcfcfc; --seg-on-text: #1a5f8c; --seg-on-shadow: 0 0 0 1px #3daee9;
+  --accent: #3daee9; --link: #1d6fa5;
+  --positive: #1f8a4c; --negative: #c42b3c; --negative-bg: rgba(218,68,83,.06); --warning: #a85300; --warning-bg: #fdebd6;
+  --debt-accent: 4px solid #f67400; --chart-out: #da4453; --track: #e3e5e7; --date-bg: #eff0f1;
+  --c1: #2980b9; --c2: #27ae60; --c3: #8e44ad; --c4: #f67400;
+}
+[data-theme="dark"] {
+  --desk: #202326; --bg: #202326; --surface: #292c30; --text: #fcfcfc; --muted: #a1a9b1; --line: rgba(255,255,255,.08);
+  --card-border: 1px solid rgba(255,255,255,.1); --shadow: none;
+  --nav-bg: #1b1e20; --nav-border: 1px solid rgba(255,255,255,.08); --nav-active-bg: rgba(61,174,233,.22); --nav-active-text: #8fd3f7;
+  --seg-bg: #1b1e20; --seg-border: 1px solid rgba(255,255,255,.08); --seg-on-bg: #31363b; --seg-on-text: #8fd3f7; --seg-on-shadow: 0 0 0 1px #3daee9;
+  --accent: #3daee9; --link: #6cc4f2;
+  --positive: #4fd18b; --negative: #ff6b7d; --negative-bg: rgba(218,68,83,.1); --warning: #ffa24d; --warning-bg: rgba(246,116,0,.18);
+  --debt-accent: 4px solid #f67400; --chart-out: #e8576a; --track: #3b4045; --date-bg: #31363b;
+  --c1: #2980b9; --c2: #1e9e55; --c3: #8e44ad; --c4: #d46600;
+}

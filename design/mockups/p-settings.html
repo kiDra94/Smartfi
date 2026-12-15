@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="native.css">
+<link rel="stylesheet" href="phone.css">
+<title>P-SETTINGS – SmartFi</title>
+<style>
+  .phone .seg { display: flex; width: 100%; }
+  .p-row .rv { color: var(--color-text-muted); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="pghead"><span class="sid">P-SETTINGS</span><h1>Einstellungen</h1><p>PWA · 390 × 844 · Sprache, Sync und Abmelden · M8-3</p></header>
+
+  <div class="states">
+    <figure class="state"><figcaption><span class="n">1</span>Deutsch</figcaption>
+      <div class="phone" id="set1" data-tab="settings">
+        <div class="top"><div class="row"></div><h1>Einstellungen</h1></div>
+        <div class="scroll">
+          <div class="sec"><span>Sync</span></div>
+          <div class="p-list">
+            <div class="p-row"><span class="rl"><b>Letzter Sync</b><span>heute, 14:32 · alles gesendet</span></span><span class="sync"><span class="dot"></span></span></div>
+            <div class="p-row"><span class="rl"><b style="color:var(--color-link)">Jetzt synchronisieren<i class="tab">1</i></b></span></div>
+          </div>
+          <div class="sec"><span>Sprache<i class="tab">2</i></span></div>
+          <div class="seg seg--touch"><span class="is-on">Deutsch</span><span>English</span></div>
+          <div class="sec"><span>Darstellung</span></div>
+          <div class="seg seg--touch"><span class="is-on">System</span><span>Hell</span><span>Dunkel</span></div>
+          <div class="sec"><span>Konto</span></div>
+          <div class="p-list">
+            <div class="p-row"><span class="rl"><b>E-Mail</b></span><span class="rv">anna@beispiel.at</span></div>
+            <div class="p-row"><span class="rl"><b>Server</b></span><span class="rv">smartfi.local</span></div>
+            <div class="p-row"><span class="rl"><b>Dieses Gerät</b></span><span class="rv">iPhone</span></div>
+          </div>
+          <span class="btn btn--danger btn--touch" style="width:100%">Abmelden<i class="tab">3</i></span>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">2</span>English</figcaption>
+      <div class="phone" data-tab="settings" data-lang="en">
+        <div class="top"><div class="row"></div><h1>Settings</h1></div>
+        <div class="scroll">
+          <div class="sec"><span>Sync</span></div>
+          <div class="p-list">
+            <div class="p-row"><span class="rl"><b>Last sync</b><span>today, 2:32 PM · all sent</span></span><span class="sync"><span class="dot"></span></span></div>
+            <div class="p-row"><span class="rl"><b style="color:var(--color-link)">Sync now</b></span></div>
+          </div>
+          <div class="sec"><span>Language</span></div>
+          <div class="seg seg--touch"><span>Deutsch</span><span class="is-on">English</span></div>
+          <div class="sec"><span>Appearance</span></div>
+          <div class="seg seg--touch"><span class="is-on">System</span><span>Light</span><span>Dark</span></div>
+          <div class="sec"><span>Account</span></div>
+          <div class="p-list">
+            <div class="p-row"><span class="rl"><b>Email</b></span><span class="rv">anna@beispiel.at</span></div>
+            <div class="p-row"><span class="rl"><b>Server</b></span><span class="rv">smartfi.local</span></div>
+            <div class="p-row"><span class="rl"><b>This device</b></span><span class="rv">iPhone</span></div>
+          </div>
+          <span class="btn btn--danger btn--touch" style="width:100%">Log out</span>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">3</span>Abmelden · Buchungen warten</figcaption>
+      <div class="phone" data-tab="settings" data-net="off" data-out="2" data-out-state="pending">
+        <div class="top"><div class="row"></div><h1>Einstellungen</h1></div>
+        <div class="scroll"></div>
+        <div class="pscrim">
+          <div class="sheet">
+            <span class="grab"></span>
+            <h3>Trotzdem abmelden?</h3>
+            <p>2 Buchungen warten noch auf Sync. Wenn du dich jetzt abmeldest, gehen sie verloren.<i class="tab">4</i></p>
+            <span class="btn btn--danger btn--touch">Trotzdem abmelden</span>
+            <span class="btn btn--touch">Abbrechen</span>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">4</span>Abmelden · alles gesendet</figcaption>
+      <div class="phone" data-tab="settings">
+        <div class="top"><div class="row"></div><h1>Einstellungen</h1></div>
+        <div class="scroll"></div>
+        <div class="pscrim">
+          <div class="sheet">
+            <span class="grab"></span>
+            <h3>Abmelden?</h3>
+            <p>Die Daten werden von diesem Handy gelöscht. Deine Buchungen bleiben auf dem Server.</p>
+            <span class="btn btn--danger btn--touch">Abmelden</span>
+            <span class="btn btn--touch">Abbrechen</span>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">5</span>Offline</figcaption>
+      <div class="phone" data-tab="settings" data-net="off" data-out="2" data-out-state="pending">
+        <div class="top"><div class="row"></div><h1>Einstellungen</h1></div>
+        <div class="scroll">
+          <div class="sec"><span>Sync</span></div>
+          <div class="p-list">
+            <div class="p-row"><span class="rl"><b>Letzter Sync</b><span>heute, 14:05 · 2 Buchungen warten</span></span><span class="sync sync--pending"><span class="dot"></span></span></div>
+            <div class="p-row is-disabled"><span class="rl"><b style="color:var(--color-text-disabled)">Jetzt synchronisieren</b><span>Offline · wird nachgeholt, sobald du online bist</span></span></div>
+          </div>
+          <div class="sec"><span>Sprache</span></div>
+          <div class="seg seg--touch"><span class="is-on">Deutsch</span><span>English</span></div>
+          <div class="sec"><span>Darstellung</span></div>
+          <div class="seg seg--touch"><span class="is-on">System</span><span>Hell</span><span>Dunkel</span></div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">6</span>Daumenzone</figcaption>
+      <div class="phone" data-copy="set1" data-ann="thumb safe"></div>
+    </figure>
+  </div>
+
+  <aside class="notes">
+    <section><h2>Verhalten</h2><ol>
+      <li><i class="tab">1</i><span>Sendet die Warteschlange und holt Neues vom Server; sonst beim Öffnen, beim Wiederverbinden und alle 5 Minuten.</span></li>
+      <li><i class="tab">2</i><span>Sprache wechselt sofort und gilt nur für dieses Gerät. Standard ist die Sprache des Handys, sonst Deutsch.</span></li>
+      <li><i class="tab">3</i><span>„Abmelden“ meldet nur dieses Handy ab und löscht seine lokalen Daten. Andere Geräte meldest du am Desktop ab (D-SETTINGS → Geräte).</span></li>
+      <li><i class="tab">4</i><span>Warten noch Buchungen, warnt das Sheet, dass sie verloren gehen; sonst eine kurze Bestätigung (4).</span></li>
+    </ol></section>
+    <section><h2>Daumen und Safe Areas</h2><ul>
+      <li>Die Liste scrollt unter dem großen Titel; „Abmelden“ steht am Ende der Liste, abgesetzt von den anderen Einstellungen, und fragt immer nach.</li>
+      <li>Sheets: gefährliche Aktion oben, „Abbrechen“ unten in der Daumenzone, Abstand zum Home-Indikator über <code>env(safe-area-inset-bottom)</code>.</li>
+      <li>Darstellung „System“ folgt <code>prefers-color-scheme</code>; „Hell“ / „Dunkel“ setzen <code>data-theme</code> und <code>theme-color</code>.</li>
+    </ul></section>
+    <section><h2>Meldungen</h2><ul class="msgs">
+      <li class="w">2 Buchungen warten noch auf Sync. Wenn du dich jetzt abmeldest, gehen sie verloren.<code>Abmelden mit Warteschlange</code></li>
+      <li class="i">Offline · wird nachgeholt, sobald du online bist<code>keine Verbindung</code></li>
+    </ul></section>
+  </aside>
+</div>
+<script src="phone.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="native.css">
+<title>D-BOOK – SmartFi</title>
+<style>
+  .bkw { width: 520px; }
+  .tpl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tpl > div { border: 1px solid var(--color-line); background: var(--color-surface); border-radius: var(--radius-lg); padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .tpl > div.is-on { border: 2px solid var(--color-accent); padding: 13px; background: color-mix(in srgb, var(--color-accent-soft) 45%, var(--color-surface)); }
+  .tpl b { font-size: var(--text-md); }
+  .tpl span { font-size: var(--text-xs); line-height: 16px; color: var(--color-text-muted); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="pghead"><span class="sid">D-BOOK</span><h1>Buch</h1><p>Native wx-Dialoge · neues Buch, umbenennen, Sperrdatum · M7-15</p></header>
+
+  <div class="states">
+    <figure class="state"><figcaption><span class="n">1</span>Neues Buch</figcaption>
+      <div class="win bkw">
+        <div class="hb"><span class="hl"><span class="btn">Abbrechen</span></span><span class="ht">Neues Buch</span><span class="hr"><span class="btn btn--primary">Anlegen<i class="tab">3</i></span></span></div>
+        <div class="wb">
+          <div class="field"><span class="label">Name<i class="tab">1</i></span><div class="input is-focus"><span class="grow">Fotografie<span class="caret"></span></span></div><span class="hint">Ein Buch hat eigene Konten und Buchungen, z. B. für ein kleines Gewerbe.</span></div>
+          <div class="field"><span class="label">Vorlage<i class="tab">2</i></span>
+            <div class="tpl">
+              <div><b>Privat</b><span>Girokonto, Bargeld, Gehalt, Miete, Strom &amp; Gas, Lebensmittel, Verkehr, Versicherung, Freizeit, Sonstiges</span></div>
+              <div class="is-on"><b>Unternehmen</b><span>Nur Bankkonto und Anfangsbestand. Die weiteren Konten legst du selbst an.</span></div>
+            </div>
+          </div>
+          <span class="hint">Die Vorlage legt nur die ersten Konten an. Ändern kannst du alles später.</span>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">2</span>Umbenennen · Fehler</figcaption>
+      <div class="win bkw">
+        <div class="hb"><span class="hl"><span class="btn">Abbrechen</span></span><span class="ht">Buch umbenennen</span><span class="hr"><span class="btn btn--primary">Umbenennen</span></span></div>
+        <div class="wb">
+          <div class="field"><span class="label">Name</span><div class="input is-error is-focus"><span class="grow"><span class="caret"></span></span></div><span class="error-text">Bitte einen Namen eingeben.</span></div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">3</span>Sperrdatum</figcaption>
+      <div class="win bkw">
+        <div class="hb"><span class="hl"><span class="btn">Abbrechen</span></span><span class="ht">Sperrdatum<span class="hs">Privat</span></span><span class="hr"><span class="btn btn--primary">Sperren<i class="tab">2</i></span></span></div>
+        <div class="wb">
+          <p class="muted small">Bis einschließlich zu diesem Tag kann niemand mehr Buchungen anlegen, stornieren oder korrigieren – z. B. nach dem Abgleich mit dem Kontoauszug.</p>
+          <div class="field"><span class="label">Gesperrt bis<i class="tab">1</i></span><div class="input is-focus"><span class="grow">31.12.2026<span class="caret"></span></span><span class="chev">▦</span></div><span class="hint">Bisher: 30.11.2026</span></div>
+          <div class="banner banner--warning"><span class="bi">⚠</span><div class="bt small"><b>Kann nicht zurückgenommen werden.</b>Das Sperrdatum lässt sich nur nach vorne schieben.</div></div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">4</span>Sperrdatum · Fehler</figcaption>
+      <div class="win bkw">
+        <div class="hb"><span class="hl"><span class="btn">Abbrechen</span></span><span class="ht">Sperrdatum<span class="hs">Privat</span></span><span class="hr"><span class="btn btn--primary">Sperren</span></span></div>
+        <div class="wb">
+          <p class="muted small">Bis einschließlich zu diesem Tag kann niemand mehr Buchungen anlegen, stornieren oder korrigieren – z. B. nach dem Abgleich mit dem Kontoauszug.</p>
+          <div class="field"><span class="label">Gesperrt bis</span><div class="input is-error is-focus"><span class="grow">31.10.2026<span class="caret"></span></span><span class="chev">▦</span></div><span class="error-text">Das Sperrdatum kann nur nach vorne geschoben werden. Es ist schon 30.11.2026.</span></div>
+        </div>
+      </div>
+    </figure>
+  </div>
+
+  <aside class="notes">
+    <section><h2>Tab-Reihenfolge</h2><ol>
+      <li><i class="tab">1</i>Name / Gesperrt bis – Fokus beim Öffnen</li>
+      <li><i class="tab">2</i>Vorlage (Pfeiltasten) bzw. Sperren</li>
+      <li><i class="tab">3</i>Anlegen</li>
+    </ol></section>
+    <section><h2>Tastatur</h2><ul class="keys">
+      <li>Bestätigen <span class="kbd">Strg+Enter</span></li>
+      <li>Abbrechen <span class="kbd">Esc</span></li>
+      <li>Geöffnet über Menü „Buch“ <span class="kbd">Alt+B</span></li>
+    </ul></section>
+    <section><h2>Meldungen</h2><ul class="msgs">
+      <li>Bitte einen Namen eingeben.<code>invalid_account_name · leer</code></li>
+      <li>Der Name darf höchstens 80 Zeichen haben.<code>invalid_account_name</code></li>
+      <li>Das Sperrdatum kann nur nach vorne geschoben werden. Es ist schon 30.11.2026.<code>lock_date_moves_backward</code></li>
+      <li>Nur der Besitzer des Buchs kann das ändern.<code>forbidden</code></li>
+    </ul></section>
+    <section><h2>Verhalten</h2><ul>
+      <li>Nach „Anlegen“ wechselt die App in das neue Buch.</li>
+      <li>Das Sperrdatum gilt sofort für alle Geräte; wartende Buchungen davor werden beim Sync abgelehnt (D-REJECTED).</li>
+    </ul></section>
+  </aside>
+</div>
+</body>
+</html>

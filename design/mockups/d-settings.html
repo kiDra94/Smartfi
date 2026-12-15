@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="native.css">
+<title>D-SETTINGS – SmartFi</title>
+<style>
+  .sw { width: 640px; }
+  .vs { display: inline-flex; gap: 2px; }
+  .vs > span { padding: 6px 14px; border-radius: var(--radius-md); font-weight: 600; color: var(--color-text-muted); }
+  .vs > span.is-on { background: var(--color-selected); color: var(--color-text); }
+  .sw .wb { gap: 22px; padding-bottom: 28px; }
+  .dev-ic { width: 36px; height: 36px; border-radius: var(--radius-md); background: var(--color-surface-sunken); display: grid; place-items: center; font-size: 17px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="pghead"><span class="sid">D-SETTINGS</span><h1>Einstellungen</h1><p>Native wx-Fenster · Sprache, Darstellung, Geräte, Abmelden · M7-16</p></header>
+
+  <div class="states">
+    <figure class="state"><figcaption><span class="n">1</span>Allgemein</figcaption>
+      <div class="win sw">
+        <div class="hb"><span class="hl"></span><span class="vs"><span class="is-on">Allgemein<i class="tab">1</i></span><span>Geräte</span><span>Konto</span></span><span class="hr"><span class="wclose">✕</span></span></div>
+        <div class="wb">
+          <div class="grp"><span class="gt">Sprache und Darstellung</span>
+            <div class="box">
+              <div class="bx-row"><div class="bl"><b>Sprache<i class="tab">2</i></b><span>Gilt nach dem Neustart der App.</span></div><span class="drop">Deutsch <span class="chev">▼</span></span></div>
+              <div class="bx-row"><div class="bl"><b>Darstellung<i class="tab">3</i></b><span>„System“ folgt Hell/Dunkel des Desktops.</span></div><span class="seg"><span class="is-on">System</span><span>Hell</span><span>Dunkel</span></span></div>
+            </div>
+          </div>
+          <div class="grp"><span class="gt">Sync</span>
+            <div class="box">
+              <div class="bx-row"><div class="bl"><b>Server</b><span>https://smartfi.local</span></div><span class="sync"><span class="dot"></span>Synchronisiert · 18:42</span></div>
+              <div class="bx-row"><div class="bl"><b>Jetzt synchronisieren<i class="tab">4</i></b><span>Läuft sonst automatisch alle paar Minuten und nach jeder Buchung.</span></div><span class="btn">Synchronisieren</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">2</span>Geräte</figcaption>
+      <div class="win sw">
+        <div class="hb"><span class="hl"></span><span class="vs"><span>Allgemein</span><span class="is-on">Geräte</span><span>Konto</span></span><span class="hr"><span class="wclose">✕</span></span></div>
+        <div class="wb">
+          <div class="grp"><span class="gt">Angemeldete Geräte</span><span class="gd">Meldet ein Gerät ab, das du nicht mehr benutzt oder verloren hast.</span>
+            <div class="box">
+              <div class="bx-row"><span class="dev-ic">▭</span><div class="bl"><b>Laptop</b><span>Dieses Gerät · aktiv jetzt</span></div><span class="badge">Dieses Gerät</span></div>
+              <div class="bx-row"><span class="dev-ic">▯</span><div class="bl"><b>iPhone</b><span>Zuletzt aktiv 22.12.2026, 18:40 · angemeldet seit 03.12.2026</span></div><span class="btn btn--danger">Abmelden<i class="tab">5</i></span></div>
+              <div class="bx-row"><span class="dev-ic">▭</span><div class="bl"><b>Laptop alt</b><span>Zuletzt aktiv 02.11.2026 · angemeldet seit 14.03.2026</span></div><span class="btn btn--danger">Abmelden</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">3</span>Gerät abmelden bestätigen</figcaption>
+      <div class="win sw" style="height: 360px">
+        <div class="hb"><span class="hl"></span><span class="vs"><span>Allgemein</span><span class="is-on">Geräte</span><span>Konto</span></span><span class="hr"><span class="wclose">✕</span></span></div>
+        <div class="scrim"><div class="alert"><h3>„iPhone“ abmelden?</h3><p>Das Gerät kann nicht mehr synchronisieren und muss sich neu anmelden. Buchungen, die dort noch auf Sync warten, gehen verloren.</p><div class="ab"><span class="btn">Abbrechen</span><span class="btn btn--danger">Abmelden</span></div></div></div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">4</span>Geräte · Server nicht erreichbar</figcaption>
+      <div class="win sw">
+        <div class="hb"><span class="hl"></span><span class="vs"><span>Allgemein</span><span class="is-on">Geräte</span><span>Konto</span></span><span class="hr"><span class="wclose">✕</span></span></div>
+        <div class="wb">
+          <div class="banner banner--negative"><span class="bi">!</span><div class="bt"><b>Geräte konnten nicht geladen werden.</b><span class="small muted">Der Server ist nicht erreichbar. Geräte abmelden geht nur online.</span></div><span class="btn btn--ghost">Erneut versuchen</span></div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">5</span>Konto</figcaption>
+      <div class="win sw">
+        <div class="hb"><span class="hl"></span><span class="vs"><span>Allgemein</span><span>Geräte</span><span class="is-on">Konto</span></span><span class="hr"><span class="wclose">✕</span></span></div>
+        <div class="wb">
+          <div class="grp"><span class="gt">Angemeldet</span>
+            <div class="box">
+              <div class="bx-row"><div class="bl"><b>Anna Berger</b><span>anna@example.at</span></div></div>
+              <div class="bx-row"><div class="bl"><b>Server</b><span>https://smartfi.local</span></div></div>
+              <div class="bx-row"><div class="bl"><b>Von diesem Gerät abmelden<i class="tab">6</i></b><span>Die Daten auf dem Laptop werden gelöscht; auf dem Server bleibt alles.</span></div><span class="btn btn--danger">Abmelden</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">6</span>Abmelden mit wartenden Buchungen</figcaption>
+      <div class="win sw" style="height: 360px">
+        <div class="hb"><span class="hl"></span><span class="vs"><span>Allgemein</span><span>Geräte</span><span class="is-on">Konto</span></span><span class="hr"><span class="wclose">✕</span></span></div>
+        <div class="scrim"><div class="alert" style="width:430px"><h3>Abmelden?</h3><p>2 Buchungen warten noch auf Sync. Wenn du dich jetzt abmeldest, gehen sie verloren.</p><div class="ab"><span class="btn btn--primary">Zuerst synchronisieren</span><span class="btn btn--danger">Trotzdem abmelden</span></div></div></div>
+      </div>
+    </figure>
+  </div>
+
+  <aside class="notes">
+    <section><h2>Tab-Reihenfolge</h2><ol>
+      <li><i class="tab">1</i>Seiten Allgemein / Geräte / Konto (Pfeiltasten)</li>
+      <li><i class="tab">2</i>Sprache: Deutsch, English</li>
+      <li><i class="tab">3</i>Darstellung</li>
+      <li><i class="tab">4</i>Synchronisieren</li>
+      <li><i class="tab">5</i>Abmelden je Gerät (nicht beim eigenen)</li>
+      <li><i class="tab">6</i>Von diesem Gerät abmelden</li>
+    </ol></section>
+    <section><h2>Tastatur</h2><ul class="keys">
+      <li>Einstellungen öffnen <span class="kbd">Strg+,</span></li>
+      <li>Seite wechseln <span class="kbd">Strg+Bild↑/↓</span></li>
+      <li>Synchronisieren <span class="kbd">F5</span></li>
+      <li>Schließen <span class="kbd">Esc</span></li>
+    </ul></section>
+    <section><h2>Meldungen</h2><ul class="msgs">
+      <li>Geräte konnten nicht geladen werden. Der Server ist nicht erreichbar.<code>keine Verbindung</code></li>
+      <li class="i">Die Sprache wechselt nach dem Neustart der App.<code>Hinweis</code></li>
+      <li>Dieses Gerät wurde abgemeldet. Bitte melde dich neu an.<code>forbidden / 401 beim Sync → D-LOGIN</code></li>
+    </ul></section>
+    <section><h2>Verhalten</h2><ul>
+      <li>Abmelden eines anderen Geräts wirkt sofort beim nächsten Sync dieses Geräts.</li>
+      <li>Das eigene Gerät wird hier nicht abgemeldet, sondern über „Konto“.</li>
+    </ul></section>
+  </aside>
+</div>
+</body>
+</html>

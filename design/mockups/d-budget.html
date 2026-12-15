@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="native.css">
+<title>D-BUDGET – SmartFi</title>
+<style>
+  .bw { width: 468px; }
+  .bw .seg { width: 100%; } .bw .seg > span { flex: 1; text-align: center; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="pghead"><span class="sid">D-BUDGET</span><h1>Budget</h1><p>Native wx-Dialog · aus dem Budgetstatus (D-REPORTS) geöffnet · M7-14</p></header>
+
+  <div class="states">
+    <figure class="state"><figcaption><span class="n">1</span>Neues Budget</figcaption>
+      <div class="win bw">
+        <div class="hb"><span class="hl"><span class="btn">Abbrechen</span></span><span class="ht">Neues Budget</span><span class="hr"><span class="btn btn--primary">Anlegen<i class="tab">6</i></span></span></div>
+        <div class="wb">
+          <div class="field"><span class="label">Ausgabenkonto<i class="tab">1</i></span><div class="input is-focus"><span class="acc-ic acc-ic--expense">L</span><span class="grow">Lebensmittel</span><span class="chev">▼</span></div><span class="hint">Nur Ausgabenkonten. Unterkonten zählen mit.</span></div>
+          <div class="field"><span class="label">Zeitraum<i class="tab">2</i></span><span class="seg"><span class="is-on">Monatlich</span><span>Jährlich</span></span></div>
+          <div class="field"><span class="label">Betrag pro Monat<i class="tab">3</i></span><div class="input input--amount"><span class="grow">300,00</span><span class="suffix">€</span></div></div>
+          <div class="two">
+            <div class="field"><span class="label">Gültig ab<i class="tab">4</i></span><div class="input"><span class="grow">01.01.2027</span><span class="chev">▦</span></div></div>
+            <div class="field"><span class="label">Gültig bis <span class="muted">(optional)</span><i class="tab">5</i></span><div class="input"><span class="grow ph">unbegrenzt</span><span class="chev">▦</span></div></div>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">2</span>Fehler nach „Anlegen“</figcaption>
+      <div class="win bw">
+        <div class="hb"><span class="hl"><span class="btn">Abbrechen</span></span><span class="ht">Neues Budget</span><span class="hr"><span class="btn btn--primary">Anlegen</span></span></div>
+        <div class="wb">
+          <div class="field"><span class="label">Ausgabenkonto</span><div class="input is-error"><span class="grow ph">Konto wählen …</span><span class="chev">▼</span></div><span class="error-text">Bitte ein Ausgabenkonto wählen.</span></div>
+          <div class="field"><span class="label">Zeitraum</span><span class="seg"><span>Monatlich</span><span class="is-on">Jährlich</span></span></div>
+          <div class="field"><span class="label">Betrag pro Jahr</span><div class="input input--amount is-error is-focus"><span class="grow">0,00<span class="caret"></span></span><span class="suffix">€</span></div><span class="error-text">Der Betrag muss größer als 0 sein.</span></div>
+          <div class="two">
+            <div class="field"><span class="label">Gültig ab</span><div class="input"><span class="grow">01.01.2027</span><span class="chev">▦</span></div></div>
+            <div class="field"><span class="label">Gültig bis <span class="muted">(optional)</span></span><div class="input is-error"><span class="grow">31.12.2026</span><span class="chev">▦</span></div><span class="error-text">„Gültig bis“ liegt vor „Gültig ab“.</span></div>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">3</span>Bearbeiten</figcaption>
+      <div class="win bw">
+        <div class="hb"><span class="hl"><span class="btn">Abbrechen</span></span><span class="ht">Budget bearbeiten<span class="hs">Restaurant</span></span><span class="hr"><span class="btn btn--primary">Speichern</span></span></div>
+        <div class="wb">
+          <div class="field"><span class="label">Ausgabenkonto</span><div class="input"><span class="acc-ic acc-ic--expense">R</span><span class="grow">Restaurant</span><span class="chev">▼</span></div></div>
+          <div class="field"><span class="label">Zeitraum</span><span class="seg"><span class="is-on">Monatlich</span><span>Jährlich</span></span></div>
+          <div class="field"><span class="label">Betrag pro Monat</span><div class="input input--amount"><span class="grow">100,00</span><span class="suffix">€</span></div><span class="hint">Dezember bisher: 150,00 € – 50,00 € überschritten.</span></div>
+          <div class="two">
+            <div class="field"><span class="label">Gültig ab</span><div class="input"><span class="grow">01.06.2026</span><span class="chev">▦</span></div></div>
+            <div class="field"><span class="label">Gültig bis <span class="muted">(optional)</span></span><div class="input"><span class="grow ph">unbegrenzt</span><span class="chev">▦</span></div></div>
+          </div>
+        </div>
+        <div class="wf"><span class="btn btn--danger">Budget entfernen …<i class="tab">7</i></span><span></span></div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">4</span>Entfernen bestätigen</figcaption>
+      <div class="win bw" style="height: 420px">
+        <div class="hb"><span class="hl"><span class="btn">Abbrechen</span></span><span class="ht">Budget bearbeiten<span class="hs">Restaurant</span></span><span class="hr"><span class="btn btn--primary">Speichern</span></span></div>
+        <div class="scrim"><div class="alert"><h3>Budget für „Restaurant“ entfernen?</h3><p>Das Konto und seine Buchungen bleiben. Im Budgetstatus erscheint es nicht mehr.</p><div class="ab"><span class="btn">Abbrechen</span><span class="btn btn--danger">Entfernen</span></div></div></div>
+      </div>
+    </figure>
+  </div>
+
+  <aside class="notes">
+    <section><h2>Tab-Reihenfolge</h2><ol>
+      <li><i class="tab">1</i>Ausgabenkonto – vorbelegt, wenn aus einer Zeile im Budgetstatus geöffnet</li>
+      <li><i class="tab">2</i>Zeitraum (Pfeiltasten)</li>
+      <li><i class="tab">3</i>Betrag – Bezeichnung folgt dem Zeitraum</li>
+      <li><i class="tab">4</i>Gültig ab – vorbelegt mit dem 1. des nächsten Monats</li>
+      <li><i class="tab">5</i>Gültig bis</li>
+      <li><i class="tab">6</i>Anlegen / Speichern · <i class="tab">7</i> Entfernen</li>
+    </ol></section>
+    <section><h2>Tastatur</h2><ul class="keys">
+      <li>Anlegen / Speichern <span class="kbd">Strg+Enter</span></li>
+      <li>Abbrechen <span class="kbd">Esc</span></li>
+      <li>Entfernen … <span class="kbd">Strg+Entf</span></li>
+    </ul></section>
+    <section><h2>Meldungen</h2><ul class="msgs">
+      <li>Bitte ein Ausgabenkonto wählen.<code>leer · budget_requires_expense_account</code></li>
+      <li>Der Betrag muss größer als 0 sein.<code>invalid_budget</code></li>
+      <li>„Gültig bis“ liegt vor „Gültig ab“.<code>invalid_budget</code></li>
+      <li>Jemand hat das Budget inzwischen geändert. Lade es neu und versuche es noch einmal.<code>conflict</code></li>
+    </ul></section>
+  </aside>
+</div>
+</body>
+</html>

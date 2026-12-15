@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="native.css">
+<title>D-RECUR – SmartFi</title>
+<style>
+  .list-win { width: 760px; }
+  .ed-win { width: 548px; }
+  .ed-win .seg { width: 100%; } .ed-win .seg > span { flex: 1; text-align: center; }
+  .rr { display: grid !important; grid-template-columns: 1fr 120px 130px 44px; }
+  .rr .amount { text-align: right; }
+  .rr .nx { font-size: var(--text-xs); color: var(--color-text-muted); text-align: right; line-height: 16px; }
+  .rr .nx b { display: block; color: var(--color-text); font-weight: 500; font-size: var(--text-sm); }
+  .sect { font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--color-text-muted); padding-top: 4px; display: flex; gap: 8px; align-items: center; }
+  .sect::after { content: ""; flex: 1; height: 1px; background: var(--color-line); }
+  .every { display: flex; align-items: center; gap: 8px; }
+  .every .input { width: 72px; justify-content: center; }
+  .preview { font-size: var(--text-sm); color: var(--color-text-muted); }
+  .preview b { color: var(--color-text); font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="pghead"><span class="sid">D-RECUR</span><h1>Daueraufträge</h1><p>Native wx-Fenster · Liste und Bearbeiten · M7-7</p></header>
+
+  <div class="states">
+    <figure class="state"><figcaption><span class="n">1</span>Liste</figcaption>
+      <div class="win list-win">
+        <div class="hb"><span class="hl"></span><span class="ht">Daueraufträge</span><span class="hr"><span class="btn btn--primary"><span class="i">＋</span>Neu<i class="tab">1</i></span><span class="wclose">✕</span></span></div>
+        <div class="wb">
+          <div class="grp"><span class="gt">Aktiv</span><span class="gd">Der Server bucht sie am Fälligkeitstag, auch wenn kein Gerät läuft.</span>
+            <div class="box">
+              <div class="bx-row rr is-selected"><div class="bl"><b>Miete<i class="tab">2</i></b><span>monatlich am 1. · Miete ← Girokonto</span></div><span class="amount">−800,00 €</span><span class="nx">nächste<b>01.01.2027</b></span><span class="switch is-on"></span></div>
+              <div class="bx-row rr"><div class="bl"><b>Strom Teilbetrag</b><span>alle 2 Monate am 15. · Strom &amp; Gas ← Girokonto</span></div><span class="amount">−92,00 €</span><span class="nx">nächste<b>15.01.2027</b></span><span class="switch is-on"></span></div>
+              <div class="bx-row rr"><div class="bl"><b>Handy</b><span>monatlich am 5. · Handy ← Visa</span></div><span class="amount">−15,00 €</span><span class="nx">nächste<b>05.01.2027</b></span><span class="switch is-on"></span></div>
+              <div class="bx-row rr"><div class="bl"><b>Gehalt</b><span>monatlich am 20. · Girokonto ← Gehalt</span></div><span class="amount amount--income">+2.000,00 €</span><span class="nx">nächste<b>20.01.2027</b></span><span class="switch is-on"></span></div>
+              <div class="bx-row rr"><div class="bl"><b>Haushaltsversicherung</b><span>jährlich am 01.03. · Versicherung ← Girokonto</span></div><span class="amount">−420,00 €</span><span class="nx">nächste<b>01.03.2027</b></span><span class="switch is-on"></span></div>
+              <div class="bx-row rr"><div class="bl"><b>Autoreparatur <span class="badge" style="vertical-align:1px">einmalig</span></b><span>geplant · Auto ← Girokonto</span></div><span class="amount">−450,00 €</span><span class="nx">am<b>20.01.2027</b></span><span class="switch is-on"></span></div>
+            </div>
+          </div>
+          <div class="grp"><span class="gt">Pausiert</span>
+            <div class="box">
+              <div class="bx-row rr is-off"><div class="bl"><b>Fitnessstudio</b><span>monatlich am 1. · Freizeit ← Girokonto</span></div><span class="amount">−39,90 €</span><span class="nx">—</span><span class="switch"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">2</span>Liste leer</figcaption>
+      <div class="win list-win">
+        <div class="hb"><span class="hl"></span><span class="ht">Daueraufträge</span><span class="hr"><span class="btn btn--primary"><span class="i">＋</span>Neu</span><span class="wclose">✕</span></span></div>
+        <div class="empty"><div class="ill">↻</div><div class="et">Noch keine Daueraufträge</div><div class="ed">Für Zahlungen mit festem Betrag wie Miete oder Gehalt. Der Server bucht sie am Fälligkeitstag. Rechnungen mit wechselndem Betrag buchst du selbst.</div><span class="btn btn--primary">Dauerauftrag anlegen</span></div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">3</span>Bearbeiten · monatlich</figcaption>
+      <div class="win ed-win">
+        <div class="hb"><span class="hl"><span class="btn">Abbrechen</span></span><span class="ht">Dauerauftrag</span><span class="hr"><span class="btn btn--primary">Speichern<i class="tab">13</i></span></span></div>
+        <div class="wb">
+          <span class="seg"><span class="is-on">Ausgabe<i class="tab">1</i></span><span>Einnahme</span><span>Umbuchung</span><span>Erweitert</span></span>
+          <div class="two">
+            <div class="field"><span class="label">Betrag<i class="tab">2</i></span><div class="input input--amount"><span class="grow">800,00</span><span class="suffix">€</span></div></div>
+            <div class="field"><span class="label">Beschreibung<i class="tab">3</i></span><div class="input"><span class="grow">Miete</span></div></div>
+          </div>
+          <div class="two">
+            <div class="field"><span class="label">Wofür<i class="tab">4</i></span><div class="input"><span class="acc-ic acc-ic--expense">M</span><span class="grow">Miete</span><span class="chev">▼</span></div></div>
+            <div class="field"><span class="label">Bezahlt mit<i class="tab">5</i></span><div class="input"><span class="acc-ic">G</span><span class="grow">Girokonto</span><span class="chev">▼</span></div></div>
+          </div>
+          <div class="sect">Rhythmus</div>
+          <span class="seg"><span>Einmalig</span><span>Wöchentlich</span><span class="is-on">Monatlich<i class="tab">6</i></span><span>Jährlich</span></span>
+          <div class="two">
+            <div class="field"><span class="label">Wiederholen</span><div class="every"><span>alle</span><div class="input"><span>1</span></div><span>Monate<i class="tab">7</i></span></div></div>
+            <div class="field"><span class="label">Am Tag</span><div class="every"><div class="input"><span>1</span></div><span>des Monats<i class="tab">8</i></span></div></div>
+          </div>
+          <div class="two">
+            <div class="field"><span class="label">Beginn<i class="tab">9</i></span><div class="input"><span class="grow">01.01.2026</span><span class="chev">▦</span></div></div>
+            <div class="field"><span class="label">Ende <span class="muted">(optional)</span><i class="tab">10</i></span><div class="input"><span class="grow ph">kein Ende</span><span class="chev">▦</span></div></div>
+          </div>
+          <div class="preview">Nächste Buchungen: <b>01.01.2027</b>, 01.02.2027, 01.03.2027 …</div>
+        </div>
+        <div class="wf"><span class="btn btn--danger">Löschen …<i class="tab">12</i></span><span style="display:flex;gap:10px;align-items:center">Aktiv<i class="tab">11</i><span class="switch is-on"></span></span></div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">4</span>Neu · geplante Einmalzahlung</figcaption>
+      <div class="win ed-win">
+        <div class="hb"><span class="hl"><span class="btn">Abbrechen</span></span><span class="ht">Neuer Dauerauftrag</span><span class="hr"><span class="btn btn--primary">Anlegen</span></span></div>
+        <div class="wb">
+          <span class="seg"><span class="is-on">Ausgabe</span><span>Einnahme</span><span>Umbuchung</span><span>Erweitert</span></span>
+          <div class="two">
+            <div class="field"><span class="label">Betrag</span><div class="input input--amount"><span class="grow">450,00</span><span class="suffix">€</span></div></div>
+            <div class="field"><span class="label">Beschreibung</span><div class="input"><span class="grow">Autoreparatur</span></div></div>
+          </div>
+          <div class="two">
+            <div class="field"><span class="label">Wofür</span><div class="input"><span class="acc-ic acc-ic--expense">A</span><span class="grow">Auto</span><span class="chev">▼</span></div></div>
+            <div class="field"><span class="label">Bezahlt mit</span><div class="input"><span class="acc-ic">G</span><span class="grow">Girokonto</span><span class="chev">▼</span></div></div>
+          </div>
+          <div class="sect">Rhythmus</div>
+          <span class="seg"><span class="is-on">Einmalig</span><span>Wöchentlich</span><span>Monatlich</span><span>Jährlich</span></span>
+          <div class="two">
+            <div class="field"><span class="label">Am</span><div class="input is-focus"><span class="grow">20.01.2027<span class="caret"></span></span><span class="chev">▦</span></div></div>
+            <span></span>
+          </div>
+          <div class="banner"><span class="bi" style="color:var(--color-sync-pending)">i</span><div class="bt small">Geplante Einmalzahlung: zählt schon jetzt in „Verfügbar“ und wird am 20.01.2027 gebucht.</div></div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">5</span>Fehler nach „Speichern“</figcaption>
+      <div class="win ed-win">
+        <div class="hb"><span class="hl"><span class="btn">Abbrechen</span></span><span class="ht">Dauerauftrag</span><span class="hr"><span class="btn btn--primary">Speichern</span></span></div>
+        <div class="wb">
+          <div class="sect">Rhythmus</div>
+          <span class="seg"><span>Einmalig</span><span>Wöchentlich</span><span class="is-on">Monatlich</span><span>Jährlich</span></span>
+          <div class="two">
+            <div class="field"><span class="label">Wiederholen</span><div class="every"><span>alle</span><div class="input is-error"><span>0</span></div><span>Monate</span></div><span class="error-text">Bitte mindestens 1 eingeben.</span></div>
+            <div class="field"><span class="label">Am Tag</span><div class="every"><div class="input is-error"><span>35</span></div><span>des Monats</span></div><span class="error-text">Der Tag muss zwischen 1 und 31 liegen.</span></div>
+          </div>
+          <div class="two">
+            <div class="field"><span class="label">Beginn</span><div class="input"><span class="grow">01.01.2027</span><span class="chev">▦</span></div></div>
+            <div class="field"><span class="label">Ende <span class="muted">(optional)</span></span><div class="input is-error is-focus"><span class="grow">31.12.2026<span class="caret"></span></span><span class="chev">▦</span></div><span class="error-text">Das Ende liegt vor dem Beginn.</span></div>
+          </div>
+          <div class="preview">Am 31. eingestellt? In kürzeren Monaten wird am letzten Tag gebucht.</div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">6</span>Löschen bestätigen</figcaption>
+      <div class="win ed-win" style="height: 380px">
+        <div class="hb"><span class="hl"><span class="btn">Abbrechen</span></span><span class="ht">Dauerauftrag</span><span class="hr"><span class="btn btn--primary">Speichern</span></span></div>
+        <div class="scrim"><div class="alert"><h3>„Fitnessstudio“ löschen?</h3><p>Es wird nichts mehr gebucht. Schon gebuchte Zahlungen bleiben. Zum Unterbrechen reicht „Aktiv“ aus.</p><div class="ab"><span class="btn">Abbrechen</span><span class="btn btn--danger">Löschen</span></div></div></div>
+      </div>
+    </figure>
+  </div>
+
+  <aside class="notes">
+    <section><h2>Tab-Reihenfolge</h2><ol>
+      <li><i class="tab">1</i>Liste: Neu</li>
+      <li><i class="tab">2</i>Liste: Zeilen (Pfeiltasten, Enter öffnet, Leertaste schaltet Aktiv)</li>
+    </ol><ol style="margin-top:10px">
+      <li><i class="tab">1</i>Bearbeiten: Art (wie D-ENTRY)</li>
+      <li><i class="tab">2–5</i>Betrag, Beschreibung, Konten</li>
+      <li><i class="tab">6</i>Rhythmus</li>
+      <li><i class="tab">7</i>alle n · <i class="tab">8</i> am Tag (nur monatlich / jährlich)</li>
+      <li><i class="tab">9</i>Beginn · <i class="tab">10</i> Ende (nicht bei einmalig)</li>
+      <li><i class="tab">11</i>Aktiv · <i class="tab">12</i> Löschen · <i class="tab">13</i> Speichern</li>
+    </ol></section>
+    <section><h2>Tastatur</h2><ul class="keys">
+      <li>Neu <span class="kbd">Strg+N</span></li>
+      <li>Öffnen <span class="kbd">Enter</span></li>
+      <li>Aktiv an/aus <span class="kbd">Leertaste</span></li>
+      <li>Löschen … <span class="kbd">Entf</span></li>
+      <li>Speichern <span class="kbd">Strg+Enter</span></li>
+      <li>Schließen <span class="kbd">Esc</span></li>
+    </ul></section>
+    <section><h2>Meldungen</h2><ul class="msgs">
+      <li>Bitte mindestens 1 eingeben.<code>invalid_recurrence · repeat_every &lt; 1</code></li>
+      <li>Das Ende liegt vor dem Beginn.<code>invalid_recurrence</code></li>
+      <li>Der Tag muss zwischen 1 und 31 liegen.<code>invalid_day_of_month</code></li>
+      <li>Betrag und Konten: wie D-ENTRY.<code>zero_posting · unbalanced_entry · …</code></li>
+      <li class="w">Dauerauftrag „Miete“ am 01.11. nicht gebucht – bis 30.11.2026 ist das Buch gesperrt. Buche die Miete selbst mit einem späteren Datum.<code>Job-Warnung · erscheint als Banner auf D-DASH</code></li>
+    </ul></section>
+    <section><h2>Verhalten</h2><ul>
+      <li>Wöchentlich: immer am Wochentag des Beginns, „am Tag“ ist ausgeblendet.</li>
+      <li>Jährlich: „am Tag“ im Monat des Beginns; 29.02. wird in anderen Jahren der 28.02.</li>
+      <li>Verpasste Termine holt der Server nach.</li>
+      <li>Nur feste Beträge; „Erweitert“ für mehrere Zeilen, z. B. Gehalt mit Abzügen.</li>
+    </ul></section>
+  </aside>
+</div>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="theme.js"></script>
+<script src="shell.js"></script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="webview.css">
+<title>D-ENTRIES – SmartFi</title>
+<style>
+  .g-entries { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 340px; grid-template-rows: minmax(0, 1fr); gap: 16px; align-items: start; }
+  .list-col { align-self: stretch; min-height: 0; display: flex; flex-direction: column; background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); overflow: hidden; }
+  .list-col .entries { flex: 1; min-height: 0; overflow: auto; border-radius: 0; box-shadow: none; overscroll-behavior: contain; }
+  .day { padding: 8px 16px; font-size: var(--text-xs); font-weight: 600; color: var(--color-text-muted); background: var(--color-surface-sunken); border-top: 1px solid var(--color-line); }
+  .day:first-child { border-top: 0; }
+  .entries .entry { grid-template-columns: 56px 1fr auto 110px; }
+  .entries.entries--check .entry { grid-template-columns: 22px 56px 1fr auto 110px; }
+  .row-acts { display: flex; gap: 6px; }
+  .row-acts .btn { height: 28px; padding: 0 10px; font-size: var(--text-sm); }
+  .detail { display: flex; flex-direction: column; gap: 14px; }
+  .kv { display: grid; grid-template-columns: 110px 1fr; gap: 6px 10px; font-size: var(--text-sm); }
+  .kv span:nth-child(odd) { color: var(--color-text-muted); }
+  .rec { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 14px 16px; border-radius: var(--radius-lg); background: var(--color-accent-soft); }
+  .rec .input { height: 34px; width: 140px; }
+  .rec b { font-size: var(--text-md); }
+  @media (max-width: 1199px) { .g-entries { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body data-nav="entries" data-sync="pending">
+<main class="content">
+  <div class="page-head"><h1>Buchungen</h1>
+    <span class="btn" data-state="default reverse empty">Abstimmen …</span>
+  </div>
+  <div class="filters" data-state="default reverse">
+    <div class="input" style="width:220px"><span class="muted">⌕</span><span class="grow ph">Suchen …</span></div>
+    <div class="input" style="width:170px"><span class="grow">Alle Konten</span><span class="chev">▼</span></div>
+    <div class="input" style="width:170px"><span class="grow">Alle Zeiträume</span><span class="chev">▼</span></div>
+    <span class="seg wide-only"><span class="is-on">Alle</span><span>Ausgaben</span><span>Einnahmen</span><span>Umbuchungen</span></span>
+    <span class="small muted" style="display:flex;gap:8px;align-items:center"><span class="check is-on">✓</span>Stornierte zeigen</span>
+  </div>
+
+  <div class="rec" data-state="reconcile">
+    <span class="acc-ic">G</span><b>Girokonto abstimmen</b>
+    <span class="small">Saldo laut Kontoauszug</span><div class="input input--amount is-focus"><span class="grow">3.892,00</span><span class="suffix">€</span></div>
+    <span class="small">am</span><div class="input" style="width:130px"><span class="grow">22.12.2026</span></div>
+    <span style="margin-left:auto" class="small">Abgehakt <b class="num">3.934,30 €</b> · Differenz <b class="num" style="color:var(--color-warning)">42,30 €</b></span>
+    <span class="btn btn--primary is-disabled">Fertig</span>
+  </div>
+
+  <div class="g-entries" data-state="default reverse reconcile">
+    <div class="list-col" data-state="default reverse">
+    <div class="entries">
+      <div class="day">Dienstag, 22. Dezember</div>
+      <div class="entry is-selected"><span class="no">#0142</span><div><div class="t">Billa</div><div class="s">Lebensmittel ← Girokonto</div></div><span class="tags"><span class="row-acts narrow-only"><span class="btn btn--danger">Stornieren</span><span class="btn">Korrigieren</span></span></span><span class="amount amount--expense">−42,30 €</span></div>
+      <div class="entry entry--pending"><span class="no"></span><div><div class="t">Tankstelle</div><div class="s">Auto ← Visa</div></div><span class="tags"><span class="badge badge--pending">↻ wartet</span></span><span class="amount amount--expense">−61,20 €</span></div>
+      <div class="day">Sonntag, 20. Dezember</div>
+      <div class="entry"><span class="no">#0141</span><div><div class="t">Gehalt Dezember</div><div class="s">Girokonto ← Gehalt · Dauerauftrag</div></div><span class="tags"></span><span class="amount amount--income">+2.000,00 €</span></div>
+      <div class="day">Samstag, 19. Dezember</div>
+      <div class="entry"><span class="no">#0140</span><div><div class="t">Spar</div><div class="s">Lebensmittel ← Bargeld · korrigiert #0138</div></div><span class="tags"><span class="badge">Korrektur</span></span><span class="amount amount--expense">−81,90 €</span></div>
+      <div class="entry entry--reversal"><span class="no">#0139</span><div><div class="t">Storno: Spar</div><div class="s">storniert #0138</div></div><span class="tags"><span class="badge">Storno</span></span><span class="amount amount--income">+18,90 €</span></div>
+      <div class="day">Freitag, 18. Dezember</div>
+      <div class="entry entry--reversed"><span class="no">#0138</span><div><div class="t">Spar</div><div class="s">Lebensmittel ← Bargeld</div></div><span class="tags"><span class="badge">storniert</span></span><span class="amount amount--struck">−18,90 €</span></div>
+      <div class="day">Donnerstag, 17. Dezember</div>
+      <div class="entry"><span class="no">#0137</span><div><div class="t">Umbuchung aufs Sparkonto</div><div class="s">Sparkonto ← Girokonto</div></div><span class="tags"></span><span class="amount amount--transfer">⇄ 300,00 €</span></div>
+      <div class="day">Dienstag, 15. Dezember</div>
+      <div class="entry"><span class="no">#0136</span><div><div class="t">Pizzeria Da Mario</div><div class="s">Restaurant ← Visa</div></div><span class="tags"></span><span class="amount amount--expense">−38,50 €</span></div>
+    </div>
+      <div class="pager"><span class="info">1–50 von 143</span><span class="pg is-disabled">‹</span><span class="pg is-on">1</span><span class="pg">2</span><span class="pg">3</span><span class="pg">›</span><div class="input size"><span class="grow">50 pro Seite</span><span class="chev">▼</span></div></div>
+    </div>
+
+    <div class="entries entries--check" data-state="reconcile" style="grid-column: 1 / -1">
+      <div class="day" style="grid-column:1/-1">Dienstag, 22. Dezember</div>
+      <div class="entry"><span class="check"></span><span class="no">#0142</span><div><div class="t">Billa</div><div class="s">Lebensmittel ← Girokonto</div></div><span class="tags"></span><span class="amount amount--expense">−42,30 €</span></div>
+      <div class="day">Sonntag, 20. Dezember</div>
+      <div class="entry"><span class="check is-on">✓</span><span class="no">#0141</span><div><div class="t">Gehalt Dezember</div><div class="s">Girokonto ← Gehalt</div></div><span class="tags"></span><span class="amount amount--income">+2.000,00 €</span></div>
+      <div class="day">Donnerstag, 17. Dezember</div>
+      <div class="entry"><span class="check is-on">✓</span><span class="no">#0137</span><div><div class="t">Umbuchung aufs Sparkonto</div><div class="s">Sparkonto ← Girokonto</div></div><span class="tags"></span><span class="amount amount--expense">−300,00 €</span></div>
+      <div class="day">Dienstag, 1. Dezember</div>
+      <div class="entry"><span class="check is-on">✓</span><span class="no">#0128</span><div><div class="t">Miete</div><div class="s">Miete ← Girokonto · Dauerauftrag</div></div><span class="tags"></span><span class="amount amount--expense">−800,00 €</span></div>
+      <div class="day">Bis 30. November</div>
+      <div class="entry entry--reversed"><span class="check is-on" style="opacity:.5">✓</span><span class="no">…</span><div><div class="t">34 Buchungen</div><div class="s">schon abgestimmt am 30.11. · Saldo 3.034,30 €</div></div><span class="tags"><span class="badge badge--ok">✓ abgestimmt</span></span><span class="amount"></span></div>
+    </div>
+
+    <div class="card detail wide-only" data-state="default reverse">
+      <div><div class="muted small">#0142 · Dienstag, 22.12.2026</div><div class="card-title" style="font-size:var(--text-lg)">Billa</div></div>
+      <table class="table">
+        <tr><th>Konto</th><th class="r">Soll</th><th class="r">Haben</th></tr>
+        <tr><td>Lebensmittel</td><td class="r num">42,30</td><td></td></tr>
+        <tr><td>Girokonto</td><td></td><td class="r num">42,30</td></tr>
+      </table>
+      <div class="kv"><span>Erfasst</span><span>Laptop · 22.12. 10:14</span><span>Sync</span><span class="sync" style="font-size:inherit"><span class="dot"></span>beim Server</span><span>Abgestimmt</span><span>nein</span></div>
+      <div style="display:flex;gap:8px"><span class="btn btn--danger">Stornieren</span><span class="btn">Korrigieren</span></div>
+      <span class="hint">Buchungen werden nie geändert: „Korrigieren“ storniert sie und legt die richtige neu an.</span>
+    </div>
+  </div>
+
+  <div class="card" data-state="empty"><div class="empty" style="padding:56px 24px"><div class="ill">≡</div><div class="et">Noch keine Buchungen</div><div class="ed">Erfasse deine erste Ausgabe mit „Neue Buchung“ oder Strg+N.</div><span class="btn btn--primary">Neue Buchung</span></div></div>
+
+  <div class="dim" data-state="reverse"><div class="modal"><h3>Buchung #0142 stornieren?</h3><p>SmartFi legt die Gegenbuchung „Storno: Billa“ über <b>+42,30 €</b> mit dem heutigen Datum an. Beide bleiben in der Liste sichtbar.</p><div class="mb"><span class="btn">Abbrechen</span><span class="btn btn--danger is-hover">Stornieren</span></div></div></div>
+</main>
+</body>
+</html>

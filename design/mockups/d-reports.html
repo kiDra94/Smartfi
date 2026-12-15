@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="theme.js"></script>
+<script src="shell.js"></script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="webview.css">
+<title>D-REPORTS – SmartFi</title>
+<style>
+  .mp { display: inline-flex; align-items: center; gap: 4px; background: var(--color-surface); box-shadow: var(--shadow-card); border-radius: var(--radius-md); padding: 3px; font-weight: 600; }
+  .mp span { padding: 5px 10px; }
+  .mp .ar { color: var(--color-text-muted); }
+  .hb-cell { display: flex; align-items: center; gap: 10px; }
+  .hbar { height: 8px; border-radius: 0 4px 4px 0; background: var(--color-chart-expense); }
+  .hbar.in { background: var(--color-chart-income); }
+  .tbl-bar { width: 34%; }
+  .tree-l1 { padding-left: 30px !important; color: var(--color-text-muted); }
+  .total td { font-weight: 700; border-top: 2px solid var(--color-line); }
+  .acts { display: flex; gap: 6px; justify-content: flex-end; }
+  .acts .btn { height: 28px; padding: 0 10px; font-size: var(--text-sm); }
+  .bp { min-width: 160px; }
+</style>
+</head>
+<body data-nav="reports" data-sync="ok">
+<main class="content">
+  <div class="page-head"><h1>Berichte</h1>
+    <span class="mp"><span class="ar">‹</span><span>Dezember 2026</span><span class="ar">›</span></span>
+  </div>
+  <div class="tabs"><span class="is-on" data-state="default">Monatsbericht</span><span data-state="budgets budgetsempty">Monatsbericht</span><span data-state="default">Budgets</span><span class="is-on" data-state="budgets budgetsempty">Budgets</span></div>
+
+  <div class="grid g3" data-state="default">
+    <div class="card"><div class="kpi-label">Einnahmen</div><div class="kpi-value amount--income">+2.100,00 €</div></div>
+    <div class="card"><div class="kpi-label">Ausgaben</div><div class="kpi-value">−1.734,50 €</div></div>
+    <div class="card"><div class="kpi-label">Ergebnis</div><div class="kpi-value amount--income">+365,50 €</div><div class="kpi-note">Einnahmen − Ausgaben · 17 % gespart</div></div>
+  </div>
+
+  <div class="grid g-main" data-state="default">
+    <div class="card">
+      <div class="card-head"><span class="card-title">Ausgaben nach Konto</span></div>
+      <table class="table">
+        <tr><th>Konto</th><th class="tbl-bar wide-only"></th><th class="r">Betrag</th><th class="r">Anteil</th></tr>
+        <tr><td>Wohnen</td><td class="wide-only"><div class="hbar" style="width:100%"></div></td><td class="r num">892,00 €</td><td class="r num muted">51 %</td></tr>
+        <tr><td class="tree-l1">Miete</td><td class="wide-only"></td><td class="r num muted">800,00 €</td><td></td></tr>
+        <tr><td class="tree-l1">Strom &amp; Gas</td><td class="wide-only"></td><td class="r num muted">92,00 €</td><td></td></tr>
+        <tr><td>Lebensmittel</td><td class="wide-only"><div class="hbar" style="width:29%"></div></td><td class="r num">255,00 €</td><td class="r num muted">15 %</td></tr>
+        <tr><td>Verkehr</td><td class="wide-only"><div class="hbar" style="width:27%"></div></td><td class="r num">241,20 €</td><td class="r num muted">14 %</td></tr>
+        <tr><td>Freizeit</td><td class="wide-only"><div class="hbar" style="width:21%"></div></td><td class="r num">188,50 €</td><td class="r num muted">11 %</td></tr>
+        <tr><td class="tree-l1">Restaurant</td><td class="wide-only"></td><td class="r num muted">150,00 €</td><td></td></tr>
+        <tr><td>Sonstige Ausgaben</td><td class="wide-only"><div class="hbar" style="width:18%"></div></td><td class="r num">157,80 €</td><td class="r num muted">9 %</td></tr>
+        <tr class="total"><td>Summe</td><td class="wide-only"></td><td class="r num">1.734,50 €</td><td class="r num muted">100 %</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-title">Einnahmen nach Konto</span></div>
+      <table class="table">
+        <tr><th>Konto</th><th class="r">Betrag</th><th class="r">Anteil</th></tr>
+        <tr><td>Gehalt</td><td class="r num">2.000,00 €</td><td class="r num muted">95 %</td></tr>
+        <tr><td>Sonstige Einnahmen</td><td class="r num">100,00 €</td><td class="r num muted">5 %</td></tr>
+        <tr class="total"><td>Summe</td><td class="r num">2.100,00 €</td><td class="r num muted">100 %</td></tr>
+      </table>
+      <p class="xs muted" style="margin-top:14px">Nur gebuchte Beträge. Umbuchungen zwischen eigenen Konten (z. B. aufs Sparkonto) zählen nicht. Stornierte Buchungen heben sich mit ihrem Storno auf.</p>
+    </div>
+  </div>
+
+  <div class="page-head" data-state="budgets" style="margin-top:-4px"><span class="muted small" style="margin-right:auto">Monatsbudgets für Dezember, Jahresbudgets für 2026. Unterkonten zählen mit.</span><span class="btn btn--primary"><span class="i">＋</span>Budget festlegen</span></div>
+  <div class="card" style="padding:6px 8px" data-state="budgets">
+    <table class="table">
+      <tr><th>Ausgabenkonto</th><th class="wide-only">Zeitraum</th><th class="r">Budget</th><th class="r">Ausgegeben</th><th class="bp">Stand</th><th class="r wide-only">Rest</th><th style="width:190px"></th></tr>
+      <tr><td><b>Restaurant</b></td><td class="wide-only muted">monatlich</td><td class="r num">100,00 €</td><td class="r num">150,00 €</td><td><div class="progress progress--over"><i style="width:100%"></i></div><span class="xs" style="color:var(--color-negative)">150 % · überschritten</span></td><td class="r num wide-only" style="color:var(--color-negative)">−50,00 €</td><td><span class="acts"><span class="btn">Ändern</span><span class="btn btn--danger">Entfernen</span></span></td></tr>
+      <tr><td><b>Lebensmittel</b></td><td class="wide-only muted">monatlich</td><td class="r num">300,00 €</td><td class="r num">255,00 €</td><td><div class="progress progress--warning"><i style="width:85%"></i></div><span class="xs muted">85 %</span></td><td class="r num wide-only">45,00 €</td><td></td></tr>
+      <tr><td><b>Verkehr</b></td><td class="wide-only muted">monatlich</td><td class="r num">300,00 €</td><td class="r num">241,20 €</td><td><div class="progress progress--warning"><i style="width:80%"></i></div><span class="xs muted">80 %</span></td><td class="r num wide-only">58,80 €</td><td></td></tr>
+      <tr><td><b>Freizeit</b> <span class="muted small">inkl. Restaurant</span></td><td class="wide-only muted">jährlich</td><td class="r num">2.400,00 €</td><td class="r num">1.890,00 €</td><td><div class="progress"><i style="width:79%"></i></div><span class="xs muted">79 %</span></td><td class="r num wide-only">510,00 €</td><td></td></tr>
+    </table>
+  </div>
+  <p class="xs muted" data-state="budgets">Ab 80 % wird der Balken gelb, über 100 % rot.</p>
+
+  <div class="card" data-state="budgetsempty"><div class="empty" style="padding:56px 24px"><div class="ill">▥</div><div class="et">Noch keine Budgets</div><div class="ed">Lege fest, wie viel du pro Monat oder pro Jahr für ein Ausgabenkonto ausgeben willst. SmartFi zeigt dir dann, wie viel noch übrig ist.</div><span class="btn btn--primary">Budget festlegen</span></div></div>
+</main>
+</body>
+</html>
