@@ -12,7 +12,7 @@ How the designs are made and approved is described in [`design/README.md`](../de
 
 | ID | Screen (UI text) | Kind | Content | Built in |
 |----|------------------|------|---------|----------|
-| `D-SHELL` | Hauptfenster | Native + WebView | Menu bar, toolbar (Neue Buchung, Umbuchung, Konto, Dauerauftrag), sync status, book switcher, the WebView with its navigation (Übersicht, Buchungen, Konten, Berichte) | M7-1, M7-8, M7-15 |
+| `D-SHELL` | Hauptfenster | Native + WebView | Menu bar, toolbar (Neue Buchung, Umbuchung, Konto, Dauerauftrag), sync status, book switcher, the WebView with its navigation (Übersicht, Buchungen, Konten, Berichte), a native status bar (`wxStatusBar`) with "SmartFi" on the left and the weekday, date and time on the right (format of the UI language, updated every minute) | M7-1, M7-8, M7-15 |
 | `D-LOGIN` | Anmeldung | Native | Server URL, email, password; wrong password, server not reachable | M7-2 |
 | `D-ENTRY` | Buchung | Native | Simple modes Ausgabe / Einnahme / Umbuchung, advanced mode with several lines and the remaining difference; also opened for "Korrigieren" with the old values | M7-5, M7-10 |
 | `D-ACCOUNT` | Konto | Native | Name, Kontenart, Kontounterart, parent account, opening balance; credit card fields (Stichtag, Abbuchungstag, Abrechnungskonto, limit) only for credit cards | M7-6 |
@@ -22,7 +22,7 @@ How the designs are made and approved is described in [`design/README.md`](../de
 | `D-SETTINGS` | Einstellungen | Native | Language (Deutsch / English), devices with "Abmelden" for each, log out | M7-16 |
 | `D-REJECTED` | Abgelehnte Buchungen | Native | Items the server rejected during sync, with the reason; book again with a new date | M7-4 |
 | `D-DASH` | Übersicht | WebView | Balances, "Verfügbar bis <Datum>" per account and in total, range picker, card debt (always visible), negative state, upcoming payments, charts, budgets, warnings of the server jobs; empty state without accounts | M7-9 |
-| `D-ENTRIES` | Buchungen | WebView | Entry list with filters; reversals and corrections shown as such; actions "Stornieren" (with confirmation) and "Korrigieren"; reconcile mode for one account ("abgestimmt"); empty state without entries | M7-10, M7-17 |
+| `D-ENTRIES` | Buchungen | WebView | Entry list with filters, 50 entries per page (25, 50, 100 or 200) with a pager under the list that stays visible while the list scrolls; reversals and corrections shown as such; actions "Stornieren" (with confirmation) and "Korrigieren"; reconcile mode for one account ("abgestimmt"); empty state without entries | M7-10, M7-17 |
 | `D-ACCOUNTS` | Konten | WebView | Chart of accounts as a tree with balances, favourites, archived accounts on request; "Bearbeiten", "Archivieren" | M7-12 |
 | `D-REPORTS` | Berichte | WebView | Monthly report with month picker (income and expense per account, net result) and budget status with "Budget festlegen" | M7-13, M7-14 |
 
@@ -34,7 +34,7 @@ How the designs are made and approved is described in [`design/README.md`](../de
 | `P-DASH` | Übersicht | "Verfügbar" with range picker, card debt (always visible), balances; offline banner "Stand <Uhrzeit>" | M8-4 |
 | `P-QUICK` | Schnellbuchung | Ausgabe / Einnahme / Umbuchung with at most 3 fields + account, reachable with the thumb | M8-5 |
 | `P-OUTBOX` | Warteschlange | Entries waiting to sync, rejected items with the reason and a way to fix them | M8-6 |
-| `P-ENTRIES` | Buchungen | Latest entries with search; "Stornieren" with a confirmation | M8-7 |
+| `P-ENTRIES` | Buchungen | Entries with search, 50 at a time with "Weitere 50 laden" at the end of the list; "Stornieren" with a confirmation | M8-7 |
 | `P-SETTINGS` | Einstellungen | Language, log out, last sync | M8-3 |
 
 Every use case of the application layer that a user triggers has a screen. Not in the UI on purpose: `CreateUser` (server CLI only) and the server jobs (`RunDueRecurringEntries`, `RunDueCardSettlements`), whose warnings appear on `D-DASH`.

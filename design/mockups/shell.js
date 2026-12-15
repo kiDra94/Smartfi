@@ -37,7 +37,8 @@
       <div class="wv"><nav class="nav">
         ${item("dash", "◉", "Übersicht")}${item("entries", "≡", "Buchungen")}${item("accounts", "▤", "Konten")}${item("reports", "▥", "Berichte")}
         <div class="nav-foot">Buch „Privat“<br>gesperrt bis 30.11.2026</div>
-      </nav></div>`;
+      </nav></div>
+      <div class="statusbar"><span class="app-name">SmartFi</span><span class="now">Dienstag, 22.12.2026 · 18:45</span></div>`;
     app.querySelector(".wv").appendChild(main);
     const menu = document.getElementById("book-menu");
     if (menu) { app.querySelector(".toolbar").appendChild(menu); }

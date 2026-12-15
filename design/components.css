@@ -123,7 +123,8 @@ button, input, select { font: inherit; color: inherit; }
 .seg > span:focus-visible, .seg > span.is-focus, .tabs > span:focus-visible, .tabs > span.is-focus,
 .check:focus-visible, .check.is-focus, .switch:focus-visible, .switch.is-focus,
 .link:focus-visible, .link.is-focus, .menu .item:focus-visible, .menu .item.is-focus,
-.nav-item:focus-visible, .nav-item.is-focus, .entry:focus-visible, .entry.is-focus {
+.nav-item:focus-visible, .nav-item.is-focus, .entry:focus-visible, .entry.is-focus,
+.pager .pg:focus-visible, .pager .pg.is-focus {
     outline: 2px solid var(--color-focus); outline-offset: 2px;
 }
 .entry:focus-visible, .entry.is-focus { outline-offset: -2px; }
@@ -172,6 +173,17 @@ button, input, select { font: inherit; color: inherit; }
 .entry .s { font-size: var(--text-sm); line-height: var(--text-sm--line-height); color: var(--color-text-muted); }
 .entry .amount { text-align: right; }
 .entry .tags { display: flex; gap: 6px; justify-content: flex-end; min-width: 110px; }
+
+/* Pager under a long list (ListEntries: limit, offset, total). Desktop only; the phone loads more at the end. */
+.pager { display: flex; align-items: center; gap: 4px; padding: 8px 12px 8px 16px; border-top: 1px solid var(--color-line); background: var(--color-surface); font-size: var(--text-sm); }
+.pager .info { margin-right: auto; padding-right: 12px; color: var(--color-text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pager .pg { min-width: 32px; height: 32px; padding: 0 6px; display: inline-grid; place-items: center; border-radius: var(--radius-md); color: var(--color-text); font-variant-numeric: tabular-nums; }
+.pager .pg.is-on { background: var(--color-accent-soft); color: var(--color-link); font-weight: var(--font-weight-semibold); }
+.pager .pg.is-disabled { color: var(--color-text-disabled); }
+.pager .gap { min-width: 20px; text-align: center; color: var(--color-text-muted); }
+.pager .size { flex: none; width: 136px; height: 32px; margin-left: 10px; }
+.more { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 4px 0; text-align: center; }
+.more .small { color: var(--color-text-muted); }
 .entry.is-selected { background: var(--color-accent-soft); }
 .entry--reversed .t, .entry--reversed .s { color: var(--color-text-muted); }
 .entry--reversal { background: color-mix(in srgb, var(--color-surface-sunken) 50%, var(--color-surface)); }

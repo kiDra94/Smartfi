@@ -17,7 +17,7 @@
 </head>
 <body>
 <div class="page">
-  <header class="pghead"><span class="sid">P-ENTRIES</span><h1>Buchungen</h1><p>PWA · 390 × 844 · letzte Buchungen mit Suche, Stornieren mit Bestätigung · M8-7</p></header>
+  <header class="pghead"><span class="sid">P-ENTRIES</span><h1>Buchungen</h1><p>PWA · 390 × 844 · Buchungen mit Suche, 50 auf einmal, Stornieren mit Bestätigung · M8-7</p></header>
 
   <div class="states">
     <figure class="state"><figcaption><span class="n">1</span>Liste</figcaption>
@@ -51,7 +51,34 @@
       </div>
     </figure>
 
-    <figure class="state"><figcaption><span class="n">2</span>Nach links wischen</figcaption>
+    <figure class="state"><figcaption><span class="n">2</span>Ende der Liste</figcaption>
+      <div class="phone" data-tab="entries" data-out="1" data-out-state="pending">
+        <div class="top">
+          <div class="row"><span class="bookpick"><span class="acc-ic">P</span>Privat <span class="chev">▾</span></span><span class="sync sync--pending"><span class="dot"></span>1 wartet</span></div>
+          <h1>Buchungen</h1>
+          <div class="p-search">⌕ <span>Suchen</span></div>
+        </div>
+        <div class="scroll" style="justify-content:flex-end;padding-bottom:88px">
+          <div class="day">Mi 18.11.</div>
+          <div class="p-list">
+            <div class="p-row"><span class="rl"><b>Billa</b><span>Lebensmittel ← Girokonto · #0097</span></span><span class="rr amount">−36,80 €</span></div>
+          </div>
+          <div class="day">Di 17.11.</div>
+          <div class="p-list">
+            <div class="p-row"><span class="rl"><b>Tankstelle</b><span>Auto ← Visa · #0096</span></span><span class="rr amount">−58,00 €</span></div>
+            <div class="p-row"><span class="rl"><b>Pizzeria Da Mario</b><span>Restaurant ← Visa · #0095</span></span><span class="rr amount">−27,50 €</span></div>
+          </div>
+          <div class="day">Mo 16.11.</div>
+          <div class="p-list">
+            <div class="p-row"><span class="rl"><b>Spar</b><span>Lebensmittel ← Bargeld · #0094</span></span><span class="rr amount">−14,20 €</span></div>
+          </div>
+          <div class="more"><span class="btn btn--touch">Weitere 50 laden<i class="tab">6</i></span><span class="small">50 von 143 Buchungen</span></div>
+        </div>
+        <span class="btn btn--primary btn--fab fab">+</span>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">3</span>Nach links wischen</figcaption>
       <div class="phone" data-tab="entries" data-out="1" data-out-state="pending">
         <div class="top">
           <div class="row"><span class="bookpick"><span class="acc-ic">P</span>Privat <span class="chev">▾</span></span><span class="sync sync--pending"><span class="dot"></span>1 wartet</span></div>
@@ -78,7 +105,7 @@
       </div>
     </figure>
 
-    <figure class="state"><figcaption><span class="n">3</span>Stornieren bestätigen</figcaption>
+    <figure class="state"><figcaption><span class="n">4</span>Stornieren bestätigen</figcaption>
       <div class="phone" data-tab="entries" data-out="1" data-out-state="pending">
         <div class="top">
           <div class="row"><span class="bookpick"><span class="acc-ic">P</span>Privat <span class="chev">▾</span></span><span class="sync sync--pending"><span class="dot"></span>1 wartet</span></div>
@@ -98,7 +125,7 @@
       </div>
     </figure>
 
-    <figure class="state"><figcaption><span class="n">4</span>Storniert</figcaption>
+    <figure class="state"><figcaption><span class="n">5</span>Storniert</figcaption>
       <div class="phone" data-tab="entries">
         <div class="top">
           <div class="row"><span class="bookpick"><span class="acc-ic">P</span>Privat <span class="chev">▾</span></span><span class="sync"><span class="dot"></span>Synchronisiert</span></div>
@@ -121,7 +148,7 @@
       </div>
     </figure>
 
-    <figure class="state"><figcaption><span class="n">5</span>Suche</figcaption>
+    <figure class="state"><figcaption><span class="n">6</span>Suche</figcaption>
       <div class="phone" data-kb="search" data-ann="kb">
         <div class="top">
           <h1>Buchungen</h1>
@@ -138,7 +165,7 @@
       </div>
     </figure>
 
-    <figure class="state"><figcaption><span class="n">6</span>Gedrückt halten · Storno</figcaption>
+    <figure class="state"><figcaption><span class="n">7</span>Gedrückt halten · Storno</figcaption>
       <div class="phone" data-tab="entries">
         <div class="top">
           <div class="row"><span class="bookpick"><span class="acc-ic">P</span>Privat <span class="chev">▾</span></span><span class="sync"><span class="dot"></span>Synchronisiert</span></div>
@@ -157,7 +184,7 @@
       </div>
     </figure>
 
-    <figure class="state"><figcaption><span class="n">7</span>Noch keine Buchungen</figcaption>
+    <figure class="state"><figcaption><span class="n">8</span>Noch keine Buchungen</figcaption>
       <div class="phone" data-tab="entries">
         <div class="top">
           <div class="row"><span class="bookpick"><span class="acc-ic">P</span>Privat <span class="chev">▾</span></span><span class="sync"><span class="dot"></span>Synchronisiert</span></div>
@@ -174,18 +201,19 @@
       </div>
     </figure>
 
-    <figure class="state"><figcaption><span class="n">8</span>Daumenzone</figcaption>
+    <figure class="state"><figcaption><span class="n">9</span>Daumenzone</figcaption>
       <div class="phone" data-copy="ent1" data-ann="thumb safe"></div>
     </figure>
   </div>
 
   <aside class="notes">
     <section><h2>Verhalten</h2><ol>
-      <li><i class="tab">1</i><span>Suche in Beschreibung, Konto, Betrag und Belegnummer; neueste zuerst, nach Tag gruppiert. Lädt beim Scrollen nach.</span></li>
+      <li><i class="tab">1</i><span>Suche in Beschreibung, Konto, Betrag und Belegnummer; neueste zuerst, nach Tag gruppiert.</span></li>
       <li><i class="tab">2</i><span>Storno und stornierte Buchung sind als solche erkennbar: „↳ Storno: …“ auf grauem Grund, die stornierte Buchung grau mit durchgestrichenem Betrag. Wartende Buchungen haben noch keine Nummer.</span></li>
       <li><i class="tab">3</i><span>Nach links wischen oder gedrückt halten zeigt „Stornieren“. Die Aktion führt nie direkt aus, sondern öffnet immer die Bestätigung (4).</span></li>
       <li><i class="tab">4</i><span>Bestätigung als Sheet: „Stornieren“ (rot) oben, „Abbrechen“ unten in der Daumenzone. Der Storno wird mit dem heutigen Datum gebucht, auch bei Buchungen vor dem Sperrdatum. Offline kommt er in die Warteschlange.</span></li>
       <li><i class="tab">5</i><span>Storno-Buchungen, schon stornierte und wartende Buchungen bieten kein „Stornieren“. Korrigieren gibt es nur am Desktop.</span></li>
+      <li><i class="tab">6</i><span>Die Liste lädt 50 Buchungen auf einmal (<code>limit=50</code>, <code>offset</code>). Am Ende steht „Weitere 50 laden“ mit dem Zähler; sind weniger übrig, nennt der Button die Zahl („Weitere 43 laden“). Kein automatisches Nachladen beim Scrollen, damit das Listenende erreichbar bleibt. Sind alle geladen, steht dort „Alle 143 Buchungen geladen“.</span></li>
     </ol></section>
     <section><h2>Daumen und Safe Areas</h2><ul>
       <li>Suche oben (einmal tippen, dann Tastatur); Liste, „+“ und Tabs unten.</li>
