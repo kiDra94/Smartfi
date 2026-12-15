@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="native.css">
+<title>D-ACCOUNT – SmartFi</title>
+<style>
+  .acc-win { width: 548px; }
+  .sect { font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--color-text-muted); padding-top: 4px; display: flex; gap: 8px; align-items: center; }
+  .sect::after { content: ""; flex: 1; height: 1px; background: var(--color-line); }
+  .row-sw { display: flex; align-items: center; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="pghead"><span class="sid">D-ACCOUNT</span><h1>Konto</h1><p>Native wx-Dialog · anlegen, bearbeiten, archivieren · M7-6</p></header>
+
+  <div class="states">
+    <figure class="state"><figcaption><span class="n">1</span>Neues Konto · Bankkonto</figcaption>
+      <div class="win acc-win">
+        <div class="hb"><span class="hl"><span class="btn">Abbrechen</span></span><span class="ht">Neues Konto</span><span class="hr"><span class="btn btn--primary">Anlegen<i class="tab">9</i></span></span></div>
+        <div class="wb">
+          <div class="field"><span class="label">Name<i class="tab">1</i></span><div class="input is-focus"><span class="grow">Girokonto<span class="caret"></span></span></div></div>
+          <div class="two">
+            <div class="field"><span class="label">Kontenart<i class="tab">2</i></span><div class="input"><span class="grow">Vermögen</span><span class="chev">▼</span></div></div>
+            <div class="field"><span class="label">Unterart<i class="tab">3</i></span><div class="input"><span class="grow">Bankkonto</span><span class="chev">▼</span></div><span class="hint">Zählt zu „Verfügbar“.</span></div>
+          </div>
+          <div class="two">
+            <div class="field"><span class="label">Liegt unter <span class="muted">(optional)</span><i class="tab">4</i></span><div class="input"><span class="grow ph">Oberste Ebene</span><span class="chev">▼</span></div></div>
+            <div class="field"><span class="label">Nummer <span class="muted">(optional)</span><i class="tab">5</i></span><div class="input"><span class="grow ph">z. B. 2800</span></div></div>
+          </div>
+          <div class="sect">Anfangsbestand</div>
+          <div class="two">
+            <div class="field"><span class="label">Kontostand<i class="tab">6</i></span><div class="input input--amount"><span class="grow">1.240,00</span><span class="suffix">€</span></div></div>
+            <div class="field"><span class="label">Stand am<i class="tab">7</i></span><div class="input"><span class="grow">01.12.2026</span><span class="chev">▦</span></div></div>
+          </div>
+          <span class="hint" style="margin-top:-8px">Wird als Buchung gegen „Anfangsbestand“ angelegt.</span>
+          <div class="row-sw"><span>Als Favorit anzeigen<i class="tab">8</i><span class="hint" style="display:block">Steht in Auswahllisten ganz oben.</span></span><span class="switch is-on"></span></div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">2</span>Neues Konto · Kreditkarte</figcaption>
+      <div class="win acc-win">
+        <div class="hb"><span class="hl"><span class="btn">Abbrechen</span></span><span class="ht">Neues Konto</span><span class="hr"><span class="btn btn--primary">Anlegen</span></span></div>
+        <div class="wb">
+          <div class="field"><span class="label">Name</span><div class="input"><span class="grow">Visa</span></div></div>
+          <div class="two">
+            <div class="field"><span class="label">Kontenart</span><div class="input"><span class="grow">Verbindlichkeiten</span><span class="chev">▼</span></div></div>
+            <div class="field"><span class="label">Unterart</span><div class="input is-focus"><span class="grow">Kreditkarte</span><span class="chev">▼</span></div></div>
+          </div>
+          <div class="sect">Kreditkarte<i class="tab">8–11</i></div>
+          <div class="two">
+            <div class="field"><span class="label">Stichtag</span><div class="input"><span class="grow">am 20.</span><span class="suffix">des Monats</span></div><span class="hint">An diesem Tag wird abgerechnet.</span></div>
+            <div class="field"><span class="label">Abbuchungstag</span><div class="input"><span class="grow">am 28.</span><span class="suffix">des Monats</span></div><span class="hint">Liegt er vor dem Stichtag, ist es der Folgemonat.</span></div>
+          </div>
+          <div class="two">
+            <div class="field"><span class="label">Abgebucht von</span><div class="input"><span class="acc-ic">G</span><span class="grow">Girokonto</span><span class="chev">▼</span></div></div>
+            <div class="field"><span class="label">Limit</span><div class="input input--amount"><span class="grow">3.000,00</span><span class="suffix">€</span></div></div>
+          </div>
+          <div class="sect">Anfangsbestand</div>
+          <div class="two">
+            <div class="field"><span class="label">Offener Betrag</span><div class="input input--amount"><span class="grow">200,00</span><span class="suffix">€</span></div><span class="hint">Was du jetzt auf der Karte schuldest.</span></div>
+            <div class="field"><span class="label">Stand am</span><div class="input"><span class="grow">01.12.2026</span><span class="chev">▦</span></div></div>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">3</span>Fehler nach „Anlegen“</figcaption>
+      <div class="win acc-win">
+        <div class="hb"><span class="hl"><span class="btn">Abbrechen</span></span><span class="ht">Neues Konto</span><span class="hr"><span class="btn btn--primary">Anlegen</span></span></div>
+        <div class="wb">
+          <div class="field"><span class="label">Name</span><div class="input is-error is-focus"><span class="grow"><span class="caret"></span></span></div><span class="error-text">Bitte einen Namen eingeben.</span></div>
+          <div class="two">
+            <div class="field"><span class="label">Kontenart</span><div class="input"><span class="grow">Verbindlichkeiten</span><span class="chev">▼</span></div></div>
+            <div class="field"><span class="label">Unterart</span><div class="input"><span class="grow">Kreditkarte</span><span class="chev">▼</span></div></div>
+          </div>
+          <div class="sect">Kreditkarte</div>
+          <div class="two">
+            <div class="field"><span class="label">Stichtag</span><div class="input is-error"><span class="grow">am 32.</span><span class="suffix">des Monats</span></div><span class="error-text">Der Tag muss zwischen 1 und 31 liegen.</span></div>
+            <div class="field"><span class="label">Abbuchungstag</span><div class="input"><span class="grow">am 28.</span><span class="suffix">des Monats</span></div></div>
+          </div>
+          <div class="two">
+            <div class="field"><span class="label">Abgebucht von</span><div class="input is-error"><span class="grow ph">Konto wählen …</span><span class="chev">▼</span></div><span class="error-text">Bitte das Konto wählen, von dem abgebucht wird.</span></div>
+            <div class="field"><span class="label">Limit</span><div class="input input--amount is-error"><span class="grow">0,00</span><span class="suffix">€</span></div><span class="error-text">Das Limit muss größer als 0 sein.</span></div>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">4</span>Bearbeiten</figcaption>
+      <div class="win acc-win">
+        <div class="hb"><span class="hl"><span class="btn">Abbrechen</span></span><span class="ht">Konto bearbeiten<span class="hs">Bargeld</span></span><span class="hr"><span class="btn btn--primary">Speichern</span></span></div>
+        <div class="wb">
+          <div class="field"><span class="label">Name</span><div class="input"><span class="grow">Bargeld</span></div></div>
+          <div class="two">
+            <div class="field"><span class="label">Kontenart</span><div class="input is-disabled"><span class="grow">Vermögen</span></div><span class="hint">Kann nach dem Anlegen nicht geändert werden.</span></div>
+            <div class="field"><span class="label">Unterart</span><div class="input"><span class="grow">Bargeld</span><span class="chev">▼</span></div></div>
+          </div>
+          <div class="two">
+            <div class="field"><span class="label">Liegt unter <span class="muted">(optional)</span></span><div class="input"><span class="grow ph">Oberste Ebene</span><span class="chev">▼</span></div></div>
+            <div class="field"><span class="label">Nummer <span class="muted">(optional)</span></span><div class="input"><span class="grow ph">z. B. 2800</span></div></div>
+          </div>
+          <div class="row-sw"><span>Als Favorit anzeigen</span><span class="switch is-on"></span></div>
+          <div class="banner"><span class="bi" style="color:var(--color-text-muted)">i</span><div class="bt small">Saldo heute <b class="num" style="display:inline">85,40 €</b>. Den Anfangsbestand änderst du in der Buchungsliste (Korrigieren).</div></div>
+        </div>
+        <div class="wf"><span class="btn btn--danger">Archivieren …</span><span></span></div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">5</span>Archivieren bestätigen</figcaption>
+      <div class="win acc-win" style="height: 440px">
+        <div class="hb"><span class="hl"><span class="btn">Abbrechen</span></span><span class="ht">Konto bearbeiten<span class="hs">Bargeld</span></span><span class="hr"><span class="btn btn--primary">Speichern</span></span></div>
+        <div class="scrim"><div class="alert"><h3>„Bargeld“ archivieren?</h3><p>Das Konto bekommt keine neuen Buchungen mehr und verschwindet aus den Auswahllisten. Alte Buchungen und Berichte bleiben gleich.</p><p style="color:var(--color-warning);font-weight:600">Es hat noch 85,40 € Saldo.</p><div class="ab"><span class="btn">Abbrechen</span><span class="btn btn--danger">Archivieren</span></div></div></div>
+      </div>
+    </figure>
+  </div>
+
+  <aside class="notes">
+    <section><h2>Tab-Reihenfolge</h2><ol>
+      <li><i class="tab">1</i>Name – Fokus beim Öffnen</li>
+      <li><i class="tab">2</i>Kontenart – Vermögen, Verbindlichkeiten, Eigenkapital, Einnahmen, Ausgaben</li>
+      <li><i class="tab">3</i>Unterart – zeigt nur passende: Vermögen → Bankkonto, Bargeld, Sparkonto, Forderung, Steuer, Allgemein</li>
+      <li><i class="tab">4</i>Liegt unter – nur Konten derselben Kontenart</li>
+      <li><i class="tab">5</i>Nummer</li>
+      <li><i class="tab">6</i>Kontostand · <i class="tab">7</i> Stand am (heute)</li>
+      <li><i class="tab">8–11</i>Nur bei Kreditkarte: Stichtag, Abbuchungstag, Abgebucht von, Limit</li>
+      <li><i class="tab">8</i>Favorit (bei Kreditkarte <i class="tab">12</i>)</li>
+      <li><i class="tab">9</i>Anlegen / Speichern</li>
+    </ol></section>
+    <section><h2>Tastatur</h2><ul class="keys">
+      <li>Anlegen / Speichern <span class="kbd">Strg+Enter</span></li>
+      <li>Abbrechen <span class="kbd">Esc</span></li>
+      <li>Archivieren … <span class="kbd">Strg+Entf</span></li>
+    </ul></section>
+    <section><h2>Meldungen</h2><ul class="msgs">
+      <li>Bitte einen Namen eingeben.<code>invalid_account_name · leer</code></li>
+      <li>Der Name darf höchstens 80 Zeichen haben.<code>invalid_account_name</code></li>
+      <li>Diese Unterart passt nicht zur Kontenart.<code>subtype_not_allowed_for_type · sollte durch die Auswahl nie kommen</code></li>
+      <li>Das übergeordnete Konto muss dieselbe Kontenart haben.<code>invalid_parent_account</code></li>
+      <li>Ein Konto kann nicht unter sich selbst liegen.<code>account_cannot_be_its_own_parent</code></li>
+      <li>Der Tag muss zwischen 1 und 31 liegen.<code>invalid_day_of_month</code></li>
+      <li>Bitte das Konto wählen, von dem abgebucht wird.<code>invalid_credit_card_terms</code></li>
+      <li>Das Limit muss größer als 0 sein.<code>invalid_credit_card_terms</code></li>
+      <li>Jemand hat das Konto inzwischen geändert. Lade es neu und versuche es noch einmal.<code>conflict</code></li>
+    </ul></section>
+    <section><h2>Verhalten</h2><ul>
+      <li>Die Kreditkarten-Felder erscheinen nur bei Unterart „Kreditkarte“.</li>
+      <li>„Abgebucht von“ zeigt nur Vermögenskonten.</li>
+      <li>Konten werden nie gelöscht, nur archiviert.</li>
+    </ul></section>
+  </aside>
+</div>
+</body>
+</html>

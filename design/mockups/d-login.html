@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="native.css">
+<title>D-LOGIN – SmartFi</title>
+<style>
+  .login { width: 420px; }
+  .login .wb { padding: 8px 32px 28px; gap: 14px; }
+  .brand { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 0 6px; text-align: center; }
+  .logo { width: 52px; height: 52px; border-radius: 14px; background: var(--color-accent); color: var(--color-on-accent); display: grid; place-items: center; font-size: 26px; font-weight: 800; }
+  .brand h2 { font-size: var(--text-xl); line-height: var(--text-xl--line-height); }
+  .brand p { color: var(--color-text-muted); font-size: var(--text-sm); }
+  .login .btn--primary { width: 100%; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="pghead"><span class="sid">D-LOGIN</span><h1>Anmeldung</h1><p>Native wx-Dialog beim ersten Start und nach dem Abmelden · M7-2</p></header>
+
+  <div class="states">
+    <figure class="state"><figcaption><span class="n">1</span>Standard · Fokus im Passwort</figcaption>
+      <div class="win login">
+        <div class="hb"><span></span><span class="ht">SmartFi</span><span class="hr"><span class="wclose">✕</span></span></div>
+        <div class="wb">
+          <div class="brand"><div class="logo">S</div><h2>Bei SmartFi anmelden</h2><p>Deine Buchungen liegen auf deinem eigenen Server.</p></div>
+          <div class="field"><span class="label">Server<i class="tab">1</i></span><div class="input"><span class="grow">https://smartfi.local</span></div></div>
+          <div class="field"><span class="label">E-Mail<i class="tab">2</i></span><div class="input"><span class="grow">anna@example.at</span></div></div>
+          <div class="field"><span class="label">Passwort<i class="tab">3</i></span><div class="input is-focus"><span class="grow">●●●●●●●●<span class="caret"></span></span><span class="muted small">Anzeigen<i class="tab">4</i></span></div></div>
+          <div class="field"><span class="label">Gerätename<i class="tab">5</i></span><div class="input"><span class="grow">Laptop</span></div><span class="hint">So erscheint dieses Gerät in den Einstellungen.</span></div>
+          <span class="btn btn--primary">Anmelden<i class="tab">6</i></span>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">2</span>Eingaben falsch · nach „Anmelden“</figcaption>
+      <div class="win login">
+        <div class="hb"><span></span><span class="ht">SmartFi</span><span class="hr"><span class="wclose">✕</span></span></div>
+        <div class="wb">
+          <div class="brand"><div class="logo">S</div><h2>Bei SmartFi anmelden</h2><p>Deine Buchungen liegen auf deinem eigenen Server.</p></div>
+          <div class="field"><span class="label">Server</span><div class="input"><span class="grow">https://smartfi.local</span></div></div>
+          <div class="field"><span class="label">E-Mail</span><div class="input is-error is-focus"><span class="grow">anna@example<span class="caret"></span></span></div><span class="error-text">Das ist keine gültige E-Mail-Adresse.</span></div>
+          <div class="field"><span class="label">Passwort</span><div class="input is-error"><span class="grow ph"></span><span class="muted small">Anzeigen</span></div><span class="error-text">Bitte das Passwort eingeben.</span></div>
+          <div class="field"><span class="label">Gerätename</span><div class="input"><span class="grow">Laptop</span></div></div>
+          <span class="btn btn--primary">Anmelden</span>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">3</span>Anmelden läuft</figcaption>
+      <div class="win login">
+        <div class="hb"><span></span><span class="ht">SmartFi</span><span class="hr"><span class="wclose">✕</span></span></div>
+        <div class="wb">
+          <div class="brand"><div class="logo">S</div><h2>Bei SmartFi anmelden</h2><p>Deine Buchungen liegen auf deinem eigenen Server.</p></div>
+          <div class="field"><span class="label">Server</span><div class="input is-disabled"><span class="grow">https://smartfi.local</span></div></div>
+          <div class="field"><span class="label">E-Mail</span><div class="input is-disabled"><span class="grow">anna@example.at</span></div></div>
+          <div class="field"><span class="label">Passwort</span><div class="input is-disabled"><span class="grow">●●●●●●●●</span></div></div>
+          <div class="field"><span class="label">Gerätename</span><div class="input is-disabled"><span class="grow">Laptop</span></div></div>
+          <span class="btn btn--primary"><span class="spinner"></span>Anmelden …</span>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">4</span>Falsches Passwort</figcaption>
+      <div class="win login">
+        <div class="hb"><span></span><span class="ht">SmartFi</span><span class="hr"><span class="wclose">✕</span></span></div>
+        <div class="wb">
+          <div class="brand"><div class="logo">S</div><h2>Bei SmartFi anmelden</h2></div>
+          <div class="banner banner--negative"><span class="bi">!</span><div class="bt"><b>E-Mail oder Passwort ist falsch.</b><span class="small muted">Groß- und Kleinschreibung beachten.</span></div></div>
+          <div class="field"><span class="label">Server</span><div class="input"><span class="grow">https://smartfi.local</span></div></div>
+          <div class="field"><span class="label">E-Mail</span><div class="input"><span class="grow">anna@example.at</span></div></div>
+          <div class="field"><span class="label">Passwort</span><div class="input is-focus"><span class="grow"><span class="caret"></span></span><span class="muted small">Anzeigen</span></div></div>
+          <div class="field"><span class="label">Gerätename</span><div class="input"><span class="grow">Laptop</span></div></div>
+          <span class="btn btn--primary">Anmelden</span>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">5</span>Server nicht erreichbar</figcaption>
+      <div class="win login">
+        <div class="hb"><span></span><span class="ht">SmartFi</span><span class="hr"><span class="wclose">✕</span></span></div>
+        <div class="wb">
+          <div class="brand"><div class="logo">S</div><h2>Bei SmartFi anmelden</h2></div>
+          <div class="banner banner--negative"><span class="bi">!</span><div class="bt"><b>Server nicht erreichbar</b><span class="small muted">Prüfe die Adresse und ob der Laptop im selben Netz wie der Server ist.</span></div></div>
+          <div class="field"><span class="label">Server</span><div class="input is-error is-focus"><span class="grow">https://smartfi.locl<span class="caret"></span></span></div></div>
+          <div class="field"><span class="label">E-Mail</span><div class="input"><span class="grow">anna@example.at</span></div></div>
+          <div class="field"><span class="label">Passwort</span><div class="input"><span class="grow">●●●●●●●●</span><span class="muted small">Anzeigen</span></div></div>
+          <div class="field"><span class="label">Gerätename</span><div class="input"><span class="grow">Laptop</span></div></div>
+          <span class="btn btn--primary">Anmelden</span>
+        </div>
+      </div>
+    </figure>
+  </div>
+
+  <aside class="notes">
+    <section><h2>Tab-Reihenfolge</h2><ol>
+      <li><i class="tab">1</i>Server – nur beim ersten Start leer, danach vorbelegt</li>
+      <li><i class="tab">2</i>E-Mail – Fokus beim Öffnen, wenn der Server bekannt ist</li>
+      <li><i class="tab">3</i>Passwort</li>
+      <li><i class="tab">4</i>Anzeigen (Passwort sichtbar machen)</li>
+      <li><i class="tab">5</i>Gerätename – vorbelegt mit dem Rechnernamen</li>
+      <li><i class="tab">6</i>Anmelden (Standard-Button)</li>
+    </ol></section>
+    <section><h2>Tastatur</h2><ul class="keys">
+      <li>Anmelden <span class="kbd">Enter</span></li>
+      <li>Passwort anzeigen <span class="kbd">Alt+A</span></li>
+      <li>Beenden <span class="kbd">Esc</span></li>
+    </ul></section>
+    <section><h2>Meldungen</h2><ul class="msgs">
+      <li>Bitte die Serveradresse eingeben.<code>leer</code></li>
+      <li>Die Adresse muss mit http:// oder https:// beginnen.<code>Format, vor dem Senden</code></li>
+      <li>Bitte die E-Mail-Adresse eingeben.<code>leer</code></li>
+      <li>Das ist keine gültige E-Mail-Adresse.<code>invalid_email</code></li>
+      <li>Bitte das Passwort eingeben.<code>leer</code></li>
+      <li>Bitte einen Gerätenamen eingeben.<code>invalid_device_name</code></li>
+      <li>E-Mail oder Passwort ist falsch. Groß- und Kleinschreibung beachten.<code>invalid_credentials · Passwort wird geleert</code></li>
+      <li>Server nicht erreichbar. Prüfe die Adresse und ob der Laptop im selben Netz wie der Server ist.<code>keine Verbindung / Timeout 10 s</code></li>
+    </ul></section>
+    <section><h2>Verhalten</h2><ul>
+      <li>Fehler unter dem Feld erscheinen erst nach „Anmelden“, nicht beim Tippen.</li>
+      <li>Der Fokus springt zum ersten falschen Feld.</li>
+      <li>Während der Anmeldung ist alles gesperrt; Esc bricht ab.</li>
+    </ul></section>
+  </aside>
+</div>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="native.css">
+<title>D-REJECTED – SmartFi</title>
+<style>
+  .rw { width: 720px; }
+  .rj { display: grid !important; grid-template-columns: 1fr auto; gap: 6px 16px !important; align-items: start !important; padding: 14px 16px !important; box-shadow: inset 3px 0 0 var(--color-sync-rejected); }
+  .rj .why { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .rj .why span { color: var(--color-negative); font-size: var(--text-sm); font-weight: 500; }
+  .rj .acts { display: flex; gap: 8px; flex: none; }
+  .ew { width: 548px; }
+  .ew .seg { width: 100%; } .ew .seg > span { flex: 1; text-align: center; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="pghead"><span class="sid">D-REJECTED</span><h1>Abgelehnte Buchungen</h1><p>Native wx-Fenster · geöffnet über den Sync-Status „1 abgelehnt“ · M7-4</p></header>
+
+  <div class="states">
+    <figure class="state"><figcaption><span class="n">1</span>Liste</figcaption>
+      <div class="win rw">
+        <div class="hb"><span class="hl"></span><span class="ht">Abgelehnte Buchungen</span><span class="hr"><span class="wclose">✕</span></span></div>
+        <div class="wb">
+          <p class="muted small">Der Server hat diese Buchungen beim Synchronisieren nicht übernommen. Sie sind <b style="color:var(--color-text)">nicht</b> im Buch. Buche sie neu oder verwirf sie.</p>
+          <div class="box">
+            <div class="bx-row rj"><div class="bl"><b>Apotheke · <span class="amount">−12,80 €</span></b><span>15.11.2026 · Gesundheit ← Girokonto · erfasst am Laptop, 16.12. 09:12</span></div><span class="acts"><span class="btn btn--primary">Neu buchen …<i class="tab">1</i></span><span class="btn">Verwerfen<i class="tab">2</i></span></span>
+              <div class="why"><span>✕ Bis 30.11.2026 ist das Buch gesperrt.</span></div></div>
+            <div class="bx-row rj"><div class="bl"><b>Tankstelle · <span class="amount">−61,20 €</span></b><span>20.12.2026 · Auto ← Visa alt · erfasst am iPhone, 20.12. 17:03</span></div><span class="acts"><span class="btn btn--primary">Neu buchen …</span><span class="btn">Verwerfen</span></span>
+              <div class="why"><span>✕ Das Konto „Visa alt“ ist archiviert und bekommt keine Buchungen mehr.</span></div></div>
+            <div class="bx-row rj"><div class="bl"><b>Storno: Spar · <span class="amount">+18,90 €</span></b><span>19.12.2026 · storniert #0138 · erfasst am iPhone, 19.12. 08:40</span></div><span class="acts"><span class="btn">Verwerfen</span></span>
+              <div class="why"><span>✕ Diese Buchung wurde schon auf einem anderen Gerät storniert.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">2</span>Neu buchen · D-ENTRY mit den alten Werten</figcaption>
+      <div class="win ew">
+        <div class="hb"><span class="hl"><span class="btn">Abbrechen</span></span><span class="ht">Neu buchen<span class="hs">abgelehnte Buchung</span></span><span class="hr"><span class="btn btn--primary">Speichern</span></span></div>
+        <div class="wb">
+          <div class="banner banner--negative"><span class="bi">!</span><div class="bt"><b>Abgelehnt: bis 30.11.2026 gesperrt.</b><span class="small muted">Wähle ein Datum nach dem 30.11.2026.</span></div></div>
+          <span class="seg"><span class="is-on">Ausgabe</span><span>Einnahme</span><span>Umbuchung</span><span>Erweitert</span></span>
+          <div class="field"><span class="label">Betrag</span><div class="input input--amount" style="height:48px;font-size:var(--text-2xl)"><span class="grow">12,80</span><span class="suffix">€</span></div></div>
+          <div class="two">
+            <div class="field"><span class="label">Datum</span><div class="input is-focus"><span class="grow">01.12.2026<span class="caret"></span></span><span class="chev">▦</span></div><span class="hint">Vorher: 15.11.2026</span></div>
+            <div class="field"><span class="label">Beschreibung</span><div class="input"><span class="grow">Apotheke</span></div></div>
+          </div>
+          <div class="two">
+            <div class="field"><span class="label">Wofür</span><div class="input"><span class="acc-ic acc-ic--expense">G</span><span class="grow">Gesundheit</span><span class="chev">▼</span></div></div>
+            <div class="field"><span class="label">Bezahlt mit</span><div class="input"><span class="acc-ic">G</span><span class="grow">Girokonto</span><span class="chev">▼</span></div></div>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">3</span>Verwerfen bestätigen</figcaption>
+      <div class="win ew" style="height: 330px">
+        <div class="hb"><span class="hl"></span><span class="ht">Abgelehnte Buchungen</span><span class="hr"><span class="wclose">✕</span></span></div>
+        <div class="scrim"><div class="alert"><h3>„Apotheke“ verwerfen?</h3><p>Die Buchung über 12,80 € wird gelöscht und nie gebucht.</p><div class="ab"><span class="btn">Abbrechen</span><span class="btn btn--danger">Verwerfen</span></div></div></div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">4</span>Alles erledigt</figcaption>
+      <div class="win ew">
+        <div class="hb"><span class="hl"></span><span class="ht">Abgelehnte Buchungen</span><span class="hr"><span class="wclose">✕</span></span></div>
+        <div class="empty"><div class="ill">✓</div><div class="et">Keine abgelehnten Buchungen</div><div class="ed">Alles, was du erfasst hast, ist beim Server.</div><span class="btn">Schließen</span></div>
+      </div>
+    </figure>
+  </div>
+
+  <aside class="notes">
+    <section><h2>Tab-Reihenfolge</h2><ol>
+      <li><i class="tab">1</i>Neu buchen der ersten Zeile – Fokus beim Öffnen</li>
+      <li><i class="tab">2</i>Verwerfen, dann die nächste Zeile</li>
+    </ol></section>
+    <section><h2>Tastatur</h2><ul class="keys">
+      <li>Neu buchen <span class="kbd">Enter</span></li>
+      <li>Verwerfen … <span class="kbd">Entf</span></li>
+      <li>Nächste / vorige Zeile <span class="kbd">↓ / ↑</span></li>
+      <li>Schließen <span class="kbd">Esc</span></li>
+    </ul></section>
+    <section><h2>Gründe (vom Server)</h2><ul class="msgs">
+      <li>Bis 30.11.2026 ist das Buch gesperrt.<code>period_locked</code></li>
+      <li>Das Konto „Visa alt“ ist archiviert und bekommt keine Buchungen mehr.<code>account_archived</code></li>
+      <li>Diese Buchung wurde schon auf einem anderen Gerät storniert.<code>already_reversed · nur Verwerfen</code></li>
+      <li>Ein Konto dieser Buchung gibt es nicht mehr.<code>unknown_account</code></li>
+      <li>Der Server konnte die Buchung nicht prüfen.<code>internal_error · andere Codes</code></li>
+    </ul></section>
+    <section><h2>Verhalten</h2><ul>
+      <li>„Neu buchen“ öffnet D-ENTRY mit den alten Werten; bei „gesperrt“ ist das Datum auf den ersten offenen Tag gesetzt.</li>
+      <li>Nach dem Speichern verschwindet die Zeile; die neue Buchung wartet normal auf Sync.</li>
+      <li>Die Liste ist pro Gerät; das Handy hat dieselbe als P-OUTBOX.</li>
+    </ul></section>
+  </aside>
+</div>
+</body>
+</html>

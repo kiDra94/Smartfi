@@ -1,0 +1,73 @@
+/**
+ * @file    native.css
+ * @brief   Native wx dialog look (GTK / Adwaita) and the annotations of the wireframe pages
+ * @author  Drazen Plavsic
+ * @date    2026-12-15
+ *
+ * Only for the mockups of the native dialogs (M6-6). The real dialogs are
+ * wxWidgets and take their look from the system theme; these pages show the
+ * layout, the wording, the states, the tab order and the shortcuts.
+ */
+
+/* ---------- page ---------- */
+.page { width: 1600px; padding: 48px 56px 56px; display: grid; grid-template-columns: 1fr 320px; gap: 40px; align-items: start; }
+.pghead { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 16px; }
+.pghead .sid { font-family: var(--font-mono); font-size: var(--text-sm); background: var(--color-surface-sunken); padding: 3px 8px; border-radius: var(--radius-sm); color: var(--color-text-muted); }
+.pghead h1 { font-size: var(--text-2xl); line-height: var(--text-2xl--line-height); font-weight: 800; letter-spacing: -0.01em; }
+.pghead p { color: var(--color-text-muted); }
+.states { display: flex; flex-wrap: wrap; gap: 36px 32px; align-items: flex-start; }
+.state { display: flex; flex-direction: column; gap: 10px; }
+.state > figcaption { font-size: var(--text-sm); font-weight: 600; color: var(--color-text-muted); display: flex; gap: 8px; align-items: center; }
+.state > figcaption .n { font-family: var(--font-mono); font-weight: 500; font-size: var(--text-xs); }
+
+/* ---------- native window (GTK headerbar dialog) ---------- */
+.win { background: var(--color-bg); border-radius: 12px; box-shadow: 0 0 0 1px var(--color-line), 0 12px 32px rgba(0, 0, 6, .16); overflow: hidden; position: relative; }
+.hb { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; height: 48px; padding: 0 8px; background: var(--color-sidebar); border-bottom: 1px solid var(--color-line); }
+.hb .ht { font-weight: 700; text-align: center; white-space: nowrap; }
+.hb .hs { font-size: var(--text-xs); color: var(--color-text-muted); font-weight: 400; display: block; line-height: 14px; }
+.hb .hl { justify-self: start; display: flex; gap: 6px; }
+.hb .hr { justify-self: end; display: flex; gap: 6px; align-items: center; }
+.hb .btn { height: 34px; padding: 0 14px; }
+.wclose { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--color-surface-sunken); font-size: 11px; color: var(--color-text); }
+.wb { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 16px; }
+.wf { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 24px 18px; }
+
+/* preference groups (boxed list) */
+.grp { display: flex; flex-direction: column; gap: 8px; }
+.grp > .gt { font-weight: 700; font-size: var(--text-sm); }
+.grp > .gd { font-size: var(--text-xs); color: var(--color-text-muted); margin-top: -4px; }
+.box { background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); overflow: hidden; }
+.box > .bx-row { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px; border-top: 1px solid var(--color-line); }
+.box > .bx-row:first-child { border-top: 0; }
+.bx-row .bl { flex: 1; min-width: 0; }
+.bx-row .bl b { display: block; font-weight: 500; }
+.bx-row .bl span { font-size: var(--text-xs); color: var(--color-text-muted); }
+.bx-row.is-selected { background: var(--color-accent-soft); }
+.bx-row.is-off .bl, .bx-row.is-off .amount { color: var(--color-text-muted); }
+.drop { display: inline-flex; align-items: center; gap: 8px; color: var(--color-text-muted); }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--color-on-accent) 40%, transparent); border-top-color: var(--color-on-accent); display: inline-block; }
+
+/* dimmed parent behind a confirmation */
+.scrim { position: absolute; inset: 0; background: rgba(0, 0, 6, .32); display: grid; place-items: center; }
+.alert { width: 340px; background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-popover); padding: 24px 22px 18px; text-align: center; display: flex; flex-direction: column; gap: 8px; }
+.alert h3 { font-size: var(--text-lg); line-height: var(--text-lg--line-height); }
+.alert p { color: var(--color-text-muted); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
+.alert .ab { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+
+/* ---------- annotations ---------- */
+.tab { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: #7b3fa0; color: #ffffff; font-size: 10px; font-weight: 700; font-family: var(--font-mono); font-style: normal; vertical-align: 1px; margin-left: 6px; }
+.notes { display: flex; flex-direction: column; gap: 22px; position: sticky; top: 24px; }
+.notes section { background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 16px 18px; }
+.notes h2 { font-size: var(--text-sm); font-weight: 700; margin-bottom: 10px; }
+.notes ol, .notes ul { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
+.notes ol li { display: flex; gap: 8px; }
+.notes ol .tab { margin: 1px 0 0; flex: none; }
+.kbd { font-family: var(--font-mono); font-size: 11px; background: var(--color-surface-sunken); border: 1px solid var(--color-line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; white-space: nowrap; }
+.keys li { display: flex; justify-content: space-between; gap: 12px; }
+.msgs li { border-left: 2px solid var(--color-negative); padding-left: 8px; }
+.msgs li code { display: block; font-size: 11px; color: var(--color-text-muted); font-family: var(--font-mono); }
+.msgs li.w { border-left-color: var(--color-warning); }
+.msgs li.i { border-left-color: var(--color-sync-pending); }

@@ -48,5 +48,13 @@ File: [SmartFi](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye). Each pushe
 | Cover (screen inventory) | [9-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=9-2) (the first version 5-2 can be deleted) | `design/mockups/cover.html` |
 | Foundations (tokens), light / dark | [22-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=22-2), [23-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=23-2) | `design/mockups/foundations.html` |
 | Components, light / dark | [26-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=26-2), [27-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=27-2) | `design/mockups/components.html` |
+| `D-LOGIN` wireframe (native, light) | [34-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=34-2) | `design/mockups/d-login.html` |
+| `D-ENTRY` wireframe (native, light) | [37-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=37-2) | `design/mockups/d-entry.html` |
+| `D-ACCOUNT` wireframe (native, light) | [33-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=33-2) | `design/mockups/d-account.html` |
+| `D-RECUR` wireframe (native, light) | [36-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=36-2) | `design/mockups/d-recur.html` |
+| `D-BUDGET` wireframe (native, light) | [32-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=32-2) | `design/mockups/d-budget.html` |
+| `D-BOOK` wireframe (native, light) | [30-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=30-2) | `design/mockups/d-book.html` |
+| `D-SETTINGS` wireframe (native, light) | [31-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=31-2) | `design/mockups/d-settings.html` |
+| `D-REJECTED` wireframe (native, light) | [35-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=35-2) | `design/mockups/d-rejected.html` |
 | Style variant A, light / dark | [1-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=1-2), [3-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=3-2) | `design/explorations/2026-12-style/` |
 | Style variant B (chosen), light / dark | [4-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=4-2), [2-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=2-2) | `design/explorations/2026-12-style/` |

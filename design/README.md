@@ -5,6 +5,7 @@ This folder holds the UI design of SmartFi (milestone M6). **The files here are 
 | Folder / file | Content |
 |---------------|---------|
 | `mockups/` | Static HTML/CSS mockups, one file per screen (`<screen-id>.html`, IDs from [`docs/ui-screens.md`](../docs/ui-screens.md)), plus `cover.html`, `foundations.html` and `components.html` |
+| `mockups/d-*.html`, `mockups/native.css` | Wireframes of the native wx dialogs (D-LOGIN … D-REJECTED): every state with its error messages, the tab order (purple numbers) and the shortcuts. `native.css` only imitates the GTK dialog frame; the real dialogs take their look from the system. |
 | `components.css` | The components (buttons, fields, cards, entry rows, badges, banners, charts, …) built only from the tokens; every mockup screen uses them. `mockups/components.html` shows each one with all its states and when to use it. |
 | `tokens.css` | The design tokens (colours light and dark, typography, spacing, radius, shadows), named like the Tailwind v4 `@theme` variables. `shared/theme.css` for the apps is generated from it with `tools/export_theme.py` (see the main `README.md`). `tools/check_contrast.py` checks every text/background pair against WCAG AA; the CI runs it. |
 | `approved/` | Screenshots of the approved screens: `<screen-id>-<theme>-<width>.png`, e.g. `D-DASH-dark-1440.png` |
