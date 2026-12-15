@@ -48,7 +48,7 @@ button, input, select { font: inherit; color: inherit; }
 .btn--ghost { background: transparent; color: var(--color-link); }
 .btn--ghost:hover, .btn--ghost.is-hover { background: var(--color-hover); }
 .btn--danger { background: var(--color-negative-soft); color: var(--color-negative); }
-.btn--danger:hover, .btn--danger.is-hover { background: var(--color-negative); color: var(--color-on-accent); }
+.btn--danger:hover, .btn--danger.is-hover { background: var(--color-negative); color: var(--color-surface); }
 .btn:focus-visible, .btn.is-focus { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .btn:disabled, .btn.is-disabled { background: var(--color-surface-sunken); color: var(--color-text-disabled); cursor: default; }
 .btn--touch { height: var(--size-touch); min-width: var(--size-touch); padding: 0 20px; font-size: var(--text-md); }
