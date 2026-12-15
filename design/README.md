@@ -5,7 +5,7 @@ This folder holds the UI design of SmartFi (milestone M6). **The files here are 
 | Folder / file | Content |
 |---------------|---------|
 | `mockups/` | Static HTML/CSS mockups, one file per screen (`<screen-id>.html`, IDs from [`docs/ui-screens.md`](../docs/ui-screens.md)), plus `cover.html`, `foundations.html` and `components.html` |
-| `tokens.css` | The design tokens (colours light and dark, typography, spacing, radius). `shared/theme.css` for the apps is generated from it (M6-4). |
+| `tokens.css` | The design tokens (colours light and dark, typography, spacing, radius, shadows), named like the Tailwind v4 `@theme` variables. `shared/theme.css` for the apps is generated from it (M6-4). `tools/check_contrast.py` checks every text/background pair against WCAG AA; the CI runs it. |
 | `approved/` | Screenshots of the approved screens: `<screen-id>-<theme>-<width>.png`, e.g. `D-DASH-dark-1440.png` |
 | `explorations/` | Drafts that led to a decision, e.g. the two style variants of December 2026 (decision D23) |
 | `fonts/` | Inter (SIL Open Font License, `OFL-Inter.txt`) |
@@ -21,7 +21,7 @@ So the designs are made in this folder, pushed into Figma for review, and the ap
 
 ## Workflow
 
-1. Write or change the mockup in `mockups/`. Use only the tokens from `tokens.css`. `?theme=dark` switches to dark mode.
+1. Write or change the mockup in `mockups/`. Use only the tokens from `tokens.css` (include `../tokens.css` and `theme.js`). `?theme=dark` switches to dark mode.
 2. Serve the folder locally, e.g. `python3 -m http.server 4173 --directory design` (pushing doesn't work with `file://`).
 3. Push the page into Figma:
    - In a scratch copy of the page (not in the repo), add `<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>` to the `<head>`.

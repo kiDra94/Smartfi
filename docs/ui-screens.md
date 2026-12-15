@@ -46,5 +46,6 @@ File: [SmartFi](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye). Each pushe
 | Frame | Node | Source |
 |-------|------|--------|
 | Cover (screen inventory) | [9-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=9-2) (the first version 5-2 can be deleted) | `design/mockups/cover.html` |
+| Foundations (tokens), light / dark | [22-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=22-2), [23-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=23-2) | `design/mockups/foundations.html` |
 | Style variant A, light / dark | [1-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=1-2), [3-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=3-2) | `design/explorations/2026-12-style/` |
 | Style variant B (chosen), light / dark | [4-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=4-2), [2-2](https://www.figma.com/design/eaEVHCKWRFfaK1PirG9Eye?node-id=2-2) | `design/explorations/2026-12-style/` |

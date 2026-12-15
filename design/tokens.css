@@ -1,0 +1,156 @@
+/**
+ * @file    tokens.css
+ * @brief   SmartFi design tokens (style B, decision D23), light and dark
+ * @author  Drazen Plavsic
+ * @date    2026-12-15
+ *
+ * The single source of the design system. The names follow the Tailwind v4
+ * @theme namespaces (--color-*, --font-*, --text-*, --radius-*, --shadow-*,
+ * --spacing), so tools/export_theme.py can turn this file into
+ * shared/theme.css without renaming anything.
+ *
+ * Rules:
+ * - Colours are hex, or rgba() for overlays that only tint a surface.
+ * - :root holds the light values and everything that does not change with
+ *   the theme; [data-theme="dark"] overrides the colours and shadows.
+ * - tools/check_contrast.py checks every text/background pair (WCAG AA).
+ * - Charts use --color-chart-*; validated with the dataviz validator. In light
+ *   mode slots 2-6 are below 3:1 against the surface, so every chart needs a
+ *   legend and visible values or a table (relief rule).
+ */
+
+@font-face {
+    font-family: "Inter";
+    src: url("fonts/inter-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: light;
+
+    /* surfaces */
+    --color-bg: #fafafb;              /* window / page background */
+    --color-surface: #ffffff;         /* cards, dialogs, menus */
+    --color-surface-sunken: #f1f1f4;  /* inputs, table heads, segmented controls */
+    --color-sidebar: #ebebed;         /* navigation column */
+    --color-hover: rgba(0, 0, 6, 0.05);
+    --color-selected: rgba(0, 0, 6, 0.08);
+    --color-line: #e6e6ea;            /* dividers between rows */
+    --color-border: #8a8a94;          /* input and control borders (3:1) */
+
+    /* text */
+    --color-text: #1f1f23;
+    --color-text-muted: #5e5e66;
+    --color-text-disabled: #a6a6ad;   /* no contrast rule for disabled */
+
+    /* accent (primary actions, selection, links) */
+    --color-accent: #1c63c4;
+    --color-accent-hover: #1854a8;
+    --color-on-accent: #ffffff;
+    --color-accent-soft: #dcebfd;     /* selected nav item, info banner */
+    --color-link: #1a5db8;
+    --color-focus: #3584e4;           /* focus ring, 2px */
+
+    /* money and states (always with a sign, icon or text, never colour alone) */
+    --color-income: #1b7a42;          /* "+2.000,00 €" */
+    --color-expense: #1f1f23;         /* "−42,30 €" stays text coloured */
+    --color-transfer: #4a5a7a;
+    --color-negative: #c01c28;        /* negative balance, exceeded budget, errors */
+    --color-negative-soft: #fde8ea;
+    --color-warning: #8a5000;         /* card debt, "wird negativ" */
+    --color-warning-soft: #fdebc8;
+    --color-success: #1b7a42;         /* synchronised */
+    --color-estimated: #5e5e66;       /* estimated amounts: muted, italic, dashed underline */
+    --color-sync-pending: #1c63c4;    /* waiting for sync */
+    --color-sync-rejected: #c01c28;   /* rejected by the server */
+
+    /* charts (dataviz reference hues, validated on --color-surface) */
+    --color-chart-1: #257de0;         /* blue: income */
+    --color-chart-2: #f47230;         /* orange: expense */
+    --color-chart-3: #00b894;
+    --color-chart-4: #f2a600;
+    --color-chart-5: #ee7fac;
+    --color-chart-6: #008a17;
+    --color-chart-income: var(--color-chart-1);
+    --color-chart-expense: var(--color-chart-2);
+    --color-chart-grid: #e6e6ea;
+
+    /* typography */
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, "DejaVu Sans Mono", monospace;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --text-xs: 12px;     --text-xs--line-height: 16px;
+    --text-sm: 13px;     --text-sm--line-height: 18px;
+    --text-base: 14px;   --text-base--line-height: 20px;
+    --text-md: 15px;     --text-md--line-height: 22px;
+    --text-lg: 17px;     --text-lg--line-height: 24px;
+    --text-xl: 20px;     --text-xl--line-height: 28px;
+    --text-2xl: 26px;    --text-2xl--line-height: 32px;
+    --text-3xl: 32px;    --text-3xl--line-height: 38px;
+
+    /* spacing: multiples of 4px (Tailwind: p-4 = 16px) */
+    --spacing: 4px;
+
+    /* shape */
+    --radius-sm: 6px;    /* badges, small buttons, date tiles */
+    --radius-md: 9px;    /* buttons, inputs, nav items */
+    --radius-lg: 14px;   /* cards, dialogs */
+    --radius-full: 9999px;
+    --shadow-card: 0 0 0 1px rgba(0, 0, 6, 0.05), 0 2px 6px rgba(0, 0, 6, 0.06);
+    --shadow-popover: 0 0 0 1px rgba(0, 0, 6, 0.06), 0 8px 24px rgba(0, 0, 6, 0.14);
+
+    /* sizes */
+    --size-control: 36px;    /* buttons and inputs on the desktop */
+    --size-touch: 44px;      /* minimum touch target on the phone */
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-bg: #222226;
+    --color-surface: #2e2e32;
+    --color-surface-sunken: #27272b;
+    --color-sidebar: #2a2a2e;
+    --color-hover: rgba(255, 255, 255, 0.06);
+    --color-selected: rgba(255, 255, 255, 0.1);
+    --color-line: #3c3c42;
+    --color-border: #7c7c86;
+
+    --color-text: #ffffff;
+    --color-text-muted: #a8a8b0;
+    --color-text-disabled: #6b6b73;
+
+    --color-accent: #2f6fd0;
+    --color-accent-hover: #2862bb;
+    --color-on-accent: #ffffff;
+    --color-accent-soft: #233a5c;
+    --color-link: #99c1f1;
+    --color-focus: #78aeed;
+
+    --color-income: #57e389;
+    --color-expense: #ffffff;
+    --color-transfer: #a3b1cc;
+    --color-negative: #ff7b84;
+    --color-negative-soft: #4a2428;
+    --color-warning: #f8c55a;
+    --color-warning-soft: #4a3a14;
+    --color-success: #57e389;
+    --color-estimated: #a8a8b0;
+    --color-sync-pending: #99c1f1;
+    --color-sync-rejected: #ff7b84;
+
+    --color-chart-1: #338ced;
+    --color-chart-2: #e76624;
+    --color-chart-3: #00a888;
+    --color-chart-4: #d28e05;
+    --color-chart-5: #e24d8b;
+    --color-chart-6: #0aac23;
+    --color-chart-grid: #3c3c42;
+
+    --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-popover: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.45);
+}
