@@ -30,6 +30,8 @@ PAIRS = [
     ("link", ["accent-soft"], TEXT),
     ("on-accent", ["accent", "accent-hover"], TEXT),
     ("surface", ["negative"], TEXT),  # hovered danger button
+    ("surface", ["sync-rejected", "sync-pending"], TEXT),  # outbox badge on the phone tab bar
+    ("text-muted", ["accent-soft"], TEXT),  # muted text in a selected row
     ("negative", ["negative-soft"], TEXT),
     ("warning", ["warning-soft"], TEXT),
     ("text", ["negative-soft", "warning-soft"], TEXT),

@@ -14,10 +14,11 @@
   .brand .logo { width: 52px; height: 52px; border-radius: 14px; background: var(--color-accent); color: var(--color-on-accent); display: grid; place-items: center; font-size: 26px; font-weight: 800; }
   .brand h1 { font-size: 30px; line-height: 36px; font-weight: 800; letter-spacing: -0.02em; margin-top: 10px; }
   .brand p { color: var(--color-text-muted); }
-  .lang { text-align: center; color: var(--color-text-muted); font-size: var(--text-sm); min-height: 32px; display: flex; justify-content: center; align-items: center; gap: 8px; }
-  .lang b { color: var(--color-text); }
+  .lang { color: var(--color-text-muted); font-size: var(--text-sm); display: flex; justify-content: center; align-items: center; }
+  .lang > span { min-height: var(--size-touch); min-width: var(--size-touch); padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; }
+  .lang > span.is-on { color: var(--color-text); font-weight: 700; }
   .spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--color-on-accent) 40%, transparent); border-top-color: var(--color-on-accent); display: inline-block; }
-  .pw-toggle { color: var(--color-link); font-weight: 500; font-size: var(--text-sm); }
+  .pw-toggle { color: var(--color-link); font-weight: 500; font-size: var(--text-sm); align-self: stretch; display: inline-flex; align-items: center; padding: 0 4px; min-width: var(--size-touch); justify-content: center; }
 </style>
 </head>
 <body>
@@ -33,7 +34,7 @@
           <div class="p-field"><span class="label">Passwort</span><div class="input input--touch"><span class="ph grow">Passwort</span><span class="pw-toggle">Anzeigen</span></div></div>
           <div class="p-field"><span class="label">Name dieses Geräts<i class="tab">2</i></span><div class="input input--touch"><span class="grow">iPhone</span></div><span class="hint">So erscheint das Handy in der Geräteliste am Desktop.</span></div>
         </div>
-        <div class="actionbar is-inset"><span class="btn btn--primary btn--touch">Anmelden<i class="tab">3</i></span><span class="lang"><b>Deutsch</b> · English</span></div>
+        <div class="actionbar is-inset"><span class="btn btn--primary btn--touch">Anmelden<i class="tab">3</i></span><span class="lang"><span class="is-on">Deutsch</span>·<span>English</span></span></div>
       </div>
     </figure>
 
@@ -57,7 +58,7 @@
           <div class="p-field"><span class="label">Passwort</span><div class="input input--touch is-focus"><span class="ph grow">Passwort</span><span class="pw-toggle">Anzeigen</span></div></div>
           <div class="p-field"><span class="label">Name dieses Geräts</span><div class="input input--touch"><span class="grow">iPhone</span></div></div>
         </div>
-        <div class="actionbar is-inset"><span class="btn btn--primary btn--touch">Anmelden</span><span class="lang"><b>Deutsch</b> · English</span></div>
+        <div class="actionbar is-inset"><span class="btn btn--primary btn--touch">Anmelden</span><span class="lang"><span class="is-on">Deutsch</span>·<span>English</span></span></div>
       </div>
     </figure>
 
@@ -69,7 +70,7 @@
           <div class="p-field"><span class="label">Passwort</span><div class="input input--touch is-error"><span class="ph grow">Passwort</span><span class="pw-toggle">Anzeigen</span></div><span class="error-text">Bitte das Passwort eingeben.</span></div>
           <div class="p-field"><span class="label">Name dieses Geräts</span><div class="input input--touch is-error"><span class="ph grow">z. B. iPhone</span></div><span class="error-text">Bitte einen Gerätenamen eingeben.</span></div>
         </div>
-        <div class="actionbar is-inset"><span class="btn btn--primary btn--touch">Anmelden</span><span class="lang"><b>Deutsch</b> · English</span></div>
+        <div class="actionbar is-inset"><span class="btn btn--primary btn--touch">Anmelden</span><span class="lang"><span class="is-on">Deutsch</span>·<span>English</span></span></div>
       </div>
     </figure>
 
@@ -81,7 +82,7 @@
           <div class="p-field"><span class="label">Passwort</span><div class="input input--touch is-disabled"><span class="grow">••••••••••</span></div></div>
           <div class="p-field"><span class="label">Name dieses Geräts</span><div class="input input--touch is-disabled"><span class="grow">iPhone</span></div></div>
         </div>
-        <div class="actionbar is-inset"><span class="btn btn--primary btn--touch"><span class="spinner"></span>Wird angemeldet …</span><span class="lang"><b>Deutsch</b> · English</span></div>
+        <div class="actionbar is-inset"><span class="btn btn--primary btn--touch"><span class="spinner"></span>Wird angemeldet …</span><span class="lang"><span class="is-on">Deutsch</span>·<span>English</span></span></div>
       </div>
     </figure>
 
@@ -94,7 +95,7 @@
           <div class="p-field"><span class="label">Passwort</span><div class="input input--touch"><span class="grow">••••••••••</span><span class="pw-toggle">Anzeigen</span></div></div>
           <div class="p-field"><span class="label">Name dieses Geräts</span><div class="input input--touch"><span class="grow">iPhone</span></div></div>
         </div>
-        <div class="actionbar is-inset"><span class="btn btn--primary btn--touch">Erneut versuchen</span><span class="lang"><b>Deutsch</b> · English</span></div>
+        <div class="actionbar is-inset"><span class="btn btn--primary btn--touch">Erneut versuchen</span><span class="lang"><span class="is-on">Deutsch</span>·<span>English</span></span></div>
       </div>
     </figure>
 
@@ -107,7 +108,7 @@
           <div class="p-field"><span class="label">Passwort</span><div class="input input--touch"><span class="ph grow">Passwort</span><span class="pw-toggle">Anzeigen</span></div></div>
           <div class="p-field"><span class="label">Name dieses Geräts</span><div class="input input--touch"><span class="grow">iPhone</span></div></div>
         </div>
-        <div class="actionbar is-inset"><span class="btn btn--primary btn--touch">Anmelden</span><span class="lang"><b>Deutsch</b> · English</span></div>
+        <div class="actionbar is-inset"><span class="btn btn--primary btn--touch">Anmelden</span><span class="lang"><span class="is-on">Deutsch</span>·<span>English</span></span></div>
       </div>
     </figure>
 

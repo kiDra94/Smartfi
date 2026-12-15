@@ -10,7 +10,9 @@
 <link rel="stylesheet" href="webview.css">
 <title>D-ENTRIES – SmartFi</title>
 <style>
-  .g-entries { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; }
+  .g-entries { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 340px; grid-template-rows: minmax(0, 1fr); gap: 16px; align-items: start; }
+  .list-col { align-self: stretch; min-height: 0; display: flex; flex-direction: column; background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); overflow: hidden; }
+  .list-col .entries { flex: 1; min-height: 0; overflow: auto; border-radius: 0; box-shadow: none; overscroll-behavior: contain; }
   .day { padding: 8px 16px; font-size: var(--text-xs); font-weight: 600; color: var(--color-text-muted); background: var(--color-surface-sunken); border-top: 1px solid var(--color-line); }
   .day:first-child { border-top: 0; }
   .entries .entry { grid-template-columns: 56px 1fr auto 110px; }
@@ -34,7 +36,7 @@
   <div class="filters" data-state="default reverse">
     <div class="input" style="width:220px"><span class="muted">⌕</span><span class="grow ph">Suchen …</span></div>
     <div class="input" style="width:170px"><span class="grow">Alle Konten</span><span class="chev">▼</span></div>
-    <div class="input" style="width:170px"><span class="grow">Dezember 2026</span><span class="chev">▼</span></div>
+    <div class="input" style="width:170px"><span class="grow">Alle Zeiträume</span><span class="chev">▼</span></div>
     <span class="seg wide-only"><span class="is-on">Alle</span><span>Ausgaben</span><span>Einnahmen</span><span>Umbuchungen</span></span>
     <span class="small muted" style="display:flex;gap:8px;align-items:center"><span class="check is-on">✓</span>Stornierte zeigen</span>
   </div>
@@ -48,7 +50,8 @@
   </div>
 
   <div class="g-entries" data-state="default reverse reconcile">
-    <div class="entries" data-state="default reverse">
+    <div class="list-col" data-state="default reverse">
+    <div class="entries">
       <div class="day">Dienstag, 22. Dezember</div>
       <div class="entry is-selected"><span class="no">#0142</span><div><div class="t">Billa</div><div class="s">Lebensmittel ← Girokonto</div></div><span class="tags"><span class="row-acts narrow-only"><span class="btn btn--danger">Stornieren</span><span class="btn">Korrigieren</span></span></span><span class="amount amount--expense">−42,30 €</span></div>
       <div class="entry entry--pending"><span class="no"></span><div><div class="t">Tankstelle</div><div class="s">Auto ← Visa</div></div><span class="tags"><span class="badge badge--pending">↻ wartet</span></span><span class="amount amount--expense">−61,20 €</span></div>
@@ -63,6 +66,8 @@
       <div class="entry"><span class="no">#0137</span><div><div class="t">Umbuchung aufs Sparkonto</div><div class="s">Sparkonto ← Girokonto</div></div><span class="tags"></span><span class="amount amount--transfer">⇄ 300,00 €</span></div>
       <div class="day">Dienstag, 15. Dezember</div>
       <div class="entry"><span class="no">#0136</span><div><div class="t">Pizzeria Da Mario</div><div class="s">Restaurant ← Visa</div></div><span class="tags"></span><span class="amount amount--expense">−38,50 €</span></div>
+    </div>
+      <div class="pager"><span class="info">1–50 von 143</span><span class="pg is-disabled">‹</span><span class="pg is-on">1</span><span class="pg">2</span><span class="pg">3</span><span class="pg">›</span><div class="input size"><span class="grow">50 pro Seite</span><span class="chev">▼</span></div></div>
     </div>
 
     <div class="entries entries--check" data-state="reconcile" style="grid-column: 1 / -1">

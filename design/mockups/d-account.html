@@ -35,7 +35,7 @@
           </div>
           <div class="sect">Anfangsbestand</div>
           <div class="two">
-            <div class="field"><span class="label">Kontostand<i class="tab">6</i></span><div class="input input--amount"><span class="grow">1.240,00</span><span class="suffix">€</span></div></div>
+            <div class="field"><span class="label">Saldo<i class="tab">6</i></span><div class="input input--amount"><span class="grow">1.240,00</span><span class="suffix">€</span></div></div>
             <div class="field"><span class="label">Stand am<i class="tab">7</i></span><div class="input"><span class="grow">01.12.2026</span><span class="chev">▦</span></div></div>
           </div>
           <span class="hint" style="margin-top:-8px">Wird als Buchung gegen „Anfangsbestand“ angelegt.</span>
@@ -59,12 +59,12 @@
             <div class="field"><span class="label">Abbuchungstag</span><div class="input"><span class="grow">am 28.</span><span class="suffix">des Monats</span></div><span class="hint">Liegt er vor dem Stichtag, ist es der Folgemonat.</span></div>
           </div>
           <div class="two">
-            <div class="field"><span class="label">Abgebucht von</span><div class="input"><span class="acc-ic">G</span><span class="grow">Girokonto</span><span class="chev">▼</span></div></div>
+            <div class="field"><span class="label">Abrechnungskonto</span><div class="input"><span class="acc-ic">G</span><span class="grow">Girokonto</span><span class="chev">▼</span></div><span class="hint">Von diesem Konto wird die Abrechnung abgebucht.</span></div>
             <div class="field"><span class="label">Limit</span><div class="input input--amount"><span class="grow">3.000,00</span><span class="suffix">€</span></div></div>
           </div>
           <div class="sect">Anfangsbestand</div>
           <div class="two">
-            <div class="field"><span class="label">Offener Betrag</span><div class="input input--amount"><span class="grow">200,00</span><span class="suffix">€</span></div><span class="hint">Was du jetzt auf der Karte schuldest.</span></div>
+            <div class="field"><span class="label">Kartenschuld</span><div class="input input--amount"><span class="grow">200,00</span><span class="suffix">€</span></div><span class="hint">Was du jetzt auf der Karte schuldest.</span></div>
             <div class="field"><span class="label">Stand am</span><div class="input"><span class="grow">01.12.2026</span><span class="chev">▦</span></div></div>
           </div>
         </div>
@@ -86,7 +86,7 @@
             <div class="field"><span class="label">Abbuchungstag</span><div class="input"><span class="grow">am 28.</span><span class="suffix">des Monats</span></div></div>
           </div>
           <div class="two">
-            <div class="field"><span class="label">Abgebucht von</span><div class="input is-error"><span class="grow ph">Konto wählen …</span><span class="chev">▼</span></div><span class="error-text">Bitte das Konto wählen, von dem abgebucht wird.</span></div>
+            <div class="field"><span class="label">Abrechnungskonto</span><div class="input is-error"><span class="grow ph">Konto wählen …</span><span class="chev">▼</span></div><span class="error-text">Bitte ein Abrechnungskonto wählen.</span></div>
             <div class="field"><span class="label">Limit</span><div class="input input--amount is-error"><span class="grow">0,00</span><span class="suffix">€</span></div><span class="error-text">Das Limit muss größer als 0 sein.</span></div>
           </div>
         </div>
@@ -128,8 +128,8 @@
       <li><i class="tab">3</i>Unterart – zeigt nur passende: Vermögen → Bankkonto, Bargeld, Sparkonto, Forderung, Steuer, Allgemein</li>
       <li><i class="tab">4</i>Liegt unter – nur Konten derselben Kontenart</li>
       <li><i class="tab">5</i>Nummer</li>
-      <li><i class="tab">6</i>Kontostand · <i class="tab">7</i> Stand am (heute)</li>
-      <li><i class="tab">8–11</i>Nur bei Kreditkarte: Stichtag, Abbuchungstag, Abgebucht von, Limit</li>
+      <li><i class="tab">6</i>Saldo · <i class="tab">7</i> Stand am (heute)</li>
+      <li><i class="tab">8–11</i>Nur bei Kreditkarte: Stichtag, Abbuchungstag, Abrechnungskonto, Limit</li>
       <li><i class="tab">8</i>Favorit (bei Kreditkarte <i class="tab">12</i>)</li>
       <li><i class="tab">9</i>Anlegen / Speichern</li>
     </ol></section>
@@ -145,13 +145,13 @@
       <li>Das übergeordnete Konto muss dieselbe Kontenart haben.<code>invalid_parent_account</code></li>
       <li>Ein Konto kann nicht unter sich selbst liegen.<code>account_cannot_be_its_own_parent</code></li>
       <li>Der Tag muss zwischen 1 und 31 liegen.<code>invalid_day_of_month</code></li>
-      <li>Bitte das Konto wählen, von dem abgebucht wird.<code>invalid_credit_card_terms</code></li>
+      <li>Bitte ein Abrechnungskonto wählen.<code>invalid_credit_card_terms</code></li>
       <li>Das Limit muss größer als 0 sein.<code>invalid_credit_card_terms</code></li>
       <li>Jemand hat das Konto inzwischen geändert. Lade es neu und versuche es noch einmal.<code>conflict</code></li>
     </ul></section>
     <section><h2>Verhalten</h2><ul>
       <li>Die Kreditkarten-Felder erscheinen nur bei Unterart „Kreditkarte“.</li>
-      <li>„Abgebucht von“ zeigt nur Vermögenskonten.</li>
+      <li>„Abrechnungskonto“ zeigt nur Vermögenskonten.</li>
       <li>Konten werden nie gelöscht, nur archiviert.</li>
     </ul></section>
   </aside>

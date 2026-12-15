@@ -17,7 +17,7 @@
     const main = document.querySelector("main.content");
     const nav = body.dataset.nav;
     const sync = { ok: '<span class="sync"><span class="dot"></span>Synchronisiert · 18:42</span>',
-                   pending: '<span class="sync sync--pending"><span class="dot"></span>2 warten auf Sync</span>',
+                   pending: '<span class="sync sync--pending"><span class="dot"></span>1 wartet auf Sync</span>',
                    rejected: '<span class="sync sync--rejected is-link"><span class="dot"></span>1 abgelehnt</span>' }[body.dataset.sync || "ok"];
     const item = (id, icon, label) => `<div class="nav-item${id === nav ? " is-on" : ""}"><span class="ni">${icon}</span><span class="nl">${label}</span></div>`;
     const app = document.createElement("div");
@@ -37,7 +37,8 @@
       <div class="wv"><nav class="nav">
         ${item("dash", "◉", "Übersicht")}${item("entries", "≡", "Buchungen")}${item("accounts", "▤", "Konten")}${item("reports", "▥", "Berichte")}
         <div class="nav-foot">Buch „Privat“<br>gesperrt bis 30.11.2026</div>
-      </nav></div>`;
+      </nav></div>
+      <div class="statusbar"><span class="app-name">SmartFi</span><span class="now">Dienstag, 22.12.2026 · 18:45</span></div>`;
     app.querySelector(".wv").appendChild(main);
     const menu = document.getElementById("book-menu");
     if (menu) { app.querySelector(".toolbar").appendChild(menu); }

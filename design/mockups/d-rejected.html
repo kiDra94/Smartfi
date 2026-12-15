@@ -30,7 +30,7 @@
           <p class="muted small">Der Server hat diese Buchungen beim Synchronisieren nicht übernommen. Sie sind <b style="color:var(--color-text)">nicht</b> im Buch. Buche sie neu oder verwirf sie.</p>
           <div class="box">
             <div class="bx-row rj"><div class="bl"><b>Apotheke · <span class="amount">−12,80 €</span></b><span>15.11.2026 · Gesundheit ← Girokonto · erfasst am Laptop, 16.12. 09:12</span></div><span class="acts"><span class="btn btn--primary">Neu buchen …<i class="tab">1</i></span><span class="btn">Verwerfen<i class="tab">2</i></span></span>
-              <div class="why"><span>✕ Bis 30.11.2026 ist das Buch gesperrt.</span></div></div>
+              <div class="why"><span>✕ Bis 30.11.2026 ist das Buch gesperrt. Wähle ein späteres Datum.</span></div></div>
             <div class="bx-row rj"><div class="bl"><b>Tankstelle · <span class="amount">−61,20 €</span></b><span>20.12.2026 · Auto ← Visa alt · erfasst am iPhone, 20.12. 17:03</span></div><span class="acts"><span class="btn btn--primary">Neu buchen …</span><span class="btn">Verwerfen</span></span>
               <div class="why"><span>✕ Das Konto „Visa alt“ ist archiviert und bekommt keine Buchungen mehr.</span></div></div>
             <div class="bx-row rj"><div class="bl"><b>Storno: Spar · <span class="amount">+18,90 €</span></b><span>19.12.2026 · storniert #0138 · erfasst am iPhone, 19.12. 08:40</span></div><span class="acts"><span class="btn">Verwerfen</span></span>
@@ -86,11 +86,11 @@
       <li>Schließen <span class="kbd">Esc</span></li>
     </ul></section>
     <section><h2>Gründe (vom Server)</h2><ul class="msgs">
-      <li>Bis 30.11.2026 ist das Buch gesperrt.<code>period_locked</code></li>
+      <li>Bis 30.11.2026 ist das Buch gesperrt. Wähle ein späteres Datum.<code>period_locked</code></li>
       <li>Das Konto „Visa alt“ ist archiviert und bekommt keine Buchungen mehr.<code>account_archived</code></li>
       <li>Diese Buchung wurde schon auf einem anderen Gerät storniert.<code>already_reversed · nur Verwerfen</code></li>
-      <li>Ein Konto dieser Buchung gibt es nicht mehr.<code>unknown_account</code></li>
-      <li>Der Server konnte die Buchung nicht prüfen.<code>internal_error · andere Codes</code></li>
+      <li>Ein Konto dieser Buchung gibt es nicht mehr. Wähle ein anderes Konto.<code>unknown_account</code></li>
+      <li>Der Server konnte die Buchung nicht prüfen. Versuche es später noch einmal.<code>internal_error · andere Codes</code></li>
     </ul></section>
     <section><h2>Verhalten</h2><ul>
       <li>„Neu buchen“ öffnet D-ENTRY mit den alten Werten; bei „gesperrt“ ist das Datum auf den ersten offenen Tag gesetzt.</li>

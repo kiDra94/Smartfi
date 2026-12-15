@@ -102,7 +102,7 @@ button, input, select { font: inherit; color: inherit; }
 .seg { display: inline-flex; background: var(--color-surface-sunken); border-radius: var(--radius-md); padding: 3px; gap: 2px; }
 .seg > span { padding: 5px 12px; border-radius: var(--radius-sm); color: var(--color-text-muted); font-weight: var(--font-weight-medium); white-space: nowrap; }
 .seg > span.is-on { background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-card); font-weight: var(--font-weight-semibold); }
-.seg--touch > span { padding: 10px 14px; font-size: var(--text-md); flex: 1; text-align: center; }
+.seg--touch > span { padding: 11px 14px; font-size: var(--text-md); flex: 1; text-align: center; }
 .tabs { display: flex; gap: 22px; border-bottom: 1px solid var(--color-line); }
 .tabs > span { padding: 0 0 10px; color: var(--color-text-muted); font-weight: var(--font-weight-medium); }
 .tabs > span.is-on { color: var(--color-text); font-weight: var(--font-weight-semibold); box-shadow: inset 0 -2px 0 var(--color-accent); }
@@ -119,6 +119,15 @@ button, input, select { font: inherit; color: inherit; }
 .card { background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 18px 20px; }
 .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
 .card-title { font-size: var(--text-md); line-height: var(--text-md--line-height); font-weight: var(--font-weight-semibold); }
+/* Keyboard focus: every control gets the ring of the buttons (WCAG 2.4.7). */
+.seg > span:focus-visible, .seg > span.is-focus, .tabs > span:focus-visible, .tabs > span.is-focus,
+.check:focus-visible, .check.is-focus, .switch:focus-visible, .switch.is-focus,
+.link:focus-visible, .link.is-focus, .menu .item:focus-visible, .menu .item.is-focus,
+.nav-item:focus-visible, .nav-item.is-focus, .entry:focus-visible, .entry.is-focus,
+.pager .pg:focus-visible, .pager .pg.is-focus {
+    outline: 2px solid var(--color-focus); outline-offset: 2px;
+}
+.entry:focus-visible, .entry.is-focus { outline-offset: -2px; }
 .link { color: var(--color-link); font-size: var(--text-sm); font-weight: var(--font-weight-medium); text-decoration: none; }
 
 /* KPI cards: available, card debt, balance */
@@ -164,6 +173,17 @@ button, input, select { font: inherit; color: inherit; }
 .entry .s { font-size: var(--text-sm); line-height: var(--text-sm--line-height); color: var(--color-text-muted); }
 .entry .amount { text-align: right; }
 .entry .tags { display: flex; gap: 6px; justify-content: flex-end; min-width: 110px; }
+
+/* Pager under a long list (ListEntries: limit, offset, total). Desktop only; the phone loads more at the end. */
+.pager { display: flex; align-items: center; gap: 4px; padding: 8px 12px 8px 16px; border-top: 1px solid var(--color-line); background: var(--color-surface); font-size: var(--text-sm); }
+.pager .info { margin-right: auto; padding-right: 12px; color: var(--color-text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pager .pg { min-width: 32px; height: 32px; padding: 0 6px; display: inline-grid; place-items: center; border-radius: var(--radius-md); color: var(--color-text); font-variant-numeric: tabular-nums; }
+.pager .pg.is-on { background: var(--color-accent-soft); color: var(--color-link); font-weight: var(--font-weight-semibold); }
+.pager .pg.is-disabled { color: var(--color-text-disabled); }
+.pager .gap { min-width: 20px; text-align: center; color: var(--color-text-muted); }
+.pager .size { flex: none; width: 136px; height: 32px; margin-left: 10px; }
+.more { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 4px 0; text-align: center; }
+.more .small { color: var(--color-text-muted); }
 .entry.is-selected { background: var(--color-accent-soft); }
 .entry--reversed .t, .entry--reversed .s { color: var(--color-text-muted); }
 .entry--reversal { background: color-mix(in srgb, var(--color-surface-sunken) 50%, var(--color-surface)); }
@@ -184,7 +204,7 @@ table.table { width: 100%; border-collapse: collapse; }
 
 /* ---------- empty state ---------- */
 .empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 40px 24px; }
-.empty .ill { width: 64px; height: 64px; border-radius: var(--radius-full); background: var(--color-accent-soft); color: var(--color-accent); display: grid; place-items: center; font-size: 28px; margin-bottom: 4px; }
+.empty .ill { width: 64px; height: 64px; border-radius: var(--radius-full); background: var(--color-accent-soft); color: var(--color-link); display: grid; place-items: center; font-size: 28px; margin-bottom: 4px; }
 .empty .et { font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-weight-semibold); }
 .empty .ed { color: var(--color-text-muted); max-width: 340px; }
 .empty .btn { margin-top: 6px; }
