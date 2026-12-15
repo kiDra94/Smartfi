@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="native.css">
+<link rel="stylesheet" href="phone.css">
+<title>P-LOGIN – SmartFi</title>
+<style>
+  .brand { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 28px 4px 10px; }
+  .brand .logo { width: 52px; height: 52px; border-radius: 14px; background: var(--color-accent); color: var(--color-on-accent); display: grid; place-items: center; font-size: 26px; font-weight: 800; }
+  .brand h1 { font-size: 30px; line-height: 36px; font-weight: 800; letter-spacing: -0.02em; margin-top: 10px; }
+  .brand p { color: var(--color-text-muted); }
+  .lang { text-align: center; color: var(--color-text-muted); font-size: var(--text-sm); min-height: 32px; display: flex; justify-content: center; align-items: center; gap: 8px; }
+  .lang b { color: var(--color-text); }
+  .spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--color-on-accent) 40%, transparent); border-top-color: var(--color-on-accent); display: inline-block; }
+  .pw-toggle { color: var(--color-link); font-weight: 500; font-size: var(--text-sm); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="pghead"><span class="sid">P-LOGIN</span><h1>Anmeldung</h1><p>PWA · 390 × 844 · beim ersten Start und nach dem Abmelden · M8-3</p></header>
+
+  <div class="states">
+    <figure class="state"><figcaption><span class="n">1</span>Leer</figcaption>
+      <div class="phone" id="login1">
+        <div class="scroll">
+          <div class="brand"><span class="logo">S</span><h1>Anmelden</h1><p>bei smartfi.local<i class="tab">1</i></p></div>
+          <div class="p-field"><span class="label">E-Mail</span><div class="input input--touch"><span class="ph grow">name@beispiel.at</span></div></div>
+          <div class="p-field"><span class="label">Passwort</span><div class="input input--touch"><span class="ph grow">Passwort</span><span class="pw-toggle">Anzeigen</span></div></div>
+          <div class="p-field"><span class="label">Name dieses Geräts<i class="tab">2</i></span><div class="input input--touch"><span class="grow">iPhone</span></div><span class="hint">So erscheint das Handy in der Geräteliste am Desktop.</span></div>
+        </div>
+        <div class="actionbar is-inset"><span class="btn btn--primary btn--touch">Anmelden<i class="tab">3</i></span><span class="lang"><b>Deutsch</b> · English</span></div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">2</span>E-Mail tippen</figcaption>
+      <div class="phone" data-kb="email" data-ann="kb">
+        <div class="scroll fade">
+          <div class="brand" style="padding-top:8px"><h1 style="margin-top:0">Anmelden</h1><p>bei smartfi.local</p></div>
+          <div class="p-field"><span class="label">E-Mail</span><div class="input input--touch is-focus"><span class="grow">anna@beispiel<span class="caret"></span></span></div></div>
+          <div class="p-field"><span class="label">Passwort</span><div class="input input--touch"><span class="ph grow">Passwort</span><span class="pw-toggle">Anzeigen</span></div></div>
+        </div>
+        <div class="actionbar"><span class="btn btn--primary btn--touch">Anmelden</span></div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">3</span>Falsches Passwort</figcaption>
+      <div class="phone">
+        <div class="scroll">
+          <div class="brand"><span class="logo">S</span><h1>Anmelden</h1><p>bei smartfi.local</p></div>
+          <div class="banner banner--negative"><span class="bi">✕</span><span class="bt">E-Mail oder Passwort ist falsch. Groß- und Kleinschreibung beachten.</span></div>
+          <div class="p-field"><span class="label">E-Mail</span><div class="input input--touch"><span class="grow">anna@beispiel.at</span></div></div>
+          <div class="p-field"><span class="label">Passwort</span><div class="input input--touch is-focus"><span class="ph grow">Passwort</span><span class="pw-toggle">Anzeigen</span></div></div>
+          <div class="p-field"><span class="label">Name dieses Geräts</span><div class="input input--touch"><span class="grow">iPhone</span></div></div>
+        </div>
+        <div class="actionbar is-inset"><span class="btn btn--primary btn--touch">Anmelden</span><span class="lang"><b>Deutsch</b> · English</span></div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">4</span>Eingaben fehlen</figcaption>
+      <div class="phone">
+        <div class="scroll">
+          <div class="brand"><span class="logo">S</span><h1>Anmelden</h1><p>bei smartfi.local</p></div>
+          <div class="p-field"><span class="label">E-Mail</span><div class="input input--touch is-error"><span class="grow">anna@beispiel</span></div><span class="error-text">Das ist keine gültige E-Mail-Adresse.</span></div>
+          <div class="p-field"><span class="label">Passwort</span><div class="input input--touch is-error"><span class="ph grow">Passwort</span><span class="pw-toggle">Anzeigen</span></div><span class="error-text">Bitte das Passwort eingeben.</span></div>
+          <div class="p-field"><span class="label">Name dieses Geräts</span><div class="input input--touch is-error"><span class="ph grow">z. B. iPhone</span></div><span class="error-text">Bitte einen Gerätenamen eingeben.</span></div>
+        </div>
+        <div class="actionbar is-inset"><span class="btn btn--primary btn--touch">Anmelden</span><span class="lang"><b>Deutsch</b> · English</span></div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">5</span>Wird angemeldet</figcaption>
+      <div class="phone">
+        <div class="scroll">
+          <div class="brand"><span class="logo">S</span><h1>Anmelden</h1><p>bei smartfi.local</p></div>
+          <div class="p-field"><span class="label">E-Mail</span><div class="input input--touch is-disabled"><span class="grow">anna@beispiel.at</span></div></div>
+          <div class="p-field"><span class="label">Passwort</span><div class="input input--touch is-disabled"><span class="grow">••••••••••</span></div></div>
+          <div class="p-field"><span class="label">Name dieses Geräts</span><div class="input input--touch is-disabled"><span class="grow">iPhone</span></div></div>
+        </div>
+        <div class="actionbar is-inset"><span class="btn btn--primary btn--touch"><span class="spinner"></span>Wird angemeldet …</span><span class="lang"><b>Deutsch</b> · English</span></div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">6</span>Server nicht erreichbar</figcaption>
+      <div class="phone" data-net="off">
+        <div class="scroll">
+          <div class="brand"><span class="logo">S</span><h1>Anmelden</h1><p>bei smartfi.local</p></div>
+          <div class="banner banner--negative"><span class="bi">✕</span><span class="bt">Server nicht erreichbar. Prüfe, ob das Handy im selben Netz wie der Server ist.</span></div>
+          <div class="p-field"><span class="label">E-Mail</span><div class="input input--touch"><span class="grow">anna@beispiel.at</span></div></div>
+          <div class="p-field"><span class="label">Passwort</span><div class="input input--touch"><span class="grow">••••••••••</span><span class="pw-toggle">Anzeigen</span></div></div>
+          <div class="p-field"><span class="label">Name dieses Geräts</span><div class="input input--touch"><span class="grow">iPhone</span></div></div>
+        </div>
+        <div class="actionbar is-inset"><span class="btn btn--primary btn--touch">Erneut versuchen</span><span class="lang"><b>Deutsch</b> · English</span></div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">7</span>Gerät wurde abgemeldet</figcaption>
+      <div class="phone">
+        <div class="scroll">
+          <div class="brand"><span class="logo">S</span><h1>Anmelden</h1><p>bei smartfi.local</p></div>
+          <div class="banner banner--info"><span class="bi">i</span><span class="bt">Dieses Gerät wurde abgemeldet. Bitte melde dich neu an.<i class="tab">4</i></span></div>
+          <div class="p-field"><span class="label">E-Mail</span><div class="input input--touch"><span class="grow">anna@beispiel.at</span></div></div>
+          <div class="p-field"><span class="label">Passwort</span><div class="input input--touch"><span class="ph grow">Passwort</span><span class="pw-toggle">Anzeigen</span></div></div>
+          <div class="p-field"><span class="label">Name dieses Geräts</span><div class="input input--touch"><span class="grow">iPhone</span></div></div>
+        </div>
+        <div class="actionbar is-inset"><span class="btn btn--primary btn--touch">Anmelden</span><span class="lang"><b>Deutsch</b> · English</span></div>
+      </div>
+    </figure>
+
+    <figure class="state"><figcaption><span class="n">8</span>Daumenzone und Safe Areas</figcaption>
+      <div class="phone" data-copy="login1" data-ann="thumb safe"></div>
+    </figure>
+  </div>
+
+  <aside class="notes">
+    <section><h2>Verhalten</h2><ol>
+      <li><i class="tab">1</i><span>Keine Serveradresse: es ist der Server, von dem die PWA geladen wurde. Sein Name steht nur zur Info unter dem Titel.</span></li>
+      <li><i class="tab">2</i><span>Beim Anmelden wird das Gerät mit diesem Namen angelegt; vorbelegt mit „iPhone“ bzw. „Android“.</span></li>
+      <li><i class="tab">3</i><span>„Anmelden“ prüft zuerst die Felder, dann den Server. Danach geht es zur Übersicht und der erste Sync startet.</span></li>
+      <li><i class="tab">4</i><span>Wurde das Gerät am Desktop abgemeldet, endet der nächste Sync hier. E-Mail und Gerätename bleiben vorbelegt.</span></li>
+    </ol></section>
+    <section><h2>Tastatur, Daumen, Safe Areas</h2><ul>
+      <li>E-Mail: <code>type="email"</code>, <code>autocapitalize="none"</code>, <code>autocorrect="off"</code>, <code>autocomplete="username"</code>, <code>enterkeyhint="next"</code>.</li>
+      <li>Passwort: <code>autocomplete="current-password"</code>, <code>enterkeyhint="go"</code> meldet an. „Anzeigen“ schaltet die Sichtbarkeit um.</li>
+      <li>„Anmelden“ sitzt unten: über der Tastatur (2) bzw. über dem Home-Indikator. Der Inhalt scrollt, wenn die Tastatur offen ist.</li>
+      <li>Alle Eingaben 16 px, kein Zoom beim Fokus.</li>
+    </ul></section>
+    <section><h2>Meldungen</h2><ul class="msgs">
+      <li>Bitte die E-Mail-Adresse eingeben.<code>leer</code></li>
+      <li>Das ist keine gültige E-Mail-Adresse.<code>invalid_email</code></li>
+      <li>Bitte das Passwort eingeben.<code>leer</code></li>
+      <li>Bitte einen Gerätenamen eingeben.<code>invalid_device_name</code></li>
+      <li>E-Mail oder Passwort ist falsch. Groß- und Kleinschreibung beachten.<code>invalid_credentials · Passwort wird geleert</code></li>
+      <li>Server nicht erreichbar. Prüfe, ob das Handy im selben Netz wie der Server ist.<code>keine Verbindung / Timeout 10 s</code></li>
+      <li class="i">Dieses Gerät wurde abgemeldet. Bitte melde dich neu an.<code>forbidden / 401 beim Sync</code></li>
+    </ul></section>
+  </aside>
+</div>
+<script src="phone.js"></script>
+</body>
+</html>
