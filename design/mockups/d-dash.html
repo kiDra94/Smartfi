@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="theme.js"></script>
+<script src="shell.js"></script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="webview.css">
+<title>D-DASH – SmartFi</title>
+</head>
+<body data-nav="dash" data-sync="pending">
+<main class="content">
+  <div class="page-head">
+    <h1>Übersicht</h1>
+    <span class="muted small wide-only" data-state="default negative bookmenu">Verfügbar bis</span>
+    <span class="seg" data-state="default negative bookmenu"><span>Monatsende</span><span class="is-on">Abbuchung 28.12.</span><span>30 Tage</span><span>Datum …</span></span>
+  </div>
+
+  <div class="banner banner--warning" data-state="default negative bookmenu"><span class="bi">⚠</span><div class="bt"><b>Dauerauftrag „Handy“ am 05.12. nicht gebucht</b><span class="small muted">Das Konto „Visa alt“ ist archiviert. Ändere den Dauerauftrag und buche die 15,00 € selbst.</span></div><span class="btn btn--ghost">Dauerauftrag öffnen</span><span class="bx">✕</span></div>
+
+  <div class="grid g4" data-state="default bookmenu">
+    <div class="card"><div class="kpi-label">Verfügbar gesamt</div><div class="kpi-value">3.362,90 €</div><div class="kpi-note">bis Mo, 28.12. · nach 3 Zahlungen</div></div>
+    <div class="card kpi--debt"><div class="kpi-label">Kartenschuld</div><div class="kpi-value">403,70 €</div><div class="kpi-note">Visa · 342,50 € werden am 28.12. abgebucht</div><div class="meter"><i style="width:13%"></i></div></div>
+    <div class="card wide-only"><div class="kpi-label">Einnahmen Dezember</div><div class="kpi-value amount--income">+2.100,00 €</div><div class="kpi-note">Gehalt, Sonstiges</div></div>
+    <div class="card wide-only"><div class="kpi-label">Ausgaben Dezember</div><div class="kpi-value">−1.734,50 €</div><div class="kpi-note">142 € weniger als im November</div></div>
+  </div>
+  <div class="grid g4" data-state="negative">
+    <div class="card kpi--negative"><div class="kpi-label">Verfügbar gesamt</div><div class="kpi-value amount--negative">−137,10 €</div><div class="kpi-note"><span class="badge badge--negative">Zu wenig Geld am 28.12.</span></div></div>
+    <div class="card kpi--debt"><div class="kpi-label">Kartenschuld</div><div class="kpi-value">403,70 €</div><div class="kpi-note">Visa · 342,50 € werden am 28.12. abgebucht</div><div class="meter"><i style="width:13%"></i></div></div>
+    <div class="card wide-only"><div class="kpi-label">Einnahmen Dezember</div><div class="kpi-value amount--income">+2.100,00 €</div><div class="kpi-note">Gehalt, Sonstiges</div></div>
+    <div class="card wide-only"><div class="kpi-label">Ausgaben Dezember</div><div class="kpi-value">−5.234,50 €</div><div class="kpi-note">inkl. Möbel 3.500,00 €</div></div>
+  </div>
+
+  <div class="grid g-main" data-state="default negative bookmenu">
+    <div class="card">
+      <div class="card-head"><span class="card-title">Verfügbar je Konto</span><span class="link">Alle Konten</span></div>
+      <table class="table">
+        <tr><th>Konto</th><th class="r">Saldo heute</th><th class="r">Geplant bis 28.12.</th><th class="r">Verfügbar 28.12.</th></tr>
+        <tr data-state="default bookmenu"><td><span class="acc-cell"><span class="acc-ic">G</span>Girokonto</span></td><td class="r num">3.892,00 €</td><td class="r num">−614,50 €</td><td class="r amount">3.277,50 €</td></tr>
+        <tr data-state="negative" class="is-negative"><td><span class="acc-cell"><span class="acc-ic">G</span>Girokonto <span class="badge badge--negative">⚠ wird negativ</span></span></td><td class="r num">392,00 €</td><td class="r num">−614,50 €</td><td class="r amount amount--negative">−222,50 €</td></tr>
+        <tr><td><span class="acc-cell"><span class="acc-ic">B</span>Bargeld</span></td><td class="r num">85,40 €</td><td class="r num muted">—</td><td class="r amount">85,40 €</td></tr>
+        <tr><td colspan="3" class="muted small">Sparkonto und Kreditkarte zählen nicht zu „Verfügbar“.</td><td></td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-title">Kommende Zahlungen</span><span class="muted small">bis 28.12.</span></div>
+      <div class="up"><span class="date-tile">Do<b>24</b></span><div><div class="t">Kfz-Versicherung <span class="badge">einmalig</span></div><div class="s">Girokonto</div></div><span class="amount">−180,00 €</span></div>
+      <div class="up"><span class="date-tile">Mo<b>28</b></span><div><div class="t">Visa-Abrechnung</div><div class="s">Girokonto · Stichtag 20.12.</div></div><span class="amount">−342,50 €</span></div>
+      <div class="up"><span class="date-tile">Mo<b>28</b></span><div><div class="t">Internet</div><div class="s">Girokonto · Dauerauftrag</div></div><span class="amount">−92,00 €</span></div>
+    </div>
+  </div>
+
+  <div class="grid g-main" data-state="default negative bookmenu">
+    <div class="card">
+      <div class="card-head"><span class="card-title">Einnahmen und Ausgaben</span><span class="legend"><span><i style="background:var(--color-chart-income)"></i>Einnahmen</span><span><i style="background:var(--color-chart-expense)"></i>Ausgaben</span></span></div>
+      <div class="bars" style="height:120px">
+        <div class="col"><i class="in" style="height:78%"></i><i class="out" style="height:61%"></i></div>
+        <div class="col"><i class="in" style="height:78%"></i><i class="out" style="height:70%"></i></div>
+        <div class="col"><i class="in" style="height:80%"></i><i class="out" style="height:52%"></i></div>
+        <div class="col"><i class="in" style="height:78%"></i><i class="out" style="height:66%"></i></div>
+        <div class="col"><i class="in" style="height:79%"></i><i class="out" style="height:58%"></i></div>
+        <div class="col"><i class="in" style="height:84%"></i><i class="out" style="height:69%"></i></div>
+      </div>
+      <div class="bar-labels"><span>Jul</span><span>Aug</span><span>Sep</span><span>Okt</span><span>Nov</span><span class="is-now">Dez</span></div>
+      <div style="margin-top:8px"><span class="btn btn--ghost" style="padding:0;height:auto">Als Tabelle anzeigen</span></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-title">Budgets Dezember</span><span class="link">Alle Budgets</span></div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div><div style="display:flex;justify-content:space-between"><b>Lebensmittel</b><span class="num small">255 / 300 €</span></div><div class="progress progress--warning" style="margin:6px 0 3px"><i style="width:85%"></i></div><span class="xs muted">85 % · 45,00 € übrig</span></div>
+        <div><div style="display:flex;justify-content:space-between"><b>Restaurant</b><span class="num small">150 / 100 €</span></div><div class="progress progress--over" style="margin:6px 0 3px"><i style="width:100%"></i></div><span class="xs" style="color:var(--color-negative)">150 % · 50,00 € überschritten</span></div>
+        <div><div style="display:flex;justify-content:space-between"><b>Freizeit <span class="muted small" style="font-weight:400">Jahr</span></b><span class="num small">1.890 / 2.400 €</span></div><div class="progress" style="margin:6px 0 3px"><i style="width:79%"></i></div><span class="xs muted">79 % · 510,00 € übrig</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-state="empty" style="margin-top:20px"><div class="empty" style="padding:56px 24px"><div class="ill">▤</div><div class="et">Willkommen bei SmartFi</div><div class="ed">Lege dein erstes Konto an, z. B. dein Girokonto mit dem heutigen Kontostand. Danach siehst du hier, wie viel Geld du bis zur nächsten Abbuchung zur Verfügung hast.</div><span class="btn btn--primary">Konto anlegen</span></div></div>
+</main>
+<div id="book-menu" class="book-menu menu" data-state="bookmenu" style="width:280px">
+  <div class="group">Bücher</div>
+  <div class="item is-active"><span class="acc-ic">P</span>Privat<span class="amount">✓</span></div>
+  <div class="item"><span class="acc-ic">F</span>Fotografie</div>
+  <div class="sep"></div>
+  <div class="item">＋ Neues Buch …</div>
+  <div class="item">Umbenennen …</div>
+  <div class="item">Sperrdatum …</div>
+</div>
+</body>
+</html>
